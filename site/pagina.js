@@ -37,7 +37,8 @@
       of.forEach(function (o) { if (fontes.indexOf(o.fonte) < 0) fontes.push(o.fonte); });
       var validas = of.filter(function (o) { return !Motor.expirada(o, D.hoje); });
       var fins = validas.map(function (o) { return o.validade; }).filter(Boolean).sort();
-      return { chave: k, cat: CATDE[k] || 'Outras', fim: fins[0] || '', nome: nomeMelhor(of), ofertas: of, fontes: fontes, validas: validas.length,
+      var gratis = validas.filter(function (o) { return o.tipo === 'Grátis' || o.tipo === 'Fechado'; })[0];
+      return { chave: k, gratis: gratis && gratis.tipo, terra: gratis && gratis.local, cat: CATDE[k] || 'Outras', fim: fins[0] || '', nome: nomeMelhor(of), ofertas: of, fontes: fontes, validas: validas.length,
         melhor: Motor.melhor(of, { hoje: D.hoje, testes: D.testes }),
         busca: norm(of.map(function (o) { return o.loja + ' ' + (o.categoria || '') + ' ' + (o.local || ''); }).join(' ') + ' ' + (CATDE[k] || '')) };
     }).filter(function (l) { return l.validas; });
@@ -99,7 +100,7 @@
 
   function listar() {
     var q = norm($('q').value).trim(), qj = junto(q), ordem = $('ordem').value;
-    var todas = LOJAS.map(function (l) { return { l: l, p: passa(l, q, qj), n: l.melhor ? l.melhor.lista.length : 0, v: l.melhor ? l.melhor.poupa : 0, ate: !!l.melhor && l.melhor.lista.some(function (o) { return o.ate; }) }; })
+    var todas = LOJAS.map(function (l) { return { l: l, p: passa(l, q, qj), n: l.melhor ? l.melhor.lista.length : 0, v: l.melhor && !l.gratis ? l.melhor.poupa : 0, ate: !!l.melhor && l.melhor.lista.some(function (o) { return o.ate; }) }; })
       .filter(function (x) { return x.p; });
     categorias(todas);
     var r = todas.filter(function (x) { return !cat || x.l.cat === cat; });
@@ -111,10 +112,10 @@
     $('lista').replaceChildren.apply($('lista'), r.slice(0, limite).map(function (x) {
       var l = x.l, m = l.melhor, ate = m && m.lista.some(function (o) { return o.ate; });
       return el('li', {}, el('button', { type: 'button', class: 'loja', 'aria-pressed': String(atual === l), onclick: function () { abrir(l); } },
-        el('span', { class: 'quem' }, el('b', { texto: l.nome }), el('small', { texto: l.cat + ' · ' + l.fontes.join(', ') }),
+        el('span', { class: 'quem' }, el('b', { texto: l.nome }), el('small', { texto: l.cat + ' · ' + (l.terra || l.fontes.join(', ')) }),
           m && m.lista.length > 1 && el('strong', { texto: 'Combo de ' + m.lista.length }),
           ordem === 'fim' && l.fim && el('strong', { texto: 'Uma oferta acaba a ' + l.fim.split('-').reverse().join('/') })),
-        m ? el('span', { class: 'num ' + nivel(m.poupa)[1] }, el('b', { texto: (ate ? 'até ' : '') + pct(m.poupa) }), el('i', { texto: nivel(m.poupa)[2] })) : semConta(l)));
+        m && !l.gratis ? el('span', { class: 'num ' + nivel(m.poupa)[1] }, el('b', { texto: (ate ? 'até ' : '') + pct(m.poupa) }), el('i', { texto: nivel(m.poupa)[2] })) : semConta(l)));
     }));
   }
 
@@ -137,6 +138,7 @@
 
   /* Sem percentagem para a loja toda: mostra o valor em € ou €/L, se houver. */
   function semConta(l) {
+    if (l.gratis) return el('span', { class: 'num ' + (l.gratis === 'Grátis' ? 'n5' : 'n0') }, el('b', { texto: l.gratis }), el('i', { texto: l.gratis === 'Grátis' ? '52 dias por ano' : 'Em obras' }));
     var o = l.ofertas.filter(function (x) { return x.valor > 0 && !Motor.expirada(x, D.hoje); })[0];
     return el('span', { class: 'num n0' }, o && el('b', { texto: valor(o) }), el('i', { texto: o ? 'Vê as condições' : 'Condições especiais' }));
   }

@@ -1,10 +1,12 @@
 /* Regras de combos. Cada oferta pertence a uma camada; só se usa uma de cada. */
 var Motor = (function () {
-  var CAMADAS = ['desconto', 'portal', 'cartao', 'app', 'fidelizacao'];
+  var CAMADAS = ['desconto', 'portal', 'cartao', 'app', 'parceria', 'fidelizacao'];
   var ORDEM = { sim: 0, provavel: 1, incerto: 2, nao: 3 };
 
   function expirada(o, hoje) { return !!o.validade && o.validade < hoje; }
-  function ehCashback(o) { return o.camada === 'portal' || o.camada === 'cartao' || o.camada === 'app'; }
+  function ehCashback(o) { return ['portal', 'cartao', 'app', 'parceria'].indexOf(o.camada) >= 0; }
+  /** Quanto vale uma oferta sobre o que se paga, sem passar do máximo dela. */
+  function quanto(o, pago) { return Math.min(o.unidade === '%' ? pago * o.valor / 100 : o.valor, pago, o.maximo || Infinity); }
 
   /** Diz se duas ofertas podem ser usadas na mesma compra. */
   function par(a, b, testes) {
@@ -39,13 +41,13 @@ var Motor = (function () {
     var pago = preco, passos = [];
     lista.filter(function (o) { return !ehCashback(o); }).forEach(function (o) {
       if (!(o.valor > 0) || (o.unidade !== '%' && o.unidade !== '€')) return;
-      var d = o.unidade === '%' ? pago * o.valor / 100 : Math.min(o.valor, pago);
+      var d = quanto(o, pago);
       pago -= d; passos.push({ o: o, valor: d });
     });
     var volta = 0;
     lista.filter(ehCashback).forEach(function (o) {
       if (!(o.valor > 0) || (o.unidade !== '%' && o.unidade !== '€')) return;
-      var d = o.unidade === '%' ? pago * o.valor / 100 : Math.min(o.valor, pago);
+      var d = quanto(o, pago);
       volta += d; passos.push({ o: o, valor: d });
     });
     volta = Math.min(volta, pago);
@@ -81,7 +83,7 @@ var Motor = (function () {
     return m && { lista: m.lista, poupa: 100 - m.final, estado: avaliar(m.lista, op.testes) };
   }
 
-  return { par: par, avaliar: avaliar, calcular: calcular, melhor: melhor, expirada: expirada, ehCashback: ehCashback };
+  return { CAMADAS: CAMADAS, par: par, avaliar: avaliar, calcular: calcular, melhor: melhor, expirada: expirada, ehCashback: ehCashback };
 })();
 
 if (typeof module !== 'undefined') module.exports = Motor;

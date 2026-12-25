@@ -29,8 +29,8 @@ test('Picodi por partes: só troca as lojas lidas, tira as que desapareceram e a
   assert.deepEqual(e.ofertas.map(o => o.id), ['pc:a:2']); assert.deepEqual(pedidas, [0, 1, 1]);
 });
 test('juntar as listas fixas duas vezes não duplica, e o ficheiro volta a ler-se', () => {
-  const fixas = { coverflex: () => n('Coverflex', 2), continente: () => n('Cartão Continente', 2), minhas: () => [oferta({ id: 'eu:x', fonte: 'MB WAY UP!', loja: 'X', camada: 'app' })], nomesIguais: () => ({ loja0: 'igual' }) };
+  const fixas = { coverflex: () => n('Coverflex', 2), continente: () => n('Cartão Continente', 2), parcerias: () => n('EDP', 1), museus: () => n('Museus grátis', 1), minhas: () => [oferta({ id: 'eu:x', fonte: 'MB WAY UP!', loja: 'X', camada: 'app' })], nomesIguais: () => ({ loja0: 'igual' }) };
   const e = comFixas(comFixas(vazio(), fixas), fixas);
-  assert.equal(e.ofertas.length, 5); assert.equal(e.ofertas[0].chave, 'igual');
-  assert.equal(JSON.parse(escrever({ ...e, atualizado: 'x' })).ofertas.length, 5);
+  assert.equal(e.ofertas.length, 7); assert.equal(e.ofertas[0].chave, 'igual');
+  assert.equal(JSON.parse(escrever({ ...e, atualizado: 'x' })).ofertas.length, 7);
 });

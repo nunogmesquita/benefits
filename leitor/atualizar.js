@@ -41,7 +41,7 @@ async function atualizar(estado, fontes, { agora = new Date(), tudo = false, so 
 function comFixas(estado, fixas) {
   const fora = new Set(Object.keys(require('./fontes')));
   estado.ofertas = estado.ofertas.filter(o => fora.has(o.fonte) && !o.id.startsWith('eu:'))
-    .concat(fixas.coverflex(), fixas.continente(), fixas.minhas());
+    .concat(fixas.coverflex(), fixas.continente(), fixas.parcerias(), fixas.museus(), fixas.minhas());
   const iguais = fixas.nomesIguais();
   estado.ofertas.forEach(o => { o.chave = iguais[o.chave] || o.chave; });
   estado.categorias = require('./categorias').agrupar(estado.ofertas, fixas.categorias ? fixas.categorias() : {});

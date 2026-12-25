@@ -71,3 +71,23 @@ test('nada do que é público traz códigos ou ligações de parceiro da Coverfl
   if (!fs.existsSync(p)) return; // só existe no computador de quem tem a lista completa
   for (const o of JSON.parse(fs.readFileSync(p))) if (o.promo_code && o.promo_code !== 'Coverflex') assert.ok(!publico.includes('"' + o.promo_code + '"'), o.partner_name);
 });
+test('uma oferta com máximo nunca passa dele', () => {
+  const edp = o('parceria', 10, { maximo: 10 });
+  assert.equal(Motor.calcular([edp], 50).volta, 5); assert.equal(Motor.calcular([edp], 300).volta, 10);
+});
+test('parcerias EDP e Galp: só a da fatura EDP entra sozinha na conta', () => {
+  const l = F.parcerias();
+  assert.equal(new Set(l.map(x => x.id)).size, l.length);
+  assert.deepEqual(l.filter(x => x.unidade === '%' && x.ambito === 'geral').map(x => [x.loja, x.valor, x.maximo, x.ate]), [['EDP', 10, 10, true]]);
+  for (const x of l) { assert.ok(Motor.CAMADAS.includes(x.camada), x.id); assert.match(x.link, /^https:\/\/www\.(edp|galp|pingodoce)\./); }
+});
+test('museus: são 37, e os fechados não aparecem como grátis', () => {
+  const l = F.museus(), f = l.filter(x => x.tipo === 'Fechado');
+  assert.equal(new Set(l.map(x => x.chave)).size, 37);
+  assert.ok(f.length && f.every(x => x.valor === '' && /^Fechado/.test(x.titulo)));
+  assert.equal(Motor.calcular([l.find(x => x.tipo === 'Grátis')], 15).final, 0);
+});
+test('Vodafone Happy: lê os parceiros e salta os passos da app', () => {
+  const b = (id, t) => `<li id="${id}" class="js-carousel-slide carousel__slide" data-slide="0"><picture><img alt="x" title="${t}" class="a"/></picture></li>`;
+  assert.deepEqual(L.lerHappy(b('compras-0', 'Nike') + b('viagens_-1', 'Vila Galé') + b('carousel-0', 'Passo 1')).map(x => [x.loja, x.categoria, x.valor]), [['Nike', '', ''], ['Vila Galé', 'Viagens', '']]);
+});

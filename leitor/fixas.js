@@ -18,6 +18,21 @@ function continente(lista = json('continente.json')) {
     titulo: 'Vê o desconto de hoje no Cartão Continente', link: 'https://cartaocontinente.pt/Parceiros.aspx'
   }));
 }
+/** Vantagens dos clientes EDP e Galp. A camada "parceria" é dinheiro que volta depois, em saldo ou na fatura. */
+function parcerias(lista = json('parcerias.json')) {
+  return lista.map(p => L.oferta({ camada: 'parceria', ...p, id: 'pa:' + p.id,
+    desconto: p.valor ? { valor: p.valor, unidade: p.unidade, ate: p.ate } : {} }));
+}
+/** Acesso 52: 52 dias grátis por ano, a contar para todos os museus juntos. */
+function museus(lista = json('museus.json')) {
+  return lista.map(m => L.oferta({
+    id: 'mu:' + L.chaveLoja(m.nome), fonte: 'Museus grátis', loja: m.nome, local: m.local, camada: 'desconto', categoria: 'Museu', onde: 'loja',
+    tipo: m.fechado ? 'Fechado' : 'Grátis', desconto: m.fechado ? {} : { valor: 100, unidade: '%' },
+    titulo: m.fechado ? 'Fechado para obras' + (/\d/.test(m.fechado) ? ' desde ' + m.fechado : '') : 'Entrada grátis, 52 dias por ano',
+    link: 'https://www.gov.pt/noticias/museus-monumentos-e-palacios-com-entrada-gratis-52-dias-por-ano',
+    notas: [m.nota, m.fechado ? 'Confirma se já reabriu antes de ir.' : 'Leva o Cartão de Cidadão e o NIF. Os 52 dias contam para todos os museus da lista.'].filter(Boolean).join(' ')
+  }));
+}
 
 function lerCsv(txt) {
   return txt.replace(/^\uFEFF/, '').split(/\r?\n/).filter(l => l.trim() && !l.startsWith('#')).map(l => {
@@ -47,4 +62,4 @@ function nomesIguais(pares = json('nomes-iguais.json')) {
   return Object.fromEntries(pares.map(([a, b]) => [L.chaveLoja(a), L.chaveLoja(b)]));
 }
 const categorias = () => json('categorias.json');
-module.exports = { coverflex, continente, minhas, nomesIguais, categorias, lerCsv };
+module.exports = { coverflex, continente, parcerias, museus, minhas, nomesIguais, categorias, lerCsv };

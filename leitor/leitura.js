@@ -70,7 +70,7 @@ function oferta(o) {
     valor: d.valor === undefined ? '' : d.valor, unidade: d.unidade || '', ate: !!d.ate,
     ambito: o.ambito || 'geral', titulo: o.titulo || '', codigo: o.codigo || '', link: o.link || '',
     onde: o.onde || '', local: o.local || '', categoria: o.categoria || '', validade: o.validade || '',
-    notas: o.notas || ''
+    notas: o.notas || '', maximo: o.maximo || ''
   };
 }
 
@@ -260,4 +260,22 @@ function lerMbwayPromo(html, url) {
       'Código na página do MB WAY; paga com MB WAY.'].filter(Boolean).join(' ')
   });
 }
-module.exports = { texto, chaveLoja, lerDesconto, lerOnde, dataIso, oferta, lerEnfermeiros, lerCartaoJovemMapa, lerCartaoJovemLista, lerCartaoJovemParceiro, lerBeruby, lerPicodiLojas, lerPicodiLoja, lerMbwayCashback, lerMbwayPromos, lerMbwayPromo };
+
+/* ---------- Vodafone Happy ---------- */
+
+var HAPPY = { servicos: 'Serviços', casa: 'Casa', hobbies: 'Lazer', viagens_: 'Viagens', lifestyle: 'Restaurante' };
+
+/** A página pública só mostra os parceiros; o desconto vê-se na app. */
+function lerHappy(html) {
+  return String(html).split('<li id="').slice(1).map(function (b) {
+    var grupo = (b.match(/^([a-z_]+)-\d+" class="js-carousel-slide/) || [])[1];
+    var nome = texto((b.split('</li>')[0].match(/<img[^>]*\btitle="([^"]+)"/) || [])[1]);
+    if (!grupo || grupo === 'carousel' || !nome) return null;
+    return oferta({
+      id: 'vh:' + chaveLoja(nome), fonte: 'Vodafone Happy', loja: nome, camada: 'desconto', tipo: 'Desconto de cliente',
+      titulo: 'Vê o desconto na app My Vodafone', link: 'https://www.vodafone.pt/happy.html', categoria: HAPPY[grupo] || '',
+      notas: 'Só para clientes Vodafone. Na app, toca em Vodafone Happy.'
+    });
+  }).filter(Boolean);
+}
+module.exports = { lerHappy, texto, chaveLoja, lerDesconto, lerOnde, dataIso, oferta, lerEnfermeiros, lerCartaoJovemMapa, lerCartaoJovemLista, lerCartaoJovemParceiro, lerBeruby, lerPicodiLojas, lerPicodiLoja, lerMbwayCashback, lerMbwayPromos, lerMbwayPromo };
