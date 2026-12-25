@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; img-src 'self' data:; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'none'">
+<title>Descontos cá de casa</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23ffd400' d='M0 0h16v16H0z'/%3E%3Cpath d='M4 13 12 3M4.5 3.5h2v2h-2zM9.500 10.500h2v2h-2z' stroke='%231b1b1f' stroke-width='1.500' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header><div class="larg">
+  <h1>Descontos cá de casa</h1>
+  <input id="q" type="search" placeholder="Loja, marca ou categoria" aria-label="Procurar loja, marca ou categoria" autocomplete="off">
+  <div class="filtros">
+    <select id="fonte" aria-label="Fonte"><option value="">Todas as fontes</option></select>
+    <label><input type="checkbox" id="combo"> Só com combo</label>
+  </div>
+</div></header>
+<main class="larg"><p id="info" role="status">A abrir as ofertas…</p>
+  <div class="grelha" id="grelha"><ul id="lista"></ul><section id="talao" class="talao" hidden></section></div>
+</main>
+<footer class="larg"><details><summary>Quando foi atualizado</summary><ul id="estado"></ul></details></footer>
+<script src="motor.js"></script>
+<script src="pagina.js"></script>
+</body>
+</html>

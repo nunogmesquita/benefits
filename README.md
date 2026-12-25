@@ -1,0 +1,43 @@
+# Descontos cá de casa
+
+Página que junta descontos e cashback de várias fontes e calcula o melhor combo por loja. É estática (GitHub Pages) e as ofertas são lidas uma vez por dia por uma tarefa do GitHub Actions. Não há dependências para instalar.
+
+## Fontes
+
+| Fonte | Como atualiza |
+|---|---|
+| beruby, MB WAY UP! | Todos os dias |
+| Picodi | 1/7 das lojas por dia, porque o site recusa muitos pedidos seguidos |
+| Ordem dos Enfermeiros, Cartão Jovem | Uma vez por semana |
+| Coverflex | À mão, em `dados/coverflex.json` (sem códigos, que são só para membros) |
+| Cartão Continente | À mão, em `dados/continente.json`: só as marcas, o desconto vê-se no site |
+| novobanco e outras | À mão, em `dados/minhas.csv` |
+
+Se uma fonte falhar, ficam as ofertas anteriores e o rodapé da página diz desde quando. Ao fim de 15 dias sem uma leitura boa, a tarefa falha e o GitHub avisa por email.
+
+## Acrescentar ofertas
+
+Edita `dados/minhas.csv` no GitHub (lápis) e grava; a página atualiza-se sozinha. O separador é o ponto e vírgula:
+
+```
+loja;fonte;tipo;desconto;onde;validade;link;notas
+Loja Exemplo;novobanco;Cashback;5%;Loja;31/01/2027;;
+```
+
+Quando a mesma loja aparece com dois nomes, junta-os em `dados/nomes-iguais.json`.
+
+## Regras dos combos
+
+Usa-se no máximo uma oferta de cada tipo: desconto ou código, site de cashback, cartão, MB WAY e fidelização. Os descontos baixam o preço e cada cashback é uma percentagem do que se paga. As regras estão em `site/motor.js`.
+
+O que marcas como "Testei e funcionou" fica guardado só nesse aparelho.
+
+## Correr no computador
+
+```
+node leitor/atualizar.js     # lê o que estiver por atualizar
+node --test testes/
+npx serve site
+```
+
+Projeto pessoal, sem ligação às marcas. Confirma sempre as condições em cada fonte.
