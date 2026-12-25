@@ -1,5 +1,5 @@
 // Vai buscar cada fonte. "dias" é o intervalo entre leituras.
-const L = require('./leitura'), { buscar, buscarTodos, esperar } = require('./rede');
+const L = require('./leitura'), { buscar, buscarTodos, esperar } = require('./rede'), { BERUBY } = require('./categorias');
 
 function exigir(conteudo, nome) { if (!conteudo) throw new Error(`${nome} não respondeu`); return conteudo; }
 // Se faltarem demasiadas páginas, falha em vez de gravar uma lista incompleta
@@ -42,12 +42,15 @@ async function cartaoJovem() {
 }
 
 async function beruby() {
+  // As categorias vêm do menu do site, para apanhar as que forem criadas depois
+  const menu = await buscar('https://pt.beruby.com/') || '';
+  const cats = new Set(Object.keys(BERUBY).map(c => 'compras-' + c).concat([...menu.matchAll(/href="\/(compras-[a-z-]+)"/g)].map(m => m[1])));
   let todas = [];
-  for (const cat of ['compras', 'viagens']) {
+  for (const cat of [...cats, 'viagens']) {
     for (let p = 1; p <= 40; p++) {
       const json = exigir(await buscar(`https://pt.beruby.com/${cat}?page=${p}`), 'beruby');
       if (!(JSON.parse(json).widgets || []).length) break;
-      todas = todas.concat(L.lerBeruby(json, cat === 'viagens' ? 'Viagens' : 'Compras'));
+      todas = todas.concat(L.lerBeruby(json, cat === 'viagens' ? 'Viagens' : BERUBY[cat.slice(8)] || 'Um pouco de tudo'));
       await esperar(1000); // o robots.txt do beruby pede 1 segundo entre pedidos
     }
   }

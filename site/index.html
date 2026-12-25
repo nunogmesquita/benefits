@@ -6,21 +6,28 @@
 <meta name="robots" content="noindex">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; img-src 'self' data:; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'none'">
 <title>Descontos cá de casa</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23ffd400' d='M0 0h16v16H0z'/%3E%3Cpath d='M4 13 12 3M4.5 3.5h2v2h-2zM9.500 10.500h2v2h-2z' stroke='%231b1b1f' stroke-width='1.500' fill='none'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%23141414'/%3E%3Cpath d='M8 13C2 9 2 4 5 4c2 0 3 2 3 2s1-2 3-2c3 0 3 5-3 9z' fill='%23ffc914'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-<header><div class="larg">
-  <h1>Descontos cá de casa</h1>
-  <input id="q" type="search" placeholder="Loja, marca ou categoria" aria-label="Procurar loja, marca ou categoria" autocomplete="off">
-  <div class="filtros">
-    <select id="fonte" aria-label="Fonte"><option value="">Todas as fontes</option></select>
-    <label><input type="checkbox" id="combo"> Só com combo</label>
+<header><div class="larg topo">
+  <div class="procura">
+    <h1>Descontos cá de casa</h1>
+    <label for="q">Onde vais gastar dinheiro?</label>
+    <input id="q" type="search" placeholder="Loja, marca ou categoria" autocomplete="off">
   </div>
-</div></header>
-<main class="larg"><p id="info" role="status">A abrir as ofertas…</p>
-  <div class="grelha" id="grelha"><ul id="lista"></ul><section id="talao" class="talao" hidden></section></div>
+  <div class="poleiro"><p id="fala" class="fala">Pagar o preço todo? Nem morto!</p><svg viewBox="0 0 210 220" role="img" aria-label="Galo de Barcelos com uma moeda no bico" class="galo"><g fill="none" stroke-linecap="round" stroke-width="13"><path d="M150 118C186 112 200 84 194 50" stroke="#1f5fd0"></path><path d="M146 110C176 98 184 68 172 36" stroke="#ffc914"></path><path d="M140 104C160 88 164 60 148 32" stroke="#d62718"></path></g><path d="M102 160V196M128 158V196" stroke="#ffc914" stroke-width="7" stroke-linecap="round"></path><rect x="66" y="194" width="98" height="18" rx="9" fill="#17783f"></rect><g fill="#ffc914"><circle cx="82" cy="203" r="4"></circle><circle cx="106" cy="203" r="4"></circle><circle cx="130" cy="203" r="4"></circle><circle cx="150" cy="203" r="4"></circle></g><g fill="#d62718"><circle cx="66" cy="34" r="10"></circle><circle cx="81" cy="27" r="12"></circle><circle cx="96" cy="35" r="10"></circle><ellipse cx="62" cy="92" rx="8" ry="13"></ellipse></g><path d="M54 64C54 28 108 28 108 66C108 88 126 102 154 100C172 99 176 118 166 136C152 164 104 176 78 154C54 134 56 92 54 64Z" fill="#141414" stroke="#fff" stroke-width="3"></path><path d="M58 60L36 69L58 78Z" fill="#ffc914"></path><circle cx="25" cy="70" r="16" fill="#ffc914" stroke="#141414" stroke-width="3"></circle><path d="M31 64C25 59 18 63 18 70C18 77 25 81 31 76M14 68H25M14 73H25" fill="none" stroke="#141414" stroke-width="2.500"></path><circle cx="78" cy="60" r="10" fill="#fff"></circle><circle cx="74" cy="62" r="5" fill="#141414"></circle><path d="M66 46L90 52" stroke="#fff" stroke-width="4" stroke-linecap="round"></path><path d="M118 152C96 138 96 118 108 118C115 118 118 125 118 125C118 125 121 118 128 118C140 118 140 138 118 152Z" fill="#d62718"></path><g fill="#fff"><circle cx="86" cy="112" r="3"></circle><circle cx="80" cy="124" r="3"></circle><circle cx="84" cy="137" r="3"></circle><circle cx="150" cy="116" r="3"></circle><circle cx="152" cy="130" r="3"></circle></g><g fill="#ffc914"><circle cx="96" cy="104" r="3"></circle><circle cx="146" cy="142" r="3"></circle></g></svg></div>
+</div><div class="faixa"></div></header>
+<main class="larg">
+  <div id="cats" class="cats" role="group" aria-label="Categoria"></div>
+  <div class="filtros">
+    <label>Ordenar por <select id="ordem"><option value="combo">Combos primeiro</option><option value="poupa">Maior poupança</option><option value="fim">A acabar primeiro</option><option value="nome">Nome, de A a Z</option></select></label>
+    <label>Fonte <select id="fonte"><option value="">Todas</option></select></label>
+    <label class="visto"><input type="checkbox" id="combo"> Só com combo</label>
+    <p id="info" role="status">A abrir as ofertas…</p>
+  </div>
+  <div class="grelha" id="grelha"><div id="coluna"><ul id="lista"></ul><button type="button" id="mais" class="b" hidden>Mostrar mais</button></div><section id="talao" class="talao" aria-label="Talão" hidden></section></div>
 </main>
 <footer class="larg"><details><summary>Quando foi atualizado</summary><ul id="estado"></ul></details></footer>
 <script src="motor.js"></script>

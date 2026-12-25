@@ -143,7 +143,8 @@ function lerCartaoJovemParceiro(html, id) {
   var descricao = bloco('Descri(?:ção|&#231;&#227;o)'), cond = bloco('Condi(?:ções|&#231;&#245;es)');
   return oferta({
     id: 'cj:' + chaveLoja(nome), fonte: 'Cartão Jovem', loja: nome, camada: 'desconto', tipo: 'Desconto de membro',
-    desconto: lerDesconto(desc), titulo: (descricao || desc).slice(0, 220), notas: cond.slice(0, 220),
+    desconto: lerDesconto(desc), titulo: (descricao || desc).slice(0, 220),
+    ambito: /na aquisição d[oae]s? cartão/i.test(descricao || desc) ? 'selecionado' : 'geral', // desconto num cartão da loja, não nas compras notas: cond.slice(0, 220),
     categoria: texto((html.match(/class="categoria-titulo"[^>]*>([\s\S]*?)<\/h2>/) || [])[1]),
     onde: lerOnde(descricao + ' ' + cond), link: 'https://www.cartaojovem.pt/Vantagens/Parceiro/' + id
   });
@@ -188,10 +189,12 @@ function lerPicodiLoja(html, slug, loja) {
     var codigo = /^code/.test(b);
     var fim = (b.match(/data-c=(\d{4})\/(\d{2})\/(\d{2})/) || []);
     var geral = /primeira (compra|encomenda)|todas? as? (compra|encomenda|loja)|todo o site|em tudo/i.test(titulo);
+    var desconto = lerDesconto((b.match(/class="discount__value">([\s\S]*?)<\/span>/) || [])[1]);
+    if (/^at[eé]\s/i.test(titulo)) desconto.ate = true; // o selo diz "40%", o título diz "Até 40%"
     r.push(oferta({
       id: 'pc:' + slug + ':' + id, fonte: 'Picodi', loja: loja, camada: codigo ? 'desconto' : 'promo',
       tipo: codigo ? 'Código' : 'Promoção', titulo: titulo, link: link + '#cid=' + id, onde: 'online',
-      desconto: lerDesconto((b.match(/class="discount__value">([\s\S]*?)<\/span>/) || [])[1]),
+      desconto: desconto,
       ambito: codigo && geral ? 'geral' : 'selecionado',
       validade: fim[1] && fim[1] !== '2099' ? fim[1] + '-' + fim[2] + '-' + fim[3] : '',
       notas: codigo ? 'Código visível na página do Picodi' : ''

@@ -46,4 +46,5 @@ function minhas(txt = fs.readFileSync(path.join(DADOS, 'minhas.csv'), 'utf8')) {
 function nomesIguais(pares = json('nomes-iguais.json')) {
   return Object.fromEntries(pares.map(([a, b]) => [L.chaveLoja(a), L.chaveLoja(b)]));
 }
-module.exports = { coverflex, continente, minhas, nomesIguais, lerCsv };
+const categorias = () => json('categorias.json');
+module.exports = { coverflex, continente, minhas, nomesIguais, categorias, lerCsv };

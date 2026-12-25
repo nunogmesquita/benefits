@@ -24,6 +24,8 @@ loja;fonte;tipo;desconto;onde;validade;link;notas
 Loja Exemplo;novobanco;Cashback;5%;Loja;31/01/2027;;
 ```
 
+Cada loja fica numa só categoria. Se uma estiver mal arrumada, põe o nome dela na categoria certa em `dados/categorias.json`; o resto vem do beruby ou das regras em `leitor/categorias.js`.
+
 Quando a mesma loja aparece com dois nomes, junta-os em `dados/nomes-iguais.json`.
 
 ## Regras dos combos

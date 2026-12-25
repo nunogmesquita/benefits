@@ -44,6 +44,7 @@ function comFixas(estado, fixas) {
     .concat(fixas.coverflex(), fixas.continente(), fixas.minhas());
   const iguais = fixas.nomesIguais();
   estado.ofertas.forEach(o => { o.chave = iguais[o.chave] || o.chave; });
+  estado.categorias = require('./categorias').agrupar(estado.ofertas, fixas.categorias ? fixas.categorias() : {});
   return estado;
 }
 
@@ -51,7 +52,7 @@ function comFixas(estado, fixas) {
 function escrever(e) {
   const limpa = o => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== '' && v !== false && v !== undefined));
   const linhas = e.ofertas.map(limpa).sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0).map(o => JSON.stringify(o));
-  return `{"atualizado":${JSON.stringify(e.atualizado)},\n"fontes":${JSON.stringify(e.fontes, null, 1)},\n"ofertas":[\n${linhas.join(',\n')}\n]}\n`;
+  return `{"atualizado":${JSON.stringify(e.atualizado)},\n"fontes":${JSON.stringify(e.fontes, null, 1)},\n"categorias":${JSON.stringify(e.categorias || {}, null, 1)},\n"ofertas":[\n${linhas.join(',\n')}\n]}\n`;
 }
 
 async function correr(args) {
