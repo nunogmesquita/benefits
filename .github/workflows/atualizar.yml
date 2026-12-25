@@ -33,7 +33,8 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-      - run: node --test testes/
+      - name: Testes
+        run: node --test 'testes/*.test.js'
       - name: Ler as fontes
         run: node leitor/atualizar.js ${{ inputs.tudo && '--tudo' || '' }}
       - name: Guardar as ofertas novas

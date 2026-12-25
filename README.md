@@ -36,7 +36,7 @@ O que marcas como "Testei e funcionou" fica guardado só nesse aparelho.
 
 ```
 node leitor/atualizar.js     # lê o que estiver por atualizar
-node --test testes/
+node --test 'testes/*.test.js'
 npx serve site
 ```
 
