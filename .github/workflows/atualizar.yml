@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: '23 5 * * *' # todos os dias, de madrugada
   workflow_dispatch:
+    inputs:
+      tudo:
+        description: Ler já todas as fontes
+        type: boolean
+        default: true
   push:
     branches: [main]
 
@@ -30,7 +35,7 @@ jobs:
           node-version: 24
       - run: node --test testes/
       - name: Ler as fontes
-        run: node leitor/atualizar.js
+        run: node leitor/atualizar.js ${{ inputs.tudo && '--tudo' || '' }}
       - name: Guardar as ofertas novas
         run: |
           git config user.name "github-actions[bot]"
