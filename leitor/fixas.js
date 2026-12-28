@@ -18,10 +18,10 @@ function coverflex(lista = json('coverflex.json'), site = sites()) {
     imagem: logotipo(c.loja, site)
   }));
 }
-function continente(lista = json('continente.json')) {
+function continente(lista = json('continente.json'), site = sites()) {
   return lista.map(n => L.oferta({
     id: 'cc:' + L.chaveLoja(n), fonte: 'Cartão Continente', loja: n, camada: 'fidelizacao', tipo: 'Marca associada',
-    titulo: 'Vê o desconto de hoje no Cartão Continente', link: 'https://cartaocontinente.pt/Parceiros.aspx'
+    titulo: 'Vê o desconto de hoje no Cartão Continente', link: 'https://cartaocontinente.pt/Parceiros.aspx', imagem: logotipo(n, site)
   }));
 }
 /** Vantagens dos clientes EDP e Galp. A camada "parceria" é dinheiro que volta depois, em saldo ou na fatura. */

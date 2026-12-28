@@ -97,7 +97,7 @@ test('logótipos: cada fonte dá um endereço completo, num site que a página d
     L.lerEnfermeiros('<div id="block-benefit"><a href="/x/conteudos/alabote/"><img src="/media/1/listagem.png?anchor=center&amp;mode=crop&amp;rnd=1" alt=""></a><p class="listing-heading">Alabote</p>')[0],
     L.lerCartaoJovemParceiro('<img src="/Imagem/Visualizar/28" class="background-categoria" /><img src="/Imagem/Visualizar/634" alt="Logótipo 5&#224;sec" /><h1 class="parceiro-nome">5&#224;sec</h1>', '1'),
     L.lerBeruby('{"widgets":[{"id":1,"name":"Condor","payment":"1,40%","image_path":"/logos/pt/1/1/logo_square_crop_60.png"}]}', '')[0],
-    L.lerPicodiLoja('<meta property="og:image" content="https://cdn.picodi.com/pt/shop/thumb_200/x.png"><li class="of of--row type-code" data-offer-id="1"><h3 class="of__title">10%</h3>', 'x', 'X')[0],
+    L.lerPicodiLoja('<meta property="og:image" content="https://cdn.picodi.com/pt/shop/original/anuncio.png"><img class="hero-shop__img img--responsive"\n src="https://cdn.picodi.com/pt/shop/thumb_200/x.png" alt="X"><li class="of of--row type-code" data-offer-id="1"><h3 class="of__title">10%</h3>', 'x', 'X')[0],
     L.lerMbwayCashback('<div class="iwt-icon"> <img src="https://endpoint-mbway.azureedge.net/a.png" alt="" /> </div><div class="iwt-text"> A </div><p>2% cashback</p>')[0],
     L.lerMbwayPromo('<img class="logo" src="https://endpoint-mbway.azureedge.net/mbway.png"><img src="https://endpoint-mbway.azureedge.net/b.png" /><a>Ir para Samsung</a>', 'https://www.mbway.pt/promocoes/5-samsung/'),
     L.lerHappy('<li id="compras-0" class="js-carousel-slide"><img data-srcset="/content/n.png/cq5dam.web.1920.1000.png" title="Nike"/></li>')[0],
@@ -114,7 +114,7 @@ test('logótipos: o ícone do site da loja, só para as que estão em sites.json
   assert.match(a.imagem, /&url=http:\/\/podetalco\.com$/); assert.equal(b.imagem, '');
   assert.match(F.coverflex([{ id: 'x', loja: 'Pó de Talco', valor: 5, unidade: '%' }], { podetalco: 'podetalco.com' })[0].imagem, /podetalco\.com$/);
   assert.ok(fs.readFileSync(path.join(__dirname, '../site/index.html'), 'utf8').match(/img-src ([^;]+)/)[1].split(' ').includes(new URL(a.imagem).origin));
-  const nomes = new Set([...F.minhas(), ...F.coverflex()].map(x => x.chave));
+  const nomes = new Set([...F.minhas(), ...F.coverflex(), ...F.continente()].map(x => x.chave));
   for (const [k, s] of Object.entries(F.sites())) { assert.ok(nomes.has(k), k); assert.match(s, /^(https:\/\/)?[a-z0-9.-]+\.[a-z]+$/); }
 });
 test('logótipos: sem imagem, ou com um endereço que não é https, fica vazio', () => {

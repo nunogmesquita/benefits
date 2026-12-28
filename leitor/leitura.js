@@ -212,8 +212,8 @@ function lerPicodiLoja(html, slug, loja) {
       notas: codigo ? 'Código visível na página do Picodi' : ''
     }));
   });
-  // Uma vez por loja chega: são muitas ofertas por página
-  if (r.length) r[0].imagem = imagem((html.match(/og:image" content="([^"]+\/shop\/[^"]+)"/) || [])[1]);
+  // Uma vez por loja chega: são muitas ofertas por página. O og:image não serve: quase sempre é um anúncio do Picodi
+  if (r.length) r[0].imagem = imagem((html.match(/class="hero-shop__img[^>]*?\bsrc="([^"]+)"/) || [])[1]);
   return r;
 }
 
