@@ -109,6 +109,15 @@ test('logótipos: cada fonte dá um endereço completo, num site que a página d
   const csp = fs.readFileSync(path.join(__dirname, '../site/index.html'), 'utf8').match(/img-src ([^;]+)/)[1].split(' ');
   for (const u of i) assert.ok(csp.includes(new URL(u).origin), u);
 });
+test('Cartão Jovem: a página do parceiro traz as condições', () => {
+  const b = (t, x) => `<span>${t}</span><div class="content-wrapper"><p>${x}</p></div>`;
+  const p = c => L.lerCartaoJovemParceiro('<h1 class="parceiro-nome">Loja X</h1><h3 class="vantagem-desconto">10%</h3>' +
+    b('Descri&#231;&#227;o', '10% em compras') + b('Condi&#231;&#245;es', c), '7');
+  const o = p('N&#227;o acumul&#225;vel com saldos');
+  assert.deepEqual([o.titulo, o.notas, o.valor], ['10% em compras', 'Não acumulável com saldos', 10]);
+  const n = p('palavra '.repeat(80)).notas; // comprido: corta numa palavra inteira
+  assert.ok(n.length <= 401 && n.endsWith('palavra…'), n);
+});
 test('logótipos: o ícone do site da loja, só para as que estão em sites.json', () => {
   const txt = 'loja;fonte;tipo;desconto\nPó de Talco;novobanco;Cashback;5\nSem Site;novobanco;Cashback;5\n', [a, b] = F.minhas(txt, { podetalco: 'podetalco.com' });
   assert.match(a.imagem, /&url=http:\/\/podetalco\.com$/); assert.equal(b.imagem, '');

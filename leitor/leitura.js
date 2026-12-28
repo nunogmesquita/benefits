@@ -154,7 +154,8 @@ function lerCartaoJovemParceiro(html, id) {
   return oferta({
     id: 'cj:' + chaveLoja(nome), fonte: 'Cartão Jovem', loja: nome, camada: 'desconto', tipo: 'Desconto de membro',
     desconto: lerDesconto(desc), titulo: (descricao || desc).slice(0, 220),
-    ambito: /na aquisição d[oae]s? cartão/i.test(descricao || desc) ? 'selecionado' : 'geral', // desconto num cartão da loja, não nas compras notas: cond.slice(0, 220),
+    ambito: /na aquisição d[oae]s? cartão/i.test(descricao || desc) ? 'selecionado' : 'geral', // desconto num cartão da loja, não nas compras
+    notas: cond.length > 400 ? cond.slice(0, 400).replace(/[\s,;:.(–-]*\s\S*$/, '') + '…' : cond, // o resto lê-se na página do parceiro
     categoria: texto((html.match(/class="categoria-titulo"[^>]*>([\s\S]*?)<\/h2>/) || [])[1]),
     onde: lerOnde(descricao + ' ' + cond), link: 'https://www.cartaojovem.pt/Vantagens/Parceiro/' + id,
     imagem: imagem((html.match(/<img src="([^"]+)" alt="Log[^" ]*tipo /) || [])[1], 'https://www.cartaojovem.pt')
