@@ -155,6 +155,7 @@
     // O Picodi junta "| código promocional Loja" aos títulos: isso não é uma condição
     var titulo = o.titulo.split(/\s*\|\s*/).filter(function (t) { return !/^(código promocional|cupão|cupom)( |$)/i.test(t) && junto(t) !== o.chave; }).join(' · ') || o.titulo;
     var onde = [o.onde === 'online' ? 'Online' : o.onde === 'loja' ? 'Em loja' : '', norm(o.local) !== 'online' || !o.onde ? o.local : '', o.validade ? 'Até ' + data(o.validade) : ''].filter(Boolean).join(' · ');
+    var ver = /\.pdf$/i.test(o.link || '') ? 'Ver condições' : 'Ver oferta';
     return el('li', { class: 'of' },
       el('h3', { class: v ? '' : 'semvalor', texto: v ? v + (o.tipo === 'Cashback' ? ' de cashback' : '') : titulo }),
       el('p', { class: 'fonte', texto: o.fonte }),
@@ -162,7 +163,7 @@
       o.notas && el('p', { texto: o.notas }),
       onde && el('p', { texto: onde }),
       o.codigo && el('button', { type: 'button', class: 'cod', title: 'Copiar código', texto: o.codigo, onclick: copiar }),
-      /^https?:\/\//i.test(o.link || '') && el('a', { href: o.link, target: '_blank', rel: 'noopener noreferrer', 'aria-label': 'Ver oferta: ' + o.fonte, texto: 'Ver oferta' }));
+      /^https?:\/\//i.test(o.link || '') && el('a', { href: o.link, target: '_blank', rel: 'noopener noreferrer', 'aria-label': ver + ': ' + o.fonte, texto: ver }));
   }
 
   function mostrar() {

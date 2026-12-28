@@ -42,6 +42,11 @@ test('novobanco escrito à mão entra como cartão, com o aviso', () => {
   const [m] = F.minhas('loja;fonte;tipo;desconto;onde;validade;link;notas\nWorten;novobanco;Cashback;5;Ambos;31/12/2026;;"a; b"\n');
   assert.deepEqual([m.camada, m.valor, m.validade, m.onde], ['cartao', 5, '2026-12-31', '']); assert.match(m.notas, /antes de pagar\. a; b/);
 });
+test('novobanco: sem ligação própria leva às condições do programa, e nenhuma loja está repetida', () => {
+  const l = F.minhas().filter(x => x.fonte === 'novobanco');
+  assert.equal(new Set(l.map(x => x.id)).size, l.length);
+  for (const x of l) { assert.ok(x.valor > 0 && x.camada === 'cartao' && x.tipo === 'Cashback', x.loja); assert.match(x.link, /^https:\/\/www\.novobanco\.pt\//); }
+});
 test('nada do que é público traz códigos ou ligações de parceiro da Coverflex', () => {
   const p = path.join(__dirname, '../privado/coverflex-completo.json');
   const publico = fs.readFileSync(path.join(__dirname, '../dados/coverflex.json'), 'utf8') + (fs.existsSync(path.join(__dirname, '../site/dados.json')) ? fs.readFileSync(path.join(__dirname, '../site/dados.json'), 'utf8').split('\n').filter(l => l.includes('"cf:')).join('\n') : '');

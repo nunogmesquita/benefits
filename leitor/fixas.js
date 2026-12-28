@@ -44,6 +44,8 @@ function lerCsv(txt) {
     return c.concat(a.trim());
   });
 }
+// As campanhas do novobanco só se veem na app; sem ligação própria, fica a das condições do programa.
+const CONDICOES_NB = 'https://www.novobanco.pt/content/dam/novobancopublicsites/docs/pdfs/contas-produto/termos_condicoes_cashback.pdf.coredownload.inline.pdf';
 // loja;fonte;tipo;desconto;onde;validade;link;notas
 function minhas(txt = fs.readFileSync(path.join(DADOS, 'minhas.csv'), 'utf8')) {
   return lerCsv(txt).slice(1).filter(l => l[0]).map(([loja, fonte = 'Outro', tipo = '', valor = '', onde = '', validade = '', link = '', notas = '']) => {
@@ -53,7 +55,7 @@ function minhas(txt = fs.readFileSync(path.join(DADOS, 'minhas.csv'), 'utf8')) {
       id: 'eu:' + L.chaveLoja(loja) + ':' + L.chaveLoja(fonte + tipo + valor), fonte, loja,
       camada: nb ? 'cartao' : /continente/i.test(fonte) ? 'fidelizacao' : cash ? (/mb\s*way/i.test(fonte) ? 'app' : 'cartao') : 'desconto',
       tipo: cash ? 'Cashback' : 'Desconto', desconto: L.lerDesconto(desconto), titulo: (cash ? 'Cashback ' : '') + desconto,
-      onde: /online/i.test(onde) ? 'online' : /loja/i.test(onde) ? 'loja' : '', validade: L.dataIso(validade) || validade, link,
+      onde: /online/i.test(onde) ? 'online' : /loja/i.test(onde) ? 'loja' : '', validade: L.dataIso(validade) || validade, link: link || (nb ? CONDICOES_NB : ''),
       notas: [nb ? 'Abre a campanha na app do novobanco antes de pagar.' : '', notas].filter(Boolean).join(' ')
     });
   });
