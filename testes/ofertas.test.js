@@ -109,8 +109,9 @@ test('logótipos: cada fonte dá um endereço completo, num site que a página d
 test('logótipos: o ícone do site da loja, só para as que estão em sites.json', () => {
   const txt = 'loja;fonte;tipo;desconto\nPó de Talco;novobanco;Cashback;5\nSem Site;novobanco;Cashback;5\n', [a, b] = F.minhas(txt, { podetalco: 'podetalco.com' });
   assert.match(a.imagem, /&url=http:\/\/podetalco\.com$/); assert.equal(b.imagem, '');
+  assert.match(F.coverflex([{ id: 'x', loja: 'Pó de Talco', valor: 5, unidade: '%' }], { podetalco: 'podetalco.com' })[0].imagem, /podetalco\.com$/);
   assert.ok(fs.readFileSync(path.join(__dirname, '../site/index.html'), 'utf8').match(/img-src ([^;]+)/)[1].split(' ').includes(new URL(a.imagem).origin));
-  const nomes = new Set(F.minhas().map(x => x.chave));
+  const nomes = new Set([...F.minhas(), ...F.coverflex()].map(x => x.chave));
   for (const [k, s] of Object.entries(F.sites())) { assert.ok(nomes.has(k), k); assert.match(s, /^(https:\/\/)?[a-z0-9.-]+\.[a-z]+$/); }
 });
 test('logótipos: sem imagem, ou com um endereço que não é https, fica vazio', () => {

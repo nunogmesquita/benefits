@@ -3,13 +3,19 @@ const fs = require('fs'), path = require('path'), L = require('./leitura');
 const DADOS = path.join(__dirname, '..', 'dados');
 const json = f => JSON.parse(fs.readFileSync(path.join(DADOS, f), 'utf8'));
 
-function coverflex(lista = json('coverflex.json')) {
+/** Ícone do site da loja, para as que nenhuma fonte dá logótipo. O serviço é o do Google, que já serve as letras da página. */
+const icone = site => 'https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&size=128&url=' + (/^https:/.test(site) ? site : 'http://' + site);
+const sites = (lista = json('sites.json')) => Object.fromEntries(Object.entries(lista).map(([n, s]) => [L.chaveLoja(n), s]));
+const logotipo = (loja, site) => site[L.chaveLoja(loja)] ? icone(site[L.chaveLoja(loja)]) : '';
+
+function coverflex(lista = json('coverflex.json'), site = sites()) {
   return lista.map(c => L.oferta({
     id: 'cf:' + c.id, fonte: 'Coverflex', loja: c.loja, camada: 'desconto', tipo: 'Desconto de membro',
     desconto: c.valor > 0 ? { valor: c.valor, unidade: c.unidade, ate: !!c.ate } : {},
     titulo: c.valor > 0 ? `${c.ate ? 'Até ' : ''}${String(c.valor).replace('.', ',')}${c.unidade} de desconto` : 'Condições especiais',
     link: c.site, categoria: c.categoria, ambito: c.outlet ? 'selecionado' : 'geral',
-    notas: (c.outlet ? 'Só no outlet. ' : '') + 'Código e condições na app Coverflex'
+    notas: (c.outlet ? 'Só no outlet. ' : '') + 'Código e condições na app Coverflex',
+    imagem: logotipo(c.loja, site)
   }));
 }
 function continente(lista = json('continente.json')) {
@@ -46,9 +52,6 @@ function lerCsv(txt) {
 }
 // As campanhas do novobanco só se veem na app; sem ligação própria, fica a das condições do programa.
 const CONDICOES_NB = 'https://www.novobanco.pt/content/dam/novobancopublicsites/docs/pdfs/contas-produto/termos_condicoes_cashback.pdf.coredownload.inline.pdf';
-/** Ícone do site da loja, para as que nenhuma fonte dá logótipo. O serviço é o do Google, que já serve as letras da página. */
-const icone = site => 'https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&size=128&url=' + (/^https:/.test(site) ? site : 'http://' + site);
-const sites = (lista = json('sites.json')) => Object.fromEntries(Object.entries(lista).map(([n, s]) => [L.chaveLoja(n), s]));
 // loja;fonte;tipo;desconto;onde;validade;link;notas
 function minhas(txt = fs.readFileSync(path.join(DADOS, 'minhas.csv'), 'utf8'), site = sites()) {
   return lerCsv(txt).slice(1).filter(l => l[0]).map(([loja, fonte = 'Outro', tipo = '', valor = '', onde = '', validade = '', link = '', notas = '']) => {
@@ -60,7 +63,7 @@ function minhas(txt = fs.readFileSync(path.join(DADOS, 'minhas.csv'), 'utf8'), s
       tipo: cash ? 'Cashback' : 'Desconto', desconto: L.lerDesconto(desconto), titulo: (cash ? 'Cashback ' : '') + desconto,
       onde: /online/i.test(onde) ? 'online' : /loja/i.test(onde) ? 'loja' : '', validade: L.dataIso(validade) || validade, link: link || (nb ? CONDICOES_NB : ''),
       notas: [nb ? 'Abre a campanha na app do novobanco antes de pagar.' : '', notas].filter(Boolean).join(' '),
-      imagem: site[L.chaveLoja(loja)] ? icone(site[L.chaveLoja(loja)]) : ''
+      imagem: logotipo(loja, site)
     });
   });
 }
