@@ -1,5 +1,5 @@
 const test = require('node:test'), assert = require('node:assert');
-const { atualizar, comFixas, escrever } = require('../leitor/atualizar'), { oferta } = require('../leitor/leitura');
+const { atualizar, escolher, comFixas, escrever } = require('../leitor/atualizar'), { oferta } = require('../leitor/leitura');
 console.log = () => {};
 const n = (fonte, k) => Array.from({ length: k }, (_, i) => oferta({ id: `${fonte}:${i}`, fonte, loja: 'Loja ' + i, camada: 'desconto' }));
 const vazio = () => ({ fontes: {}, ofertas: [] }), dia = d => new Date(Date.UTC(2026, 11, d, 6));
@@ -33,4 +33,11 @@ test('juntar as listas fixas duas vezes não duplica, e o ficheiro volta a ler-s
   const e = comFixas(comFixas(vazio(), fixas), fixas);
   assert.equal(e.ofertas.length, 7); assert.equal(e.ofertas[0].chave, 'igual');
   assert.equal(JSON.parse(escrever({ ...e, atualizado: 'x' })).ofertas.length, 7);
+});
+test('o GitHub salta as fontes "mac", e o Mac só lê essas quando está na altura ou a última falhou', () => {
+  const f = { A: { dias: 1 }, M: { dias: 7, mac: true } }, nomes = (e, o) => Object.keys(escolher(f, { fontes: e }, { agora: dia(8), ...o }));
+  const lida = (d, erro) => ({ M: { ok: dia(d).toISOString(), ...(erro && { erro }) } });
+  assert.deepEqual(nomes({}, { github: true }), ['A']); assert.deepEqual(nomes({}), ['A', 'M']);
+  assert.deepEqual(nomes({}, { mac: true }), ['M']); assert.deepEqual(nomes(lida(1), { mac: true }), ['M']);
+  assert.deepEqual(nomes(lida(5), { mac: true }), []); assert.deepEqual(nomes(lida(7, '403'), { mac: true }), ['M']);
 });

@@ -1,4 +1,4 @@
-// node leitor/atualizar.js [--tudo] [--so "Picodi"]   -> site/dados.json
+// node leitor/atualizar.js [--tudo] [--mac] [--so "Picodi"]   -> site/dados.json
 const fs = require('fs'), path = require('path');
 const FICHEIRO = path.join(__dirname, '..', 'site', 'dados.json');
 const hojeLisboa = d => d.toLocaleString('sv-SE', { timeZone: 'Europe/Lisbon' }).slice(0, 16);
@@ -55,14 +55,25 @@ function escrever(e) {
   return `{"atualizado":${JSON.stringify(e.atualizado)},\n"fontes":${JSON.stringify(e.fontes, null, 1)},\n"categorias":${JSON.stringify(e.categorias || {}, null, 1)},\n"ofertas":[\n${linhas.join(',\n')}\n]}\n`;
 }
 
+/** No GitHub saltam-se as fontes "mac". Com --mac leem-se só essas, e só se estiver na altura ou se a última tentativa falhou. */
+function escolher(fontes, estado, { github = false, mac = false, agora = new Date() } = {}) {
+  return Object.fromEntries(Object.entries(fontes).filter(([n, f]) => {
+    if (!mac) return !(github && f.mac);
+    const e = estado.fontes[n];
+    return f.mac && (!e?.ok || !!e.erro || agora - new Date(e.ok) > (f.dias - 0.5) * 864e5);
+  }));
+}
+
 async function correr(args) {
   const estado = fs.existsSync(FICHEIRO) ? JSON.parse(fs.readFileSync(FICHEIRO, 'utf8')) : { fontes: {}, ofertas: [] };
-  const i = args.indexOf('--so');
-  await atualizar(estado, require('./fontes'), { tudo: args.includes('--tudo'), so: i < 0 ? '' : args[i + 1] });
+  const i = args.indexOf('--so'), mac = args.includes('--mac');
+  const fontes = escolher(require('./fontes'), estado, { github: !!process.env.GITHUB_ACTIONS, mac });
+  if (mac && !Object.keys(fontes).length) return console.log('Nada para ler hoje');
+  await atualizar(estado, fontes, { tudo: mac || args.includes('--tudo'), so: i < 0 ? '' : args[i + 1] });
   comFixas(estado, require('./fixas'));
   estado.atualizado = hojeLisboa(new Date());
   fs.writeFileSync(FICHEIRO, escrever(estado));
   console.log(`${estado.ofertas.length} ofertas no total`);
 }
 if (require.main === module) correr(process.argv.slice(2)).catch(e => { console.error(e); process.exit(1); });
-module.exports = { juntar, atualizar, comFixas, escrever };
+module.exports = { juntar, atualizar, escolher, comFixas, escrever };

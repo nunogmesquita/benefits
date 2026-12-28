@@ -1,4 +1,4 @@
-// Vai buscar cada fonte. "dias" é o intervalo entre leituras.
+// Vai buscar cada fonte. "dias" é o intervalo entre leituras; "mac" são as que o GitHub não consegue ler.
 const L = require('./leitura'), { buscar, buscarTodos, esperar } = require('./rede'), { BERUBY } = require('./categorias');
 
 function exigir(conteudo, nome) { if (!conteudo) throw new Error(`${nome} não respondeu`); return conteudo; }
@@ -119,5 +119,5 @@ module.exports = {
   'beruby': { ler: beruby, dias: 1 },
   'MB WAY UP!': { ler: mbway, dias: 1 },
   'Vodafone Happy': { ler: happy, dias: 7 },
-  'Edenred': { ler: edenred, dias: 7 }
+  'Edenred': { ler: edenred, dias: 7, mac: true } // recusa os servidores do GitHub (403): lê-se em casa, com leitor/no-mac.sh
 };
