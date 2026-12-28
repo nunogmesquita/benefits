@@ -29,6 +29,9 @@ function parcerias(lista = json('parcerias.json'), site = sites()) {
   return lista.map(p => L.oferta({ camada: 'parceria', ...p, id: 'pa:' + p.id,
     desconto: p.valor ? { valor: p.valor, unidade: p.unidade, ate: p.ate } : {}, imagem: logotipo(p.loja, site) }));
 }
+/** Fotografia do Wikimedia Commons. As licenças CC pedem o autor, a página da fotografia e a da licença. */
+const credito = f => ({ autor: f.autor, licenca: f.licenca, link: 'https://commons.wikimedia.org/wiki/File:' + f.url.split('/').slice(-2)[0],
+  licencaLink: 'https://creativecommons.org/licenses/' + f.licenca.toLowerCase().replace(/^cc /, '').replace(' ', '/') + '/' });
 /** Acesso 52: 52 dias grátis por ano, a contar para todos os museus juntos. */
 function museus(lista = json('museus.json')) {
   return lista.map(m => L.oferta({
@@ -37,7 +40,8 @@ function museus(lista = json('museus.json')) {
     titulo: m.fechado ? 'Fechado para obras' + (/\d/.test(m.fechado) ? ' desde ' + m.fechado : '') : 'Entrada grátis, 52 dias por ano',
     link: 'https://www.gov.pt/noticias/museus-monumentos-e-palacios-com-entrada-gratis-52-dias-por-ano',
     notas: [m.nota, m.fechado ? 'Confirma se já reabriu antes de ir.' : 'Leva o Cartão de Cidadão e o NIF. Os 52 dias contam para todos os museus da lista.'].filter(Boolean).join(' '),
-    imagem: m.site ? icone(m.site) : '', fundo: m.fundo // "escuro" quando o logótipo é branco
+    // "escuro" quando o logótipo é branco; sem logótipo, uma fotografia do edifício
+    imagem: m.site ? icone(m.site) : m.foto ? m.foto.url : '', fundo: m.foto ? 'foto' : m.fundo, credito: m.foto && credito(m.foto)
   }));
 }
 

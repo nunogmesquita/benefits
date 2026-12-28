@@ -61,7 +61,7 @@
   function imagens(of) {
     return of.filter(function (o) { return /^https:\/\//.test(o.imagem || ''); })
       .sort(function (a, b) { return ordemLogo(a) - ordemLogo(b); })
-      .map(function (o) { return { url: o.imagem, escuro: o.fundo === 'escuro' }; })
+      .map(function (o) { return { url: o.imagem, fundo: o.fundo }; })
       .filter(function (x, i, t) { return t.findIndex(function (y) { return y.url === x.url; }) === i; });
   }
   function logo(l) {
@@ -72,7 +72,7 @@
       l.imagens.shift(); // não volta a tentar a que falhou
       if (l.imagens.length) mostra(); else inicial();
     } });
-    function mostra() { caixa.className = 'logo' + (l.imagens[0].escuro ? ' escuro' : ''); img.src = l.imagens[0].url; }
+    function mostra() { caixa.className = 'logo' + (l.imagens[0].fundo ? ' ' + l.imagens[0].fundo : ''); img.src = l.imagens[0].url; }
     mostra();
     caixa.append(img);
     return caixa;
@@ -175,6 +175,8 @@
   /* Um título que só repete o valor ("10% de desconto") não é uma condição. */
   function repete(t) { return /^(cashback )?(até )?[\d.,]+ ?[%€]( de desconto| cashback)?$/i.test(t.trim()); }
 
+  function fora(link, texto) { return el('a', { href: link, target: '_blank', rel: 'noopener noreferrer', texto: texto }); }
+
   function oferta(o) {
     var v = o.tipo === 'Grátis' ? 'Grátis' : valor(o);
     // O Picodi junta "| código promocional Loja" aos títulos: isso não é uma condição
@@ -187,6 +189,7 @@
       v && !repete(titulo) && el('p', { texto: titulo }),
       o.notas && el('p', { texto: o.notas }),
       onde && el('p', { texto: onde }),
+      o.credito && el('p', { class: 'credito' }, 'Foto recortada: ', fora(o.credito.link, o.credito.autor), ', ', fora(o.credito.licencaLink, o.credito.licenca)),
       o.codigo && el('button', { type: 'button', class: 'cod', title: 'Copiar código', texto: o.codigo, onclick: copiar }),
       /^https?:\/\//i.test(o.link || '') && el('a', { href: o.link, target: '_blank', rel: 'noopener noreferrer', 'aria-label': ver + ': ' + o.fonte, texto: ver }));
   }

@@ -68,9 +68,12 @@ test('parcerias EDP e Galp: só a da fatura EDP é uma percentagem geral', () =>
 test('museus: são 37, e os fechados não aparecem como grátis', () => {
   const l = F.museus(), f = l.filter(x => x.tipo === 'Fechado');
   assert.equal(new Set(l.map(x => x.chave)).size, 37);
-  const s = l.filter(x => x.imagem);
+  const s = l.filter(x => x.imagem && !x.credito), c = l.filter(x => x.credito);
   assert.ok(s.length && s.every(x => /&url=https?:\/\/[a-z0-9.-]+\.pt$/.test(x.imagem)));
-  assert.ok(l.every(x => ['', 'escuro'].includes(x.fundo) && (!x.fundo || x.imagem)));
+  assert.ok(l.every(x => ['', 'escuro', 'foto'].includes(x.fundo) && (!x.fundo || x.imagem) && (x.fundo === 'foto') === !!x.credito));
+  assert.ok(c.length && c.every(x => x.credito.autor && /^https:\/\/thumb\.wikimedia\.org\//.test(x.imagem) &&
+    /^https:\/\/commons\.wikimedia\.org\/wiki\/File:.+\.jpe?g$/i.test(x.credito.link) && /^https:\/\/creativecommons\.org\/licenses\/by(-sa)?\/\d\.0\/$/.test(x.credito.licencaLink)));
+  assert.ok(fs.readFileSync(path.join(__dirname, '../site/index.html'), 'utf8').match(/img-src ([^;]+)/)[1].split(' ').includes('https://thumb.wikimedia.org'));
   assert.ok(f.length && f.every(x => x.valor === '' && /^Fechado/.test(x.titulo)));
 });
 test('Vodafone Happy: lê os parceiros e salta os passos da app', () => {
