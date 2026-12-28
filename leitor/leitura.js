@@ -278,4 +278,35 @@ function lerHappy(html) {
     });
   }).filter(Boolean);
 }
-module.exports = { lerHappy, texto, chaveLoja, lerDesconto, lerOnde, dataIso, oferta, lerEnfermeiros, lerCartaoJovemMapa, lerCartaoJovemLista, lerCartaoJovemParceiro, lerBeruby, lerPicodiLojas, lerPicodiLoja, lerMbwayCashback, lerMbwayPromos, lerMbwayPromo };
+
+/* ---------- Edenred (vantagens do utilizador do cartão) ---------- */
+
+/** Filtros da página e o nome que ajuda a arrumar a loja. Se uma loja está em vários, ganha o primeiro. */
+var EDENRED = [['animais', 'Animais'], ['combustivel', 'Combustível'], ['servicos-auto', 'Serviços auto'], ['telecomunicacoes', 'Telecomunicações'],
+  ['jornais-e-revistas', 'Cultura'], ['ginasios-e-desporto', 'Ginásios e desporto'], ['moda', 'Moda'], ['alimentacao', 'Alimentação'],
+  ['beleza', 'Beleza'], ['seguros-planos', 'Seguros'], ['financas', 'Finanças'], ['formacao', 'Formação'], ['educacao', 'Formação'],
+  ['infancia', 'Crianças'], ['tecnologia', 'Tecnologia'], ['cultura-e-lazer', 'Cultura e lazer'], ['energia', 'Energia'], ['casa', 'Casa'],
+  ['saude-e-bem-estar', 'Saúde'], ['apoio-senior', 'Serviços']];
+
+function lerEdenred(html) {
+  return String(html).split('class="benefits-col"').slice(1).map(function (b) {
+    var titulo = texto((b.match(/class="beneficts-title"[^>]*>([\s\S]*?)<\/div>/) || [])[1]);
+    var corpo = (b.match(/class="text-small"[^>]*>([\s\S]*?)<\/div>/) || [])[1] || '', t = texto(corpo);
+    if (!titulo || /regressa em breve/i.test(t)) return null; // anunciada, mas suspensa
+    // O nome só vem no texto do logótipo; quando falta, é o primeiro negrito que não fala do desconto, ou o ficheiro da imagem
+    var img = (b.match(/<img[^>]*>/) || [''])[0], nome = texto((img.match(/\balt="([^"]*)"/) || [])[1]).replace(/ logo$/i, '').replace(/^Izodoro$/, 'Izidoro');
+    if (!nome || nome.length > 45) nome = (corpo.match(/<strong>[\s\S]*?<\/strong>/g) || []).map(texto).filter(function (s) { return s && !/\d|descont|ofert/i.test(s); })[0]
+      || ((img.match(/\bsrc="[^"]*\/([^"\/]+)\.\w+"/) || [])[1] || '').replace(/[-_]+/g, ' ').trim();
+    if (!nome) return null;
+    var minimo = (t.match(/(?:superior(?:es)? a|acima dos?) (\d+) ?€/) || [])[1], onde = lerOnde(t);
+    if (onde === 'online' && /combustível|também n|presencia|quiosque|serviços de/i.test(t)) onde = '';
+    var parcial = /primeir[ao] (encomenda|mensalidade|fatura|subscri)|(?<!cuidadosamente )selecionad|uma seleção|taxa de|minutos adicionais|lojas diferentes por dia|1ª classe|renting/i.test(t);
+    return oferta({
+      id: 'er:' + chaveLoja(nome) + ':' + chaveLoja(titulo), fonte: 'Edenred', loja: nome, camada: 'desconto', tipo: 'Desconto de utilizador',
+      desconto: /\bdesde\b|\bpor \d|cartão combust/i.test(titulo) ? {} : lerDesconto(titulo), titulo: titulo, onde: onde, ambito: parcial ? 'selecionado' : 'geral',
+      link: 'https://www.edenred.pt/programa-descontos-vantagens/',
+      notas: (parcial ? 'Só em parte dos produtos ou serviços. ' : '') + (minimo ? 'Compras acima de ' + minimo + ' €. ' : '') + 'Para utilizadores do cartão Edenred. Condições na app MyEdenred.'
+    });
+  }).filter(Boolean);
+}
+module.exports = { EDENRED, lerEdenred, lerHappy, texto, chaveLoja, lerDesconto, lerOnde, dataIso, oferta, lerEnfermeiros, lerCartaoJovemMapa, lerCartaoJovemLista, lerCartaoJovemParceiro, lerBeruby, lerPicodiLojas, lerPicodiLoja, lerMbwayCashback, lerMbwayPromos, lerMbwayPromo };

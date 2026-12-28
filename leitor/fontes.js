@@ -85,6 +85,29 @@ async function mbway() {
   return semRepetidos(cash.concat(promos));
 }
 
+// Só o programa de quem usa o cartão; o dos estabelecimentos é outra página.
+async function edenred() {
+  const base = 'https://www.edenred.pt/programa-descontos-vantagens/', categoria = {};
+  let todas = [];
+  for (let p = 1; p <= 40; p++) {
+    const html = exigir(await buscar(p > 1 ? `${base}page/${p}/` : base), 'Edenred');
+    todas = todas.concat(L.lerEdenred(html));
+    if (!html.includes(`${base}page/${p + 1}/`)) break;
+    await esperar(1000);
+  }
+  // Os cartões não dizem a categoria: vê-se em que filtro aparecem. Se um filtro falhar, a loja arruma-se pelo nome.
+  for (const [filtro, nome] of L.EDENRED) {
+    for (let p = 1; p <= 10; p++) {
+      await esperar(1000);
+      const html = await buscar(`${base}${p > 1 ? `page/${p}/` : ''}?filtro_vantagens=${filtro}`) || '';
+      L.lerEdenred(html).forEach(o => { categoria[o.id] = categoria[o.id] || nome; });
+      if (html.split('class="benefits-col"').length < 10) break; // 9 por página
+    }
+  }
+  todas.forEach(o => { o.categoria = categoria[o.id] || ''; });
+  return semRepetidos(todas);
+}
+
 async function happy() {
   return semRepetidos(L.lerHappy(exigir(await buscar('https://www.vodafone.pt/happy.html'), 'Vodafone Happy')));
 }
@@ -95,5 +118,6 @@ module.exports = {
   'Picodi': { ler: picodi, dias: 1, partes: 7 },
   'beruby': { ler: beruby, dias: 1 },
   'MB WAY UP!': { ler: mbway, dias: 1 },
-  'Vodafone Happy': { ler: happy, dias: 7 }
+  'Vodafone Happy': { ler: happy, dias: 7 },
+  'Edenred': { ler: edenred, dias: 7 }
 };

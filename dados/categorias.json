@@ -195,6 +195,7 @@
   "Geostar",
   "Guerin",
   "Hertz Ride",
+  "Lugar ao Sol",
   "Meliá",
   "Memmo",
   "Monte da Ameixa",
@@ -202,14 +203,18 @@
   "Natura Art Camping",
   "Olhar Poente",
   "Orbitur",
+  "Pestana",
   "SEE Countries",
   "Salema Eco Camp",
   "TAP Air Portugal",
   "The Gift Coral Expanded",
   "Topo Car Tents",
+  "Tribos&Montanhas",
   "Uber",
   "Vila Galé",
   "Vueling",
+  "We Road",
+  "Wotels",
   "eCooltra"
  ],
  "Desporto": [
@@ -272,7 +277,8 @@
   "My Magic Store",
   "Pitusca Family Shop",
   "Planet Party",
-  "Vertbaudet"
+  "Vertbaudet",
+  "the inventors"
  ],
  "Animais": [
   "AlmaVET",
@@ -330,6 +336,7 @@
   "Amazon",
   "Colorfoto",
   "Freeport",
+  "Mygon",
   "eBay"
  ]
 }

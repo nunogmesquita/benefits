@@ -91,3 +91,18 @@ test('Vodafone Happy: lê os parceiros e salta os passos da app', () => {
   const b = (id, t) => `<li id="${id}" class="js-carousel-slide carousel__slide" data-slide="0"><picture><img alt="x" title="${t}" class="a"/></picture></li>`;
   assert.deepEqual(L.lerHappy(b('compras-0', 'Nike') + b('viagens_-1', 'Vila Galé') + b('carousel-0', 'Passo 1')).map(x => [x.loja, x.categoria, x.valor]), [['Nike', '', ''], ['Vila Galé', 'Viagens', '']]);
 });
+test('Edenred: nome, condições, ofertas suspensas e categoria vazia', () => {
+  const c = (alt, titulo, corpo, img = 'x.png') => `<div class="benefits-col"><img src="https://www.edenred.pt/wp-content/uploads/${img}" alt="${alt}" /><div class="beneficts-title">${titulo}</div><div class="beneficts-body"><div class="text-small"><p>${corpo}</p></div></div></div>`;
+  const l = L.lerEdenred([
+    c('111 Vinhos', '10% de desconto', '10% de desconto na loja online e também no Wine Bar'),
+    c('', '15% de desconto', 'a <strong>adidas</strong>&nbsp;é <strong>usufrua de 15% de desconto</strong> na loja online da adidas'),
+    c('', 'Desconto de até 10 cênt./litro', '<strong>desconto de até 10 cênt./litro</strong> em combustível na <strong>Repsol</strong>: saldo na App My Repsol'),
+    c('Treine no VivaGym, escolha o plano certo para si, com descontos.', 'Até 5€/mês', 'Treine', 'vivagym.jpg'),
+    c('Opto SIC', '50% na primeira mensalidade', 'Esta vantagem regressa em breve.'),
+    c('Ayvens', '150€ em Cartão Combustível', 'Ao efetuar o renting do seu automóvel'),
+    c('Nutrium Care', 'Consultas desde 9,99€', 'consultas'),
+    c('Rituals', '15% de desconto', 'compras de valor igual ou superior a 25€')].join(''));
+  assert.deepEqual(l.map(x => [x.loja, x.valor + x.unidade, x.onde, x.ambito].join()), ['111 Vinhos,10%,,geral', 'adidas,15%,online,geral', 'Repsol,0.1€/L,,geral',
+    'vivagym,5€,,geral', 'Ayvens,,,selecionado', 'Nutrium Care,,,geral', 'Rituals,15%,,geral']);
+  assert.match(l[6].notas, /acima de 25 €/); assert.ok(l.every(x => !x.codigo && x.camada === 'desconto'));
+});

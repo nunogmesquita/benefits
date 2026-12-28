@@ -9,6 +9,7 @@ Página que junta descontos e cashback de várias fontes e calcula o melhor comb
 | beruby, MB WAY UP! | Todos os dias |
 | Picodi | 1/7 das lojas por dia, porque o site recusa muitos pedidos seguidos |
 | Ordem dos Enfermeiros, Cartão Jovem, Vodafone Happy | Uma vez por semana (do Happy só se leem os parceiros, o desconto vê-se na app) |
+| Edenred | Uma vez por semana, só as vantagens de quem usa o cartão. As marcadas "regressa em breve" ficam de fora |
 | Coverflex | À mão, em `dados/coverflex.json` (sem códigos, que são só para membros) |
 | Cartão Continente | À mão, em `dados/continente.json`: só as marcas, o desconto vê-se no site |
 | Parcerias EDP e Galp | À mão, em `dados/parcerias.json` |
