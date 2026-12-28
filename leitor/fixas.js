@@ -46,8 +46,11 @@ function lerCsv(txt) {
 }
 // As campanhas do novobanco só se veem na app; sem ligação própria, fica a das condições do programa.
 const CONDICOES_NB = 'https://www.novobanco.pt/content/dam/novobancopublicsites/docs/pdfs/contas-produto/termos_condicoes_cashback.pdf.coredownload.inline.pdf';
+/** Ícone do site da loja, para as que nenhuma fonte dá logótipo. O serviço é o do Google, que já serve as letras da página. */
+const icone = site => 'https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&size=128&url=' + (/^https:/.test(site) ? site : 'http://' + site);
+const sites = (lista = json('sites.json')) => Object.fromEntries(Object.entries(lista).map(([n, s]) => [L.chaveLoja(n), s]));
 // loja;fonte;tipo;desconto;onde;validade;link;notas
-function minhas(txt = fs.readFileSync(path.join(DADOS, 'minhas.csv'), 'utf8')) {
+function minhas(txt = fs.readFileSync(path.join(DADOS, 'minhas.csv'), 'utf8'), site = sites()) {
   return lerCsv(txt).slice(1).filter(l => l[0]).map(([loja, fonte = 'Outro', tipo = '', valor = '', onde = '', validade = '', link = '', notas = '']) => {
     const cash = /cash/i.test(tipo), nb = /novo\s*banco/i.test(fonte);
     const desconto = /^\d+([.,]\d+)?$/.test(valor) ? valor + '%' : valor;
@@ -56,7 +59,8 @@ function minhas(txt = fs.readFileSync(path.join(DADOS, 'minhas.csv'), 'utf8')) {
       camada: nb ? 'cartao' : /continente/i.test(fonte) ? 'fidelizacao' : cash ? (/mb\s*way/i.test(fonte) ? 'app' : 'cartao') : 'desconto',
       tipo: cash ? 'Cashback' : 'Desconto', desconto: L.lerDesconto(desconto), titulo: (cash ? 'Cashback ' : '') + desconto,
       onde: /online/i.test(onde) ? 'online' : /loja/i.test(onde) ? 'loja' : '', validade: L.dataIso(validade) || validade, link: link || (nb ? CONDICOES_NB : ''),
-      notas: [nb ? 'Abre a campanha na app do novobanco antes de pagar.' : '', notas].filter(Boolean).join(' ')
+      notas: [nb ? 'Abre a campanha na app do novobanco antes de pagar.' : '', notas].filter(Boolean).join(' '),
+      imagem: site[L.chaveLoja(loja)] ? icone(site[L.chaveLoja(loja)]) : ''
     });
   });
 }
@@ -66,4 +70,4 @@ function nomesIguais(pares = json('nomes-iguais.json')) {
 const categorias = () => json('categorias.json');
 /** Dia em que se copiou à mão cada fonte que só se vê numa app. */
 const lidasAMao = () => json('lidas-a-mao.json');
-module.exports = { coverflex, continente, parcerias, museus, minhas, nomesIguais, categorias, lidasAMao, lerCsv };
+module.exports = { coverflex, continente, parcerias, museus, minhas, sites, nomesIguais, categorias, lidasAMao, lerCsv };

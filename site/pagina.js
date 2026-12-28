@@ -56,10 +56,11 @@
   }
 
   /* Logótipos, do site com os melhores para o pior. Se um não abrir, tenta-se o seguinte; sem nenhum, fica a inicial. */
-  var LOGOS = ['MB WAY UP!', 'beruby', 'Picodi', 'Edenred', 'Cartão Jovem', 'Vodafone Happy', 'Ordem dos Enfermeiros'];
+  var LOGOS = ['MB WAY UP!', 'beruby', 'Picodi', 'Edenred', 'Cartão Jovem', 'Vodafone Happy', 'Ordem dos Enfermeiros', 'novobanco'];
+  function ordemLogo(o) { var i = LOGOS.indexOf(o.fonte); return i < 0 ? LOGOS.length : i; }
   function imagens(of) {
     return of.filter(function (o) { return /^https:\/\//.test(o.imagem || ''); })
-      .sort(function (a, b) { return LOGOS.indexOf(a.fonte) - LOGOS.indexOf(b.fonte); })
+      .sort(function (a, b) { return ordemLogo(a) - ordemLogo(b); })
       .map(function (o) { return o.imagem; })
       .filter(function (u, i, t) { return t.indexOf(u) === i; });
   }

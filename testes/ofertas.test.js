@@ -106,6 +106,13 @@ test('logótipos: cada fonte dá um endereço completo, num site que a página d
   const csp = fs.readFileSync(path.join(__dirname, '../site/index.html'), 'utf8').match(/img-src ([^;]+)/)[1].split(' ');
   for (const u of i) assert.ok(csp.includes(new URL(u).origin), u);
 });
+test('logótipos: o ícone do site da loja, só para as que estão em sites.json', () => {
+  const txt = 'loja;fonte;tipo;desconto\nPó de Talco;novobanco;Cashback;5\nSem Site;novobanco;Cashback;5\n', [a, b] = F.minhas(txt, { podetalco: 'podetalco.com' });
+  assert.match(a.imagem, /&url=http:\/\/podetalco\.com$/); assert.equal(b.imagem, '');
+  assert.ok(fs.readFileSync(path.join(__dirname, '../site/index.html'), 'utf8').match(/img-src ([^;]+)/)[1].split(' ').includes(new URL(a.imagem).origin));
+  const nomes = new Set(F.minhas().map(x => x.chave));
+  for (const [k, s] of Object.entries(F.sites())) { assert.ok(nomes.has(k), k); assert.match(s, /^(https:\/\/)?[a-z0-9.-]+\.[a-z]+$/); }
+});
 test('logótipos: sem imagem, ou com um endereço que não é https, fica vazio', () => {
   const b = p => L.lerBeruby(JSON.stringify({ widgets: [{ id: 1, name: 'A', payment: '1%', image_path: p }] }), '')[0].imagem;
   assert.deepEqual([b(undefined), b('javascript:alert(1)'), b('http://x.pt/a.png')], ['', '', '']);
