@@ -18,38 +18,17 @@ test('junta grafias diferentes da mesma loja', () => {
     assert.equal(L.chaveLoja(a), L.chaveLoja(b));
   assert.notEqual(L.chaveLoja('Hertz'), L.chaveLoja('Hertz Ride'));
 });
-test('exemplo dado: 100€, 10% + 2,8% de cashback = 87,48€', () => {
-  const r = Motor.calcular([o('portal', 2.8), o('desconto', 10)], 100);
-  assert.equal(r.final.toFixed(2), '87.48');
+test('a melhor oferta ignora expirados e prefere as da loja toda', () => {
+  const l = [o('desconto', 40, { ambito: 'selecionado' }), o('desconto', 30, { validade: '2026-08-31' }), o('app', 1), o('desconto', 10)];
+  assert.equal(Motor.melhor(l, hoje).valor, 10);
+  assert.equal(Motor.melhor(l.slice(0, 2), hoje).valor, 40);
+  assert.equal(Motor.melhor([o('desconto', '')], hoje), null);
 });
-test('dois cashbacks contam sobre o que se paga, não um sobre o outro', () => {
-  assert.equal(Motor.calcular([o('app', 5), o('cartao', 5)], 100).final.toFixed(2), '90.00');
+test('a melhor oferta: % antes de €, e em empate a que não é "até"', () => {
+  assert.equal(Motor.melhor([o('desconto', 76, { unidade: '€' }), o('desconto', 5)], hoje).valor, 5);
+  assert.ok(!Motor.melhor([o('desconto', 5, { ate: true }), o('desconto', 5)], hoje).ate);
 });
-test('não junta dois portais, nem online com loja', () => {
-  assert.equal(Motor.par(o('portal', 1), o('portal', 2)).r, 'nao');
-  assert.equal(Motor.par(o('portal', 1, { onde: 'online' }), o('app', 2, { onde: 'loja' })).r, 'nao');
-});
-test('código de fora com portal é incerto; código do Picodi com Picodi é sim', () => {
-  assert.equal(Motor.par(o('portal', 1, { fonte: 'beruby' }), o('desconto', 2, { fonte: 'Coverflex' })).r, 'incerto');
-  assert.equal(Motor.par(o('portal', 1, { fonte: 'Picodi' }), o('desconto', 2, { fonte: 'Picodi' })).r, 'sim');
-});
-test('o que testaste manda', () => {
-  const t = [{ chave: 'x', a: 'Coverflex', b: 'beruby', ok: true }], a = o('portal', 1, { fonte: 'beruby' }), b = o('desconto', 2, { fonte: 'Coverflex' });
-  assert.equal(Motor.par(a, b, t).r, 'sim');
-  t.push({ chave: 'x', a: 'beruby', b: 'Coverflex', ok: false });
-  assert.equal(Motor.par(a, b, t).r, 'nao');
-});
-test('o melhor combo ignora expirados e ofertas só para alguns artigos', () => {
-  const l = [o('desconto', 40, { ambito: 'selecionado' }), o('desconto', 30, { validade: '2026-08-31' }), o('desconto', 10), o('app', 1)];
-  const m = Motor.melhor(l, { hoje });
-  assert.equal(m.poupa.toFixed(1), '10.9');
-});
-test('por omissão não sugere combos incertos', () => {
-  const l = [o('desconto', 10, { fonte: 'Coverflex' }), o('portal', 4, { fonte: 'beruby' })];
-  assert.equal(Motor.melhor(l, { hoje }).lista.length, 1);
-  assert.equal(Motor.melhor(l, { hoje, aceitar: 'incerto' }).lista.length, 2);
-});
-test('MB WAY com várias percentagens na mesma loja: só a mais baixa entra na conta', () => {
+test('MB WAY com várias percentagens na mesma loja: só a mais baixa vale na loja toda', () => {
   const b = p => `<div class="iwt-text"> Paez </div><p>${p}% cashback<br /> Ao pagares com serviço MB WAY nas lojas físicas</p>`;
   assert.deepEqual([...L.lerMbwayCashback(b(20) + b(10) + b(5))].map(x => [x.valor, x.ambito, x.onde].join()), ['20,selecionado,loja', '10,selecionado,loja', '5,geral,loja']);
 });
@@ -71,21 +50,16 @@ test('nada do que é público traz códigos ou ligações de parceiro da Coverfl
   if (!fs.existsSync(p)) return; // só existe no computador de quem tem a lista completa
   for (const o of JSON.parse(fs.readFileSync(p))) if (o.promo_code && o.promo_code !== 'Coverflex') assert.ok(!publico.includes('"' + o.promo_code + '"'), o.partner_name);
 });
-test('uma oferta com máximo nunca passa dele', () => {
-  const edp = o('parceria', 10, { maximo: 10 });
-  assert.equal(Motor.calcular([edp], 50).volta, 5); assert.equal(Motor.calcular([edp], 300).volta, 10);
-});
-test('parcerias EDP e Galp: só a da fatura EDP entra sozinha na conta', () => {
+test('parcerias EDP e Galp: só a da fatura EDP é uma percentagem geral', () => {
   const l = F.parcerias();
   assert.equal(new Set(l.map(x => x.id)).size, l.length);
   assert.deepEqual(l.filter(x => x.unidade === '%' && x.ambito === 'geral').map(x => [x.loja, x.valor, x.maximo, x.ate]), [['EDP', 10, 10, true]]);
-  for (const x of l) { assert.ok(Motor.CAMADAS.includes(x.camada), x.id); assert.match(x.link, /^https:\/\/www\.(edp|galp|pingodoce)\./); }
+  for (const x of l) { assert.match(x.link, /^https:\/\/www\.(edp|galp|pingodoce)\./); }
 });
 test('museus: são 37, e os fechados não aparecem como grátis', () => {
   const l = F.museus(), f = l.filter(x => x.tipo === 'Fechado');
   assert.equal(new Set(l.map(x => x.chave)).size, 37);
   assert.ok(f.length && f.every(x => x.valor === '' && /^Fechado/.test(x.titulo)));
-  assert.equal(Motor.calcular([l.find(x => x.tipo === 'Grátis')], 15).final, 0);
 });
 test('Vodafone Happy: lê os parceiros e salta os passos da app', () => {
   const b = (id, t) => `<li id="${id}" class="js-carousel-slide carousel__slide" data-slide="0"><picture><img alt="x" title="${t}" class="a"/></picture></li>`;

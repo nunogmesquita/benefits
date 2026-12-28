@@ -1,6 +1,6 @@
 # Descontos cá de casa
 
-Página que junta descontos e cashback de várias fontes e calcula o melhor combo por loja. É estática (GitHub Pages) e as ofertas são lidas uma vez por dia por uma tarefa do GitHub Actions. Não há dependências para instalar.
+Página que junta descontos e cashback de várias fontes: o desconto, as condições e a ligação para cada oferta. É estática (GitHub Pages) e as ofertas são lidas uma vez por dia por uma tarefa do GitHub Actions. Não há dependências para instalar.
 
 ## Fontes
 
@@ -41,11 +41,9 @@ Cada loja fica numa só categoria. Se uma estiver mal arrumada, põe o nome dela
 
 Quando a mesma loja aparece com dois nomes, junta-os em `dados/nomes-iguais.json`.
 
-## Regras dos combos
+## O valor na lista
 
-Usa-se no máximo uma oferta de cada tipo: desconto ou código, site de cashback, cartão, MB WAY, parceria (EDP e Galp) e fidelização. Os descontos baixam o preço e cada cashback é uma percentagem do que se paga. As regras estão em `site/motor.js`.
-
-O que marcas como "Testei e funcionou" fica guardado só nesse aparelho.
+Cada loja mostra a sua melhor oferta: primeiro as que valem na loja toda, depois as percentagens antes dos euros. Os descontos não se somam. A regra está em `site/motor.js`.
 
 ## Correr no computador
 

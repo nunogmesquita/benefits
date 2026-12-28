@@ -22,12 +22,11 @@
 <main class="larg">
   <div id="cats" class="cats" role="group" aria-label="Categoria"></div>
   <div class="filtros">
-    <label>Ordenar por <select id="ordem"><option value="combo">Combos primeiro</option><option value="poupa">Maior poupança</option><option value="fim">A acabar primeiro</option><option value="nome">Nome, de A a Z</option></select></label>
+    <label>Ordenar por <select id="ordem"><option value="poupa">Maior desconto</option><option value="fim">A acabar primeiro</option><option value="nome">Nome, de A a Z</option></select></label>
     <label>Fonte <select id="fonte"><option value="">Todas</option></select></label>
-    <label class="visto"><input type="checkbox" id="combo"> Só com combo</label>
     <p id="info" role="status">A abrir as ofertas…</p>
   </div>
-  <div class="grelha" id="grelha"><div id="coluna"><ul id="lista"></ul><button type="button" id="mais" class="b" hidden>Mostrar mais</button></div><section id="talao" class="talao" aria-label="Talão" hidden></section></div>
+  <div class="grelha" id="grelha"><div id="coluna"><ul id="lista"></ul><button type="button" id="mais" class="b" hidden>Mostrar mais</button></div><section id="talao" class="talao" aria-label="Ofertas da loja" hidden></section></div>
 </main>
 <footer class="larg"><details><summary>Quando foi atualizado</summary><ul id="estado"></ul></details></footer>
 <script src="motor.js"></script>
