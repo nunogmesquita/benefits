@@ -25,9 +25,9 @@ function continente(lista = json('continente.json'), site = sites()) {
   }));
 }
 /** Vantagens dos clientes EDP e Galp. A camada "parceria" é dinheiro que volta depois, em saldo ou na fatura. */
-function parcerias(lista = json('parcerias.json')) {
+function parcerias(lista = json('parcerias.json'), site = sites()) {
   return lista.map(p => L.oferta({ camada: 'parceria', ...p, id: 'pa:' + p.id,
-    desconto: p.valor ? { valor: p.valor, unidade: p.unidade, ate: p.ate } : {} }));
+    desconto: p.valor ? { valor: p.valor, unidade: p.unidade, ate: p.ate } : {}, imagem: logotipo(p.loja, site) }));
 }
 /** Acesso 52: 52 dias grátis por ano, a contar para todos os museus juntos. */
 function museus(lista = json('museus.json')) {
