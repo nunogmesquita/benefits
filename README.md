@@ -56,7 +56,9 @@ Vêm dos mesmos sites que as ofertas (campo `imagem` em `site/dados.json`) e abr
 ```
 node leitor/atualizar.js     # lê o que estiver por atualizar
 node --test 'testes/*.test.js'
-npx serve site
+python3 -m http.server 4180 --bind 127.0.0.1 --directory site
 ```
+
+O último comando mostra a página em http://127.0.0.1:4180, só neste computador.
 
 Projeto pessoal, sem ligação às marcas. Confirma sempre as condições em cada fonte.
