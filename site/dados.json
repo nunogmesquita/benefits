@@ -1,12 +1,12 @@
-{"atualizado":"2026-12-28 08:35",
+{"atualizado":"2026-12-28 08:37",
 "fontes":{
  "Picodi": {
-  "ok": "2026-12-28T08:35:02.807Z",
-  "parte": 0,
-  "total": 2178
+  "ok": "2026-12-28T08:36:24.276Z",
+  "parte": 1,
+  "total": 2180
  },
  "Ordem dos Enfermeiros": {
-  "ok": "2026-12-25T10:52:18.547Z",
+  "ok": "2026-12-28T08:36:24.276Z",
   "total": 670
  },
  "Cartão Jovem": {
@@ -15,20 +15,21 @@
   "erro": "Cartão Jovem não respondeu"
  },
  "beruby": {
-  "ok": "2026-12-28T08:35:02.807Z",
+  "ok": "2026-12-28T08:36:24.276Z",
   "total": 727
  },
  "MB WAY UP!": {
-  "ok": "2026-12-28T08:35:02.807Z",
+  "ok": "2026-12-28T08:36:24.276Z",
   "total": 160
  },
  "Vodafone Happy": {
-  "ok": "2026-12-25T10:52:18.547Z",
+  "ok": "2026-12-28T08:36:24.276Z",
   "total": 52
  },
  "Edenred": {
   "ok": "2026-12-28T08:33:24.611Z",
-  "total": 115
+  "total": 115,
+  "erro": "Edenred não respondeu"
  }
 },
 "categorias":{
@@ -4035,7 +4036,6 @@
 {"id":"pc:amazon-es:137449","fonte":"Picodi","loja":"Amazon","chave":"amazon","camada":"desconto","tipo":"Código","ambito":"selecionado","titulo":"Desconto de 15% em produtos selecionados com código promocional Amazon","link":"https://www.picodi.com/pt/amazon-es#cid=137449","onde":"online","notas":"Código visível na página do Picodi"},
 {"id":"pc:amazon-es:137921","fonte":"Picodi","loja":"Amazon","chave":"amazon","camada":"desconto","tipo":"Código","valor":15,"unidade":"%","ambito":"selecionado","titulo":"15% de desconto em pedidos selecionados com código promocional Amazon","link":"https://www.picodi.com/pt/amazon-es#cid=137921","onde":"online","notas":"Código visível na página do Picodi"},
 {"id":"pc:amazon-es:138445","fonte":"Picodi","loja":"Amazon","chave":"amazon","camada":"desconto","tipo":"Código","valor":20,"unidade":"%","ambito":"selecionado","titulo":"código promocional Amazon: 20% de desconto em blocos magnéticos para crianças","link":"https://www.picodi.com/pt/amazon-es#cid=138445","onde":"online","notas":"Código visível na página do Picodi"},
-{"id":"pc:amazon-es:140056","fonte":"Picodi","loja":"Amazon","chave":"amazon","camada":"promo","tipo":"Promoção","ambito":"selecionado","titulo":"Entrega grátis na primeira encomenda para novos clientes | New customers only. T&Cs apply.","link":"https://www.picodi.com/pt/amazon-es#cid=140056","onde":"online","validade":"2026-12-27"},
 {"id":"pc:anker:133025","fonte":"Picodi","loja":"Anker","chave":"anker","camada":"promo","tipo":"Promoção","ambito":"selecionado","titulo":"Envio GRÁTIS em produtos selecionados | Anker Aliexpress","link":"https://www.picodi.com/pt/anker#cid=133025","onde":"online","validade":"2027-01-31"},
 {"id":"pc:anker:134698","fonte":"Picodi","loja":"Anker","chave":"anker","camada":"desconto","tipo":"Código","ambito":"selecionado","titulo":"$16 de desconto em pedidos acima de $149 com código promocional Anker","link":"https://www.picodi.com/pt/anker#cid=134698","onde":"online","notas":"Código visível na página do Picodi"},
 {"id":"pc:anker:134699","fonte":"Picodi","loja":"Anker","chave":"anker","camada":"desconto","tipo":"Código","ambito":"selecionado","titulo":"$23 de desconto em pedidos acima de $199 com código promocional Anker","link":"https://www.picodi.com/pt/anker#cid=134699","onde":"online","notas":"Código visível na página do Picodi"},
@@ -4540,11 +4540,13 @@
 {"id":"pc:emirates:138848","fonte":"Picodi","loja":"Emirates","chave":"emirates","camada":"desconto","tipo":"Código","valor":5,"unidade":"%","ambito":"selecionado","titulo":"5% em Premium Economy e Business Class para estudantes | cupom de desconto Emirates","link":"https://www.picodi.com/pt/emirates#cid=138848","onde":"online","validade":"2027-03-31","notas":"Código visível na página do Picodi"},
 {"id":"pc:emirates:138850","fonte":"Picodi","loja":"Emirates","chave":"emirates","camada":"desconto","tipo":"Código","ate":true,"ambito":"selecionado","titulo":"Até 150€ em Classe Executiva para membros do Real Madrid | cupom de desconto Emirates","link":"https://www.picodi.com/pt/emirates#cid=138850","onde":"online","notas":"Código visível na página do Picodi"},
 {"id":"pc:emirates:138851","fonte":"Picodi","loja":"Emirates","chave":"emirates","camada":"desconto","tipo":"Código","ate":true,"ambito":"selecionado","titulo":"Até 50€ em Classe Económica para membros do Real Madrid | cupom de desconto Emirates","link":"https://www.picodi.com/pt/emirates#cid=138851","onde":"online","notas":"Código visível na página do Picodi"},
+{"id":"pc:eneba:103570","fonte":"Picodi","loja":"eneba","chave":"eneba","camada":"promo","tipo":"Promoção","ambito":"selecionado","titulo":"eneba: jogos de Arcade desde 1,68€","link":"https://www.picodi.com/pt/eneba#cid=103570","onde":"online"},
 {"id":"pc:eneba:109669","fonte":"Picodi","loja":"eneba","chave":"eneba","camada":"promo","tipo":"Promoção","ambito":"selecionado","titulo":"eneba: jogos da categoria lutas desde 0,42€","link":"https://www.picodi.com/pt/eneba#cid=109669","onde":"online"},
 {"id":"pc:eneba:110308","fonte":"Picodi","loja":"eneba","chave":"eneba","camada":"promo","tipo":"Promoção","ambito":"selecionado","titulo":"Dezembro | Ofertas imperdíveis com código de desconto eneba","link":"https://www.picodi.com/pt/eneba#cid=110308","onde":"online"},
 {"id":"pc:eneba:132075","fonte":"Picodi","loja":"eneba","chave":"eneba","camada":"desconto","tipo":"Código","valor":10,"unidade":"%","ambito":"selecionado","titulo":"10% de desconto na Eneba com código de desconto eneba","link":"https://www.picodi.com/pt/eneba#cid=132075","onde":"online","notas":"Código visível na página do Picodi"},
 {"id":"pc:eneba:138722","fonte":"Picodi","loja":"eneba","chave":"eneba","camada":"desconto","tipo":"Código","valor":15,"unidade":"%","ambito":"selecionado","titulo":"15% de desconto extra em jogos selecionados com código de desconto eneba","link":"https://www.picodi.com/pt/eneba#cid=138722","onde":"online","notas":"Código visível na página do Picodi"},
-{"id":"pc:eneba:139781","fonte":"Picodi","loja":"eneba","chave":"eneba","camada":"desconto","tipo":"Código","valor":10,"unidade":"%","ambito":"selecionado","titulo":"10% extra em Lattices, Shark Cards e Robux com código de desconto eneba","link":"https://www.picodi.com/pt/eneba#cid=139781","onde":"online","notas":"Código visível na página do Picodi"},
+{"id":"pc:eneba:139781","fonte":"Picodi","loja":"eneba","chave":"eneba","camada":"desconto","tipo":"Código","valor":10,"unidade":"%","ambito":"selecionado","titulo":"10% de desconto em moedas e saldo selecionados com código de desconto eneba","link":"https://www.picodi.com/pt/eneba#cid=139781","onde":"online","notas":"Código visível na página do Picodi"},
+{"id":"pc:eneba:85668","fonte":"Picodi","loja":"eneba","chave":"eneba","camada":"promo","tipo":"Promoção","valor":70,"unidade":"%","ambito":"selecionado","titulo":"Promoção eneba: 70% de desconto em jogos nas vendas em flash","link":"https://www.picodi.com/pt/eneba#cid=85668","onde":"online"},
 {"id":"pc:ericeira-surf-shop:104802","fonte":"Picodi","loja":"Ericeira Surf Shop","chave":"ericeirasurfshop","camada":"promo","tipo":"Promoção","valor":50,"unidade":"%","ambito":"selecionado","titulo":"Ericeira Surf Shop | até 50% off em t-shirts selecionadas","link":"https://www.picodi.com/pt/ericeira-surf-shop#cid=104802","onde":"online"},
 {"id":"pc:ericeira-surf-shop:109526","fonte":"Picodi","loja":"Ericeira Surf Shop","chave":"ericeirasurfshop","camada":"promo","tipo":"Promoção","ambito":"selecionado","titulo":"Ericeira Surf Shop: chinelos desde 15€","link":"https://www.picodi.com/pt/ericeira-surf-shop#cid=109526","onde":"online"},
 {"id":"pc:ericeira-surf-shop:109527","fonte":"Picodi","loja":"Ericeira Surf Shop","chave":"ericeirasurfshop","camada":"promo","tipo":"Promoção","valor":20,"unidade":"%","ambito":"selecionado","titulo":"Ericeira Surf Shop: calças masculinas até 20% off","link":"https://www.picodi.com/pt/ericeira-surf-shop#cid=109527","onde":"online"},
@@ -4943,7 +4945,7 @@
 {"id":"pc:lefties:cashback","fonte":"Picodi","loja":"Lefties","chave":"lefties","camada":"portal","tipo":"Cashback","valor":3.2,"unidade":"%","ambito":"geral","titulo":"Cashback 3,2%","link":"https://www.picodi.com/pt/lefties","onde":"online","notas":"Entra na loja a partir do Picodi"},
 {"id":"pc:lego:109690","fonte":"Picodi","loja":"Lego","chave":"lego","camada":"promo","tipo":"Promoção","ambito":"selecionado","titulo":"Lego: Batman desde 5,99€","link":"https://www.picodi.com/pt/lego#cid=109690","onde":"online"},
 {"id":"pc:lego:110114","fonte":"Picodi","loja":"Lego","chave":"lego","camada":"promo","tipo":"Promoção","ambito":"selecionado","titulo":"Poupe muito com estas ofertas de Dezembro","link":"https://www.picodi.com/pt/lego#cid=110114","onde":"online"},
-{"id":"pc:lego:139782","fonte":"Picodi","loja":"Lego","chave":"lego","camada":"desconto","tipo":"Código","ambito":"selecionado","titulo":"Até 50 € de desconto em compras desde 200 € com código promocional Lego","link":"https://www.picodi.com/pt/lego#cid=139782","onde":"online","notas":"Código visível na página do Picodi"},
+{"id":"pc:lego:139782","fonte":"Picodi","loja":"Lego","chave":"lego","camada":"desconto","tipo":"Código","ate":true,"ambito":"selecionado","titulo":"Até 50 € de desconto em compras desde 200 € com código promocional Lego","link":"https://www.picodi.com/pt/lego#cid=139782","onde":"online","notas":"Código visível na página do Picodi"},
 {"id":"pc:lego:81506","fonte":"Picodi","loja":"Lego","chave":"lego","camada":"promo","tipo":"Promoção","valor":30,"unidade":"%","ambito":"selecionado","titulo":"Lego: Promoções até 30% OFF","link":"https://www.picodi.com/pt/lego#cid=81506","onde":"online","validade":"2027-01-31"},
 {"id":"pc:lego:81507","fonte":"Picodi","loja":"Lego","chave":"lego","camada":"promo","tipo":"Promoção","ambito":"selecionado","titulo":"Lego: Decoração de casa desde 17,99€","link":"https://www.picodi.com/pt/lego#cid=81507","onde":"online"},
 {"id":"pc:lego:82506","fonte":"Picodi","loja":"Lego","chave":"lego","camada":"promo","tipo":"Promoção","ambito":"selecionado","titulo":"Lego: Portes GRÁTIS","link":"https://www.picodi.com/pt/lego#cid=82506","onde":"online"},
@@ -5259,6 +5261,7 @@
 {"id":"pc:odisseias:110117","fonte":"Picodi","loja":"Odisseias","chave":"odisseias","camada":"promo","tipo":"Promoção","ambito":"selecionado","titulo":"Odisseias | promoções irrecusáveis para Dezembro","link":"https://www.picodi.com/pt/odisseias#cid=110117","onde":"online","validade":"2027-01-31"},
 {"id":"pc:odisseias:121182","fonte":"Picodi","loja":"Odisseias","chave":"odisseias","camada":"desconto","tipo":"Código","valor":40,"unidade":"%","ate":true,"ambito":"selecionado","titulo":"Até 40% de desconto extra no Natal com código promocional Odisseias","link":"https://www.picodi.com/pt/odisseias#cid=121182","onde":"online","notas":"Código visível na página do Picodi"},
 {"id":"pc:odisseias:130162","fonte":"Picodi","loja":"Odisseias","chave":"odisseias","camada":"desconto","tipo":"Código","valor":5,"unidade":"%","ambito":"selecionado","titulo":"Promoções de Natal: 5% extra em presentes de Natal com código promocional Odisseias","link":"https://www.picodi.com/pt/odisseias#cid=130162","onde":"online","notas":"Código visível na página do Picodi"},
+{"id":"pc:odisseias:130531","fonte":"Picodi","loja":"Odisseias","chave":"odisseias","camada":"desconto","tipo":"Código","valor":40,"unidade":"%","ambito":"selecionado","titulo":"Adeus 2026!: até 40% de desconto extra com código promocional Odisseias","link":"https://www.picodi.com/pt/odisseias#cid=130531","onde":"online","validade":"2026-12-31","notas":"Código visível na página do Picodi"},
 {"id":"pc:odisseias:139757","fonte":"Picodi","loja":"Odisseias","chave":"odisseias","camada":"desconto","tipo":"Código","valor":50,"unidade":"%","ambito":"selecionado","titulo":"50% de cashback com código promocional Odisseias","link":"https://www.picodi.com/pt/odisseias#cid=139757","onde":"online","notas":"Código visível na página do Picodi"},
 {"id":"pc:odisseias:75786","fonte":"Picodi","loja":"Odisseias","chave":"odisseias","camada":"promo","tipo":"Promoção","valor":80,"unidade":"%","ambito":"selecionado","titulo":"Experiências Românticas na Odisseias até 80% OFF","link":"https://www.picodi.com/pt/odisseias#cid=75786","onde":"online","validade":"2027-01-31"},
 {"id":"pc:odisseias:82158","fonte":"Picodi","loja":"Odisseias","chave":"odisseias","camada":"desconto","tipo":"Código","valor":5,"unidade":"€","ambito":"selecionado","titulo":"código promocional Odisseias: 5€ OFF","link":"https://www.picodi.com/pt/odisseias#cid=82158","onde":"online","validade":"2027-01-31","notas":"Código visível na página do Picodi"},
@@ -5301,7 +5304,7 @@
 {"id":"pc:pandora:109468","fonte":"Picodi","loja":"Pandora","chave":"pandora","camada":"promo","tipo":"Promoção","ambito":"selecionado","titulo":"Pandora: presentes para filhas desde 15€","link":"https://www.picodi.com/pt/pandora#cid=109468","onde":"online","validade":"2027-01-31"},
 {"id":"pc:pandora:109469","fonte":"Picodi","loja":"Pandora","chave":"pandora","camada":"promo","tipo":"Promoção","ambito":"selecionado","titulo":"Pandora: presentes para mães desde 19€","link":"https://www.picodi.com/pt/pandora#cid=109469","onde":"online"},
 {"id":"pc:pandora:110112","fonte":"Picodi","loja":"Pandora","chave":"pandora","camada":"promo","tipo":"Promoção","ambito":"selecionado","titulo":"Encontre as melhores promoções de Dezembro na Pandora","link":"https://www.picodi.com/pt/pandora#cid=110112","onde":"online"},
-{"id":"pc:pandora:138378","fonte":"Picodi","loja":"Pandora","chave":"pandora","camada":"desconto","tipo":"Código","ambito":"selecionado","titulo":"Até 35€ de desconto em conjuntos de presentes selecionados | cupão Pandora","link":"https://www.picodi.com/pt/pandora#cid=138378","onde":"online","notas":"Código visível na página do Picodi"},
+{"id":"pc:pandora:138378","fonte":"Picodi","loja":"Pandora","chave":"pandora","camada":"desconto","tipo":"Código","ate":true,"ambito":"selecionado","titulo":"Até 35€ de desconto em conjuntos de presentes selecionados | cupão Pandora","link":"https://www.picodi.com/pt/pandora#cid=138378","onde":"online","notas":"Código visível na página do Picodi"},
 {"id":"pc:pandora:81516","fonte":"Picodi","loja":"Pandora","chave":"pandora","camada":"promo","tipo":"Promoção","ambito":"selecionado","titulo":"Pandora: Colares de Prata desde 29€","link":"https://www.picodi.com/pt/pandora#cid=81516","onde":"online"},
 {"id":"pc:pandora:81517","fonte":"Picodi","loja":"Pandora","chave":"pandora","camada":"promo","tipo":"Promoção","ambito":"selecionado","titulo":"Briancos Pendentes desde 20€ na Pandora","link":"https://www.picodi.com/pt/pandora#cid=81517","onde":"online"},
 {"id":"pc:pandora:cashback","fonte":"Picodi","loja":"Pandora","chave":"pandora","camada":"portal","tipo":"Cashback","valor":1.5,"unidade":"%","ambito":"geral","titulo":"Cashback 1,5%","link":"https://www.picodi.com/pt/pandora","onde":"online","notas":"Entra na loja a partir do Picodi"},
@@ -5844,7 +5847,7 @@
 {"id":"pc:tous:132140","fonte":"Picodi","loja":"Tous","chave":"tous","camada":"desconto","tipo":"Código","valor":10,"unidade":"%","ambito":"selecionado","titulo":"10% de desconto com código promocional Tous","link":"https://www.picodi.com/pt/tous#cid=132140","onde":"online","notas":"Código visível na página do Picodi"},
 {"id":"pc:tous:135647","fonte":"Picodi","loja":"Tous","chave":"tous","camada":"desconto","tipo":"Código","valor":10,"unidade":"%","ambito":"selecionado","titulo":"10% de desconto na primera compra | código promocional Tous","link":"https://www.picodi.com/pt/tous#cid=135647","onde":"online","notas":"Código visível na página do Picodi"},
 {"id":"pc:tous:136898","fonte":"Picodi","loja":"Tous","chave":"tous","camada":"desconto","tipo":"Código","valor":10,"unidade":"%","ambito":"selecionado","titulo":"10% de desconto na primera compra | código promocional Tous","link":"https://www.picodi.com/pt/tous#cid=136898","onde":"online","notas":"Código visível na página do Picodi"},
-{"id":"pc:tous:140054","fonte":"Picodi","loja":"Tous","chave":"tous","camada":"promo","tipo":"Promoção","valor":15,"unidade":"%","ambito":"selecionado","titulo":"15% de desconto com 1 pulseira e 2 charms TOUS UNIVERSE na Tous","link":"https://www.picodi.com/pt/tous#cid=140054","onde":"online","validade":"2026-12-26"},
+{"id":"pc:tous:140108","fonte":"Picodi","loja":"Tous","chave":"tous","camada":"promo","tipo":"Promoção","valor":50,"unidade":"%","ate":true,"ambito":"selecionado","titulo":"Até 50% de desconto nos saldos da Tous","link":"https://www.picodi.com/pt/tous#cid=140108","onde":"online","validade":"2026-12-29"},
 {"id":"pc:tous:81372","fonte":"Picodi","loja":"Tous","chave":"tous","camada":"promo","tipo":"Promoção","valor":50,"unidade":"%","ambito":"selecionado","titulo":"-50% Clutch TOUS Essential multi rosa","link":"https://www.picodi.com/pt/tous#cid=81372","onde":"online","validade":"2027-01-31"},
 {"id":"pc:tous:82161","fonte":"Picodi","loja":"Tous","chave":"tous","camada":"desconto","tipo":"Código","valor":10,"unidade":"%","ambito":"geral","titulo":"10% de desconto na primeira compra | código promocional Tous","link":"https://www.picodi.com/pt/tous#cid=82161","onde":"online","notas":"Código visível na página do Picodi"},
 {"id":"pc:tous:cashback","fonte":"Picodi","loja":"Tous","chave":"tous","camada":"portal","tipo":"Cashback","valor":5,"unidade":"%","ambito":"geral","titulo":"Cashback 5%","link":"https://www.picodi.com/pt/tous","onde":"online","notas":"Entra na loja a partir do Picodi"},
