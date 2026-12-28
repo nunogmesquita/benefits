@@ -44,6 +44,7 @@ function comFixas(estado, fixas) {
     .concat(fixas.coverflex(), fixas.continente(), fixas.parcerias(), fixas.museus(), fixas.minhas());
   const iguais = fixas.nomesIguais();
   estado.ofertas.forEach(o => { o.chave = iguais[o.chave] || o.chave; });
+  if (fixas.completarLogotipos) fixas.completarLogotipos(estado.ofertas);
   estado.categorias = require('./categorias').agrupar(estado.ofertas, fixas.categorias ? fixas.categorias() : {});
   // Ficam fora de "fontes" para o vigiar.js não se queixar delas
   estado.manuais = Object.fromEntries(Object.entries(fixas.lidasAMao ? fixas.lidasAMao() : {})

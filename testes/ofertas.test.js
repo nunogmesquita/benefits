@@ -137,6 +137,16 @@ test('logótipos: o ícone do site da loja, só para as que estão em sites.json
   const [c] = F.minhas(txt, { podetalco: { site: 'https://podetalco.com/logo.png', fundo: 'escuro' } });
   assert.deepEqual([c.imagem, c.fundo, b.fundo], ['https://podetalco.com/logo.png', 'escuro', '']);
 });
+test('logótipos: o sites-lidas.json só serve as lojas que nenhuma fonte ilustra', () => {
+  const o = (fonte, loja, imagem) => L.oferta({ id: fonte + loja, fonte, loja, imagem });
+  const l = [o('A', 'Com', 'https://x.pt/a.png'), o('B', 'Com'), o('A', 'Sem'), o('A', 'Outra')];
+  F.completarLogotipos(l, { com: 'com.pt', sem: 'sem.pt' });
+  assert.deepEqual(l.map(x => x.imagem.split('&url=').pop()), ['https://x.pt/a.png', '', 'http://sem.pt', '']);
+  const csp = fs.readFileSync(path.join(__dirname, '../site/index.html'), 'utf8').match(/img-src ([^;]+)/)[1].split(' ');
+  for (const loja of Object.keys(JSON.parse(fs.readFileSync(path.join(__dirname, '../dados/sites-lidas.json'), 'utf8')))) {
+    const x = [o('A', loja)]; F.completarLogotipos(x); assert.ok(csp.includes(new URL(x[0].imagem).origin), loja);
+  }
+});
 test('logótipos: sem imagem, ou com um endereço que não é https, fica vazio', () => {
   const b = p => L.lerBeruby(JSON.stringify({ widgets: [{ id: 1, name: 'A', payment: '1%', image_path: p }] }), '')[0].imagem;
   assert.deepEqual([b(undefined), b('javascript:alert(1)'), b('http://x.pt/a.png')], ['', '', '']);

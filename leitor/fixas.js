@@ -12,6 +12,11 @@ function logotipo(loja, site) {
   return { imagem: /^https:\/\/[^/]+\/./.test(u) ? u : u && icone(u), fundo: s.fundo };
 }
 
+/** Para as lojas das fontes lidas que vêm sem logótipo em todas elas (sites-lidas.json). */
+function completarLogotipos(ofertas, site = sites(json('sites-lidas.json'))) {
+  const com = new Set(ofertas.filter(o => o.imagem).map(o => o.chave));
+  ofertas.forEach(o => { if (!com.has(o.chave)) Object.assign(o, logotipo(o.loja, site)); });
+}
 function coverflex(lista = json('coverflex.json'), site = sites()) {
   return lista.map(c => L.oferta({
     id: 'cf:' + c.id, fonte: 'Coverflex', loja: c.loja, camada: 'desconto', tipo: 'Desconto de membro',
@@ -82,4 +87,4 @@ function nomesIguais(pares = json('nomes-iguais.json')) {
 const categorias = () => json('categorias.json');
 /** Dia em que se copiou à mão cada fonte que só se vê numa app. */
 const lidasAMao = () => json('lidas-a-mao.json');
-module.exports = { coverflex, continente, parcerias, museus, minhas, sites, nomesIguais, categorias, lidasAMao, lerCsv };
+module.exports = { coverflex, continente, parcerias, museus, minhas, sites, completarLogotipos, nomesIguais, categorias, lidasAMao, lerCsv };
