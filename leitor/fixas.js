@@ -64,4 +64,6 @@ function nomesIguais(pares = json('nomes-iguais.json')) {
   return Object.fromEntries(pares.map(([a, b]) => [L.chaveLoja(a), L.chaveLoja(b)]));
 }
 const categorias = () => json('categorias.json');
-module.exports = { coverflex, continente, parcerias, museus, minhas, nomesIguais, categorias, lerCsv };
+/** Dia em que se copiou à mão cada fonte que só se vê numa app. */
+const lidasAMao = () => json('lidas-a-mao.json');
+module.exports = { coverflex, continente, parcerias, museus, minhas, nomesIguais, categorias, lidasAMao, lerCsv };

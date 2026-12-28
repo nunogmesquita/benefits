@@ -15,7 +15,7 @@ Página que junta descontos e cashback de várias fontes: o desconto, as condiç
 | Cartão Continente | À mão, em `dados/continente.json`: só as marcas, o desconto vê-se no site |
 | Parcerias EDP e Galp | À mão, em `dados/parcerias.json` |
 | Museus grátis (Acesso 52) | À mão, em `dados/museus.json`. Quando um reabrir, apaga-lhe o `fechado` |
-| novobanco e outras | À mão, em `dados/minhas.csv` |
+| novobanco e outras | À mão, em `dados/minhas.csv`. Quando voltares a copiar o novobanco, muda a data em `dados/lidas-a-mao.json` |
 
 Se uma fonte falhar, ficam as ofertas anteriores e o rodapé da página diz desde quando. Ao fim de 15 dias sem uma leitura boa, a tarefa falha e o GitHub avisa por email.
 

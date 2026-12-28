@@ -45,6 +45,9 @@ function comFixas(estado, fixas) {
   const iguais = fixas.nomesIguais();
   estado.ofertas.forEach(o => { o.chave = iguais[o.chave] || o.chave; });
   estado.categorias = require('./categorias').agrupar(estado.ofertas, fixas.categorias ? fixas.categorias() : {});
+  // Ficam fora de "fontes" para o vigiar.js não se queixar delas
+  estado.manuais = Object.fromEntries(Object.entries(fixas.lidasAMao ? fixas.lidasAMao() : {})
+    .map(([n, dia]) => [n, { dia, total: estado.ofertas.filter(o => o.fonte === n).length }]));
   return estado;
 }
 
@@ -52,7 +55,7 @@ function comFixas(estado, fixas) {
 function escrever(e) {
   const limpa = o => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== '' && v !== false && v !== undefined));
   const linhas = e.ofertas.map(limpa).sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0).map(o => JSON.stringify(o));
-  return `{"atualizado":${JSON.stringify(e.atualizado)},\n"fontes":${JSON.stringify(e.fontes, null, 1)},\n"categorias":${JSON.stringify(e.categorias || {}, null, 1)},\n"ofertas":[\n${linhas.join(',\n')}\n]}\n`;
+  return `{"atualizado":${JSON.stringify(e.atualizado)},\n"fontes":${JSON.stringify(e.fontes, null, 1)},\n"manuais":${JSON.stringify(e.manuais || {}, null, 1)},\n"categorias":${JSON.stringify(e.categorias || {}, null, 1)},\n"ofertas":[\n${linhas.join(',\n')}\n]}\n`;
 }
 
 /** No GitHub saltam-se as fontes "mac". Com --mac leem-se só essas, e só se estiver na altura ou se a última tentativa falhou. */

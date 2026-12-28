@@ -44,7 +44,9 @@
     $('estado').replaceChildren.apply($('estado'), Object.keys(D.fontes).map(function (n) {
       var f = D.fontes[n];
       return el('li', { class: f.erro ? 'mau' : '', texto: n + ': ' + f.total + ' ofertas, lidas a ' + dia(f.ok) + (f.erro ? '. A última tentativa falhou: ' + f.erro : '') });
-    }));
+    }).concat(Object.keys(D.manuais || {}).map(function (n) {
+      return el('li', { texto: n + ': ' + D.manuais[n].total + ' ofertas, lidas a ' + data(D.manuais[n].dia) });
+    })));
     listar();
   }
   /* Entre "SAMSUNG", "samsung" e "Samsung", mostra a última. */

@@ -47,6 +47,10 @@ test('novobanco: sem ligação própria leva às condições do programa, e nenh
   assert.equal(new Set(l.map(x => x.id)).size, l.length);
   for (const x of l) { assert.ok(x.valor > 0 && x.camada === 'cartao' && x.tipo === 'Cashback', x.loja); assert.match(x.link, /^https:\/\/www\.novobanco\.pt\//); }
 });
+test('as fontes copiadas à mão têm data e ofertas', () => {
+  const l = F.minhas();
+  for (const [n, dia] of Object.entries(F.lidasAMao())) { assert.match(dia, /^\d{4}-\d\d-\d\d$/); assert.ok(l.some(x => x.fonte === n), n); }
+});
 test('nada do que é público traz códigos ou ligações de parceiro da Coverflex', () => {
   const p = path.join(__dirname, '../privado/coverflex-completo.json');
   const publico = fs.readFileSync(path.join(__dirname, '../dados/coverflex.json'), 'utf8') + (fs.existsSync(path.join(__dirname, '../site/dados.json')) ? fs.readFileSync(path.join(__dirname, '../site/dados.json'), 'utf8').split('\n').filter(l => l.includes('"cf:')).join('\n') : '');
