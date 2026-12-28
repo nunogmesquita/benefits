@@ -114,7 +114,7 @@ async function happy() {
 
 module.exports = {
   'Ordem dos Enfermeiros': { ler: enfermeiros, dias: 7 },
-  'Cartão Jovem': { ler: cartaoJovem, dias: 7 },
+  'Cartão Jovem': { ler: cartaoJovem, dias: 7, mac: true }, // do GitHub a ligação falha quase sempre
   'Picodi': { ler: picodi, dias: 1, partes: 7 },
   'beruby': { ler: beruby, dias: 1 },
   'MB WAY UP!': { ler: mbway, dias: 1 },

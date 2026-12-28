@@ -8,7 +8,8 @@ Página que junta descontos e cashback de várias fontes e calcula o melhor comb
 |---|---|
 | beruby, MB WAY UP! | Todos os dias |
 | Picodi | 1/7 das lojas por dia, porque o site recusa muitos pedidos seguidos |
-| Ordem dos Enfermeiros, Cartão Jovem, Vodafone Happy | Uma vez por semana (do Happy só se leem os parceiros, o desconto vê-se na app) |
+| Ordem dos Enfermeiros, Vodafone Happy | Uma vez por semana (do Happy só se leem os parceiros, o desconto vê-se na app) |
+| Cartão Jovem | Uma vez por semana, a partir do Mac, porque a ligação falha a partir do GitHub |
 | Edenred | Uma vez por semana, a partir do Mac, porque o site recusa os servidores do GitHub. Só as vantagens de quem usa o cartão. As marcadas "regressa em breve" ficam de fora |
 | Coverflex | À mão, em `dados/coverflex.json` (sem códigos, que são só para membros) |
 | Cartão Continente | À mão, em `dados/continente.json`: só as marcas, o desconto vê-se no site |
@@ -20,7 +21,7 @@ Se uma fonte falhar, ficam as ofertas anteriores e o rodapé da página diz desd
 
 ## Leitura no Mac
 
-O Mac verifica todos os dias às 19:30 se está na altura de ler o Edenred (de 7 em 7 dias, ou se a última tentativa falhou) e envia as ofertas para o `main`. Se estiver a dormir a essa hora, fá-lo quando acordar; se estiver desligado, no dia seguinte. Usa uma cópia só dele do repositório, em `~/Library/Application Support/descontos/repo`, e o registo fica em `~/Library/Logs/descontos.log`.
+O Mac verifica todos os dias às 19:30 se está na altura de ler o Edenred e o Cartão Jovem (de 7 em 7 dias, ou se a última tentativa falhou) e envia as ofertas para o `main`. Se estiver a dormir a essa hora, fá-lo quando acordar; se estiver desligado, no dia seguinte. Usa uma cópia só dele do repositório, em `~/Library/Application Support/descontos/repo`, e o registo fica em `~/Library/Logs/descontos.log`.
 
 ```
 sh leitor/instalar-mac.sh           # instalar, ou voltar a instalar
