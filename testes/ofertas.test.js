@@ -127,7 +127,15 @@ test('logótipos: o ícone do site da loja, só para as que estão em sites.json
   assert.match(F.coverflex([{ id: 'x', loja: 'Pó de Talco', valor: 5, unidade: '%' }], { podetalco: 'podetalco.com' })[0].imagem, /podetalco\.com$/);
   assert.ok(fs.readFileSync(path.join(__dirname, '../site/index.html'), 'utf8').match(/img-src ([^;]+)/)[1].split(' ').includes(new URL(a.imagem).origin));
   const nomes = new Set([...F.minhas(), ...F.coverflex(), ...F.continente(), ...F.parcerias()].map(x => x.chave));
-  for (const [k, s] of Object.entries(F.sites())) { assert.ok(nomes.has(k), k); assert.match(s, /^(https:\/\/)?[a-z0-9.-]+\.[a-z]+$/); }
+  const csp = fs.readFileSync(path.join(__dirname, '../site/index.html'), 'utf8').match(/img-src ([^;]+)/)[1].split(' ');
+  for (const [k, v] of Object.entries(F.sites())) {
+    const s = v.site || v;
+    assert.ok(nomes.has(k), k); assert.ok(typeof v === 'string' || v.fundo === 'escuro', k);
+    if (/^https:\/\/[^/]+\/./.test(s)) assert.ok(csp.includes(new URL(s).origin), s);
+    else assert.match(s, /^(https:\/\/)?[a-z0-9.-]+\.[a-z]+$/);
+  }
+  const [c] = F.minhas(txt, { podetalco: { site: 'https://podetalco.com/logo.png', fundo: 'escuro' } });
+  assert.deepEqual([c.imagem, c.fundo, b.fundo], ['https://podetalco.com/logo.png', 'escuro', '']);
 });
 test('logótipos: sem imagem, ou com um endereço que não é https, fica vazio', () => {
   const b = p => L.lerBeruby(JSON.stringify({ widgets: [{ id: 1, name: 'A', payment: '1%', image_path: p }] }), '')[0].imagem;

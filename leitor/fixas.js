@@ -6,7 +6,11 @@ const json = f => JSON.parse(fs.readFileSync(path.join(DADOS, f), 'utf8'));
 /** Ícone do site da loja, para as que nenhuma fonte dá logótipo. O serviço é o do Google, que já serve as letras da página. */
 const icone = site => 'https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&size=128&url=' + (/^https:/.test(site) ? site : 'http://' + site);
 const sites = (lista = json('sites.json')) => Object.fromEntries(Object.entries(lista).map(([n, s]) => [L.chaveLoja(n), s]));
-const logotipo = (loja, site) => site[L.chaveLoja(loja)] ? icone(site[L.chaveLoja(loja)]) : '';
+/** O endereço de um site dá o ícone; o de uma imagem (https://site/imagem.png) usa-se tal e qual. */
+function logotipo(loja, site) {
+  const s = site[L.chaveLoja(loja)] || '', u = s.site || s;
+  return { imagem: /^https:\/\/[^/]+\/./.test(u) ? u : u && icone(u), fundo: s.fundo };
+}
 
 function coverflex(lista = json('coverflex.json'), site = sites()) {
   return lista.map(c => L.oferta({
@@ -15,19 +19,19 @@ function coverflex(lista = json('coverflex.json'), site = sites()) {
     titulo: c.valor > 0 ? `${c.ate ? 'Até ' : ''}${String(c.valor).replace('.', ',')}${c.unidade} de desconto` : 'Condições especiais',
     link: c.site, categoria: c.categoria, ambito: c.outlet ? 'selecionado' : 'geral',
     notas: (c.outlet ? 'Só no outlet. ' : '') + 'Código e condições na app Coverflex',
-    imagem: logotipo(c.loja, site)
+    ...logotipo(c.loja, site)
   }));
 }
 function continente(lista = json('continente.json'), site = sites()) {
   return lista.map(n => L.oferta({
     id: 'cc:' + L.chaveLoja(n), fonte: 'Cartão Continente', loja: n, camada: 'fidelizacao', tipo: 'Marca associada',
-    titulo: 'Vê o desconto de hoje no Cartão Continente', link: 'https://cartaocontinente.pt/Parceiros.aspx', imagem: logotipo(n, site)
+    titulo: 'Vê o desconto de hoje no Cartão Continente', link: 'https://cartaocontinente.pt/Parceiros.aspx', ...logotipo(n, site)
   }));
 }
 /** Vantagens dos clientes EDP e Galp. A camada "parceria" é dinheiro que volta depois, em saldo ou na fatura. */
 function parcerias(lista = json('parcerias.json'), site = sites()) {
   return lista.map(p => L.oferta({ camada: 'parceria', ...p, id: 'pa:' + p.id,
-    desconto: p.valor ? { valor: p.valor, unidade: p.unidade, ate: p.ate } : {}, imagem: logotipo(p.loja, site) }));
+    desconto: p.valor ? { valor: p.valor, unidade: p.unidade, ate: p.ate } : {}, ...logotipo(p.loja, site) }));
 }
 /** Fotografia do Wikimedia Commons. As licenças CC pedem o autor, a página da fotografia e a da licença. */
 const credito = f => ({ autor: f.autor, licenca: f.licenca, link: 'https://commons.wikimedia.org/wiki/File:' + f.url.split('/').slice(-2)[0],
@@ -68,7 +72,7 @@ function minhas(txt = fs.readFileSync(path.join(DADOS, 'minhas.csv'), 'utf8'), s
       tipo: cash ? 'Cashback' : 'Desconto', desconto: L.lerDesconto(desconto), titulo: (cash ? 'Cashback ' : '') + desconto,
       onde: /online/i.test(onde) ? 'online' : /loja/i.test(onde) ? 'loja' : '', validade: L.dataIso(validade) || validade, link: link || (nb ? CONDICOES_NB : ''),
       notas: [nb ? 'Abre a campanha na app do novobanco antes de pagar.' : '', notas].filter(Boolean).join(' '),
-      imagem: logotipo(loja, site)
+      ...logotipo(loja, site)
     });
   });
 }
