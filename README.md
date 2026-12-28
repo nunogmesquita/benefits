@@ -23,6 +23,8 @@ Se uma fonte falhar, ficam as ofertas anteriores e o rodapé da página diz desd
 
 O Mac verifica todos os dias às 19:30 se está na altura de ler o Edenred e o Cartão Jovem (de 7 em 7 dias, ou se a última tentativa falhou) e envia as ofertas para o `main`. Se estiver a dormir a essa hora, fá-lo quando acordar; se estiver desligado, no dia seguinte. Usa uma cópia só dele do repositório, em `~/Library/Application Support/descontos/repo`, e o registo fica em `~/Library/Logs/descontos.log`.
 
+O código que vem do GitHub corre fechado: só lê essa cópia, só escreve `site/dados.json` e não abre outros programas. O guião que trata disso (`leitor/no-mac.sh`) é copiado para fora do repositório ao instalar; se o mudares, volta a instalar.
+
 ```
 sh leitor/instalar-mac.sh           # instalar, ou voltar a instalar
 sh leitor/instalar-mac.sh --tirar   # desligar
