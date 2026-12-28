@@ -61,8 +61,8 @@
   function imagens(of) {
     return of.filter(function (o) { return /^https:\/\//.test(o.imagem || ''); })
       .sort(function (a, b) { return ordemLogo(a) - ordemLogo(b); })
-      .map(function (o) { return o.imagem; })
-      .filter(function (u, i, t) { return t.indexOf(u) === i; });
+      .map(function (o) { return { url: o.imagem, escuro: o.fundo === 'escuro' }; })
+      .filter(function (x, i, t) { return t.findIndex(function (y) { return y.url === x.url; }) === i; });
   }
   function logo(l) {
     var caixa = el('span', { class: 'logo', 'aria-hidden': 'true' });
@@ -70,9 +70,10 @@
     if (!l.imagens.length) { inicial(); return caixa; }
     var img = el('img', { alt: '', loading: 'lazy', decoding: 'async', referrerpolicy: 'no-referrer', onerror: function () {
       l.imagens.shift(); // não volta a tentar a que falhou
-      if (l.imagens.length) img.src = l.imagens[0]; else inicial();
+      if (l.imagens.length) mostra(); else inicial();
     } });
-    img.src = l.imagens[0];
+    function mostra() { caixa.className = 'logo' + (l.imagens[0].escuro ? ' escuro' : ''); img.src = l.imagens[0].url; }
+    mostra();
     caixa.append(img);
     return caixa;
   }

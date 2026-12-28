@@ -68,6 +68,9 @@ test('parcerias EDP e Galp: só a da fatura EDP é uma percentagem geral', () =>
 test('museus: são 37, e os fechados não aparecem como grátis', () => {
   const l = F.museus(), f = l.filter(x => x.tipo === 'Fechado');
   assert.equal(new Set(l.map(x => x.chave)).size, 37);
+  const s = l.filter(x => x.imagem);
+  assert.ok(s.length && s.every(x => /&url=https?:\/\/[a-z0-9.-]+\.pt$/.test(x.imagem)));
+  assert.ok(l.every(x => ['', 'escuro'].includes(x.fundo) && (!x.fundo || x.imagem)));
   assert.ok(f.length && f.every(x => x.valor === '' && /^Fechado/.test(x.titulo)));
 });
 test('Vodafone Happy: lê os parceiros e salta os passos da app', () => {

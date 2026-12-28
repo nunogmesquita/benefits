@@ -36,7 +36,8 @@ function museus(lista = json('museus.json')) {
     tipo: m.fechado ? 'Fechado' : 'Grátis', desconto: m.fechado ? {} : { valor: 100, unidade: '%' },
     titulo: m.fechado ? 'Fechado para obras' + (/\d/.test(m.fechado) ? ' desde ' + m.fechado : '') : 'Entrada grátis, 52 dias por ano',
     link: 'https://www.gov.pt/noticias/museus-monumentos-e-palacios-com-entrada-gratis-52-dias-por-ano',
-    notas: [m.nota, m.fechado ? 'Confirma se já reabriu antes de ir.' : 'Leva o Cartão de Cidadão e o NIF. Os 52 dias contam para todos os museus da lista.'].filter(Boolean).join(' ')
+    notas: [m.nota, m.fechado ? 'Confirma se já reabriu antes de ir.' : 'Leva o Cartão de Cidadão e o NIF. Os 52 dias contam para todos os museus da lista.'].filter(Boolean).join(' '),
+    imagem: m.site ? icone(m.site) : '', fundo: m.fundo // "escuro" quando o logótipo é branco
   }));
 }
 

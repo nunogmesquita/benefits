@@ -78,7 +78,7 @@ function oferta(o) {
     valor: d.valor === undefined ? '' : d.valor, unidade: d.unidade || '', ate: !!d.ate,
     ambito: o.ambito || 'geral', titulo: o.titulo || '', codigo: o.codigo || '', link: o.link || '',
     onde: o.onde || '', local: o.local || '', categoria: o.categoria || '', validade: o.validade || '',
-    notas: o.notas || '', maximo: o.maximo || '', imagem: o.imagem || ''
+    notas: o.notas || '', maximo: o.maximo || '', imagem: o.imagem || '', fundo: o.fundo || ''
   };
 }
 

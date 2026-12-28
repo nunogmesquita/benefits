@@ -47,7 +47,7 @@ Cada loja mostra a sua melhor oferta: primeiro as que valem na loja toda, depois
 
 ## Os logótipos
 
-Vêm dos mesmos sites que as ofertas (campo `imagem` em `site/dados.json`) e abrem-se diretamente de lá, sem cópia no repositório. Se um não abrir, a página tenta o de outra fonte; sem nenhum, mostra a inicial da loja. As listas do novobanco e da Coverflex não trazem logótipos: usa-se o ícone do site da loja, que está em `dados/sites.json` (nome da loja e endereço; se o ícone não abrir, experimenta com `www.` ou com `https://` antes). Só lá estão as que têm um ícone próprio e um site confirmado; para acrescentar uma, junta uma linha. Um site novo tem de entrar também no `img-src` de `site/index.html`.
+Vêm dos mesmos sites que as ofertas (campo `imagem` em `site/dados.json`) e abrem-se diretamente de lá, sem cópia no repositório. Se um não abrir, a página tenta o de outra fonte; sem nenhum, mostra a inicial da loja. As listas do novobanco e da Coverflex não trazem logótipos: usa-se o ícone do site da loja, que está em `dados/sites.json` (nome da loja e endereço; se o ícone não abrir, experimenta com `www.` ou com `https://` antes). Só lá estão as que têm um ícone próprio e um site confirmado; para acrescentar uma, junta uma linha. Os museus têm o `site` em `dados/museus.json`, com `"fundo": "escuro"` quando o logótipo é branco. Um site novo tem de entrar também no `img-src` de `site/index.html`.
 
 ## Correr no computador
 
