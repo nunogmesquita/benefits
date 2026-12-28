@@ -1,0 +1,1372 @@
+{
+ "_": "Regras de leitor/moradas.js. sem: nomes comuns demais, nunca se procuram no OpenStreetMap. comeca: começos de nome que também contam. tipos: que tipo de sítio serve. soProprias: só as moradas da fonte. semOE: a morada da Ordem é a sede, não uma loja. fixos: coordenadas à mão. moradas: coordenadas certas para moradas com código postal errado ou impreciso.",
+ "sem": [
+  "accor",
+  "albano",
+  "alibaba",
+  "amazon",
+  "animalzan",
+  "apple",
+  "aromas",
+  "basilico",
+  "batnavo",
+  "bebe",
+  "bolt",
+  "booking",
+  "cafedopaco",
+  "cante",
+  "chocolatecompimenta",
+  "churrasqueiradaquinta",
+  "churrasqueiradavarzea",
+  "clinica",
+  "companhia",
+  "conca",
+  "cotidiano",
+  "cp",
+  "cru",
+  "dakar",
+  "desafios",
+  "dji",
+  "edp",
+  "emma",
+  "escondidinho",
+  "eva",
+  "facil",
+  "farfetch",
+  "farmacia",
+  "farmaciacentral",
+  "farmaciagoncalves",
+  "farmaciahigienica",
+  "farmaciamoderna",
+  "farmaciasilverio",
+  "fever",
+  "field",
+  "flag",
+  "flama",
+  "fora",
+  "gleba",
+  "haeger",
+  "iberia",
+  "inpost",
+  "intention",
+  "interflora",
+  "ipanema",
+  "isto",
+  "jimmy",
+  "kiwi",
+  "laparrilla",
+  "lojaortopedica",
+  "lola",
+  "lounge",
+  "manna",
+  "mariaazeitona",
+  "max",
+  "microsoft",
+  "miit",
+  "moinho",
+  "momo",
+  "mp",
+  "mundilar",
+  "newlife",
+  "newstory",
+  "novasbe",
+  "nubia",
+  "numa",
+  "observador",
+  "olisipo",
+  "optivisao",
+  "ora",
+  "origem",
+  "oscar",
+  "paul",
+  "peixaria",
+  "philips",
+  "quasar",
+  "quatropatas",
+  "queens",
+  "restaurantehorta",
+  "rs",
+  "ryanair",
+  "saboresdo",
+  "saobernardo",
+  "saopedro",
+  "selfish",
+  "siemens",
+  "skin",
+  "sofia",
+  "sol",
+  "stat",
+  "swiss",
+  "thehut",
+  "tinto",
+  "urbanart",
+  "velez",
+  "verisure",
+  "vertentenatural",
+  "wish",
+  "zumub"
+ ],
+ "comeca": {
+  "continente": [
+   "continente modelo",
+   "continente bom dia"
+  ],
+  "intermarche": [
+   "intermarche"
+  ],
+  "auchan": [
+   "auchan"
+  ],
+  "galp": [
+   "galp"
+  ],
+  "repsol": [
+   "repsol"
+  ],
+  "eurostars": [
+   "eurostars"
+  ],
+  "vilagale": [
+   "vila gale"
+  ],
+  "avis": [
+   "avis"
+  ],
+  "fitnessup": [
+   "fitness up"
+  ],
+  "lanidor": [
+   "lanidor"
+  ],
+  "santander": [
+   "santander"
+  ],
+  "meusuper": [
+   "meu super"
+  ],
+  "pingodoce": [
+   "pingo doce"
+  ],
+  "sabseg": [
+   "sabseg"
+  ],
+  "vodafone": [
+   "vodafone"
+  ],
+  "fabricadosoculos": [
+   "fabrica dos oculos"
+  ],
+  "tiffosi": [
+   "tiffosi"
+  ],
+  "iberostar": [
+   "iberostar"
+  ],
+  "topcar": [
+   "topcar"
+  ],
+  "fitnessfactory": [
+   "fitness factory"
+  ],
+  "telepizza": [
+   "telepizza"
+  ],
+  "vetmedis": [
+   "vetmedis"
+  ],
+  "glassdrive": [
+   "glassdrive"
+  ],
+  "noorisushiepots": [
+   "noori"
+  ],
+  "hertz": [
+   "hertz"
+  ],
+  "holmesplace": [
+   "holmes place"
+  ],
+  "vistaalegre": [
+   "vista alegre"
+  ],
+  "amourglamour": [
+   "amour glamour"
+  ],
+  "chaviarte": [
+   "chaviarte"
+  ],
+  "seaside": [
+   "seaside"
+  ],
+  "zoomarine": [
+   "zoomarine"
+  ],
+  "axisporto": [
+   "axis porto"
+  ],
+  "axisportoclub": [
+   "axis porto club"
+  ],
+  "axisvermar": [
+   "axis vermar"
+  ],
+  "axispontedelima": [
+   "axis ponte de lima"
+  ],
+  "orbitur": [
+   "orbitur"
+  ],
+  "prio": [
+   "prio"
+  ],
+  "tabernadoquinzena": [
+   "taberna do quinzena"
+  ],
+  "guerin": [
+   "guerin"
+  ],
+  "honda": [
+   "honda"
+  ],
+  "cinemacity": [
+   "cinema city"
+  ],
+  "memmo": [
+   "memmo"
+  ],
+  "autatlantis": [
+   "autatlantis"
+  ],
+  "madpizza": [
+   "madpizza"
+  ],
+  "ripcurl": [
+   "rip curl"
+  ],
+  "institutoptico": [
+   "institutoptico"
+  ],
+  "fitnesshut": [
+   "fitness hut"
+  ],
+  "clinicamedis": [
+   "clinica medis"
+  ],
+  "washstation": [
+   "wash station"
+  ],
+  "opticenter": [
+   "opticenter"
+  ],
+  "note": [
+   "note"
+  ],
+  "instanta": [
+   "instanta"
+  ],
+  "hendo": [
+   "hendo"
+  ],
+  "nike": [
+   "nike"
+  ],
+  "decenio": [
+   "decenio"
+  ],
+  "bodyconcept": [
+   "bodyconcept"
+  ],
+  "bowlinghouse": [
+   "bowling house"
+  ],
+  "rentx": [
+   "rentx"
+  ],
+  "wells": [
+   "wells"
+  ],
+  "iservices": [
+   "iservices"
+  ],
+  "zippy": [
+   "zippy"
+  ],
+  "asoka": [
+   "asoka"
+  ],
+  "pedrassalgadas": [
+   "pedras salgadas"
+  ],
+  "portopalacio": [
+   "porto palacio"
+  ],
+  "adidas": [
+   "adidas"
+  ],
+  "puma": [
+   "puma"
+  ],
+  "bbgourmet": [
+   "bbgourmet"
+  ],
+  "carglass": [
+   "carglass"
+  ],
+  "medidental": [
+   "medidental"
+  ],
+  "colorfoto": [
+   "colorfoto"
+  ],
+  "santini": [
+   "santini"
+  ],
+  "driveonholidays": [
+   "drive on holidays"
+  ],
+  "ris8tto": [
+   "ris8tto"
+  ],
+  "caravelonwheels": [
+   "caravel on wheels"
+  ],
+  "interdesign": [
+   "interdesign"
+  ],
+  "wock": [
+   "wock"
+  ],
+  "omelhorbolodechocolatedomundo": [
+   "o melhor bolo de chocolate do mundo"
+  ],
+  "banak": [
+   "banak"
+  ],
+  "theeditoryriverside": [
+   "the editory riverside"
+  ],
+  "theeditorygardenbaixa": [
+   "the editory garden baixa"
+  ],
+  "theeditoryboulevard": [
+   "the editory boulevard"
+  ],
+  "italianrepublic": [
+   "italian republic"
+  ],
+  "calvinklein": [
+   "calvin klein"
+  ],
+  "ysabelmora": [
+   "ysabel mora"
+  ],
+  "nood": [
+   "nood"
+  ],
+  "thegreenaffair": [
+   "the green affair"
+  ],
+  "laskasas": [
+   "laskasas"
+  ],
+  "depilconcept": [
+   "depilconcept"
+  ],
+  "assistxpert": [
+   "assistxpert"
+  ],
+  "autovidreira": [
+   "autovidreira"
+  ],
+  "bedlisbon": [
+   "bed lisbon"
+  ],
+  "tailssuperpets": [
+   "tails super pets"
+  ],
+  "ozepacheco": [
+   "o ze pacheco"
+  ],
+  "oculosparatodos": [
+   "oculos para todos"
+  ],
+  "prescription": [
+   "prescription"
+  ],
+  "lpoint": [
+   "lpoint"
+  ],
+  "riceme": [
+   "rice me"
+  ],
+  "ideaspaces": [
+   "idea spaces"
+  ],
+  "selllva": [
+   "selllva"
+  ],
+  "bagga": [
+   "bagga"
+  ],
+  "papajohns": [
+   "papa johns"
+  ],
+  "jardimzoologico": [
+   "jardim zoologico"
+  ],
+  "aquashow": [
+   "aquashow"
+  ],
+  "marriott": [
+   "marriott"
+  ],
+  "toppadel": [
+   "top padel"
+  ],
+  "clinicadotempo": [
+   "clinica do tempo"
+  ],
+  "trypmontijoparque": [
+   "tryp montijo parque"
+  ],
+  "csantosvp": [
+   "c santos vp"
+  ],
+  "conforama": [
+   "conforama"
+  ],
+  "olissippolapapalace": [
+   "olissippo lapa palace"
+  ],
+  "mycamp": [
+   "my camp"
+  ],
+  "museudeartepopular": [
+   "museu de arte popular"
+  ],
+  "museunacionaldotraje": [
+   "museu nacional do traje"
+  ],
+  "sesmarias": [
+   "sesmarias"
+  ],
+  "montedocolmeal": [
+   "monte do colmeal"
+  ],
+  "myforce": [
+   "myforce"
+  ],
+  "quake": [
+   "quake"
+  ],
+  "meliabraga": [
+   "melia braga"
+  ],
+  "bifanasdevendasnovas": [
+   "bifanas de vendas novas"
+  ],
+  "bricodepot": [
+   "brico depot"
+  ],
+  "albertooculista": [
+   "alberto oculista"
+  ],
+  "paez": [
+   "paez"
+  ],
+  "euronics": [
+   "euronics"
+  ],
+  "dreamfly": [
+   "dreamfly"
+  ],
+  "boticashotel": [
+   "boticas hotel"
+  ],
+  "midas": [
+   "midas"
+  ],
+  "abreu": [
+   "abreu"
+  ],
+  "guess": [
+   "guess"
+  ],
+  "ukinoterracealgarve": [
+   "ukino terrace algarve"
+  ],
+  "torredegomariz": [
+   "torre de gomariz"
+  ],
+  "fnac": [
+   "fnac"
+  ],
+  "premierdentalcenter": [
+   "premier dentalcenter"
+  ],
+  "goldcar": [
+   "goldcar"
+  ],
+  "pizzahut": [
+   "pizza hut"
+  ],
+  "crossandrun": [
+   "cross and run"
+  ],
+  "techbody": [
+   "techbody"
+  ],
+  "optimax": [
+   "optimax"
+  ],
+  "guacamole": [
+   "guacamole"
+  ],
+  "dominos": [
+   "dominos pizza",
+   "dominos"
+  ],
+  "andreopticas": [
+   "andre opticas"
+  ],
+  "kiko": [
+   "kiko milano"
+  ],
+  "pans": [
+   "pans e company"
+  ],
+  "intimissimi": [
+   "intimissimi uomo"
+  ],
+  "sacoor": [
+   "sacoor brothers",
+   "sacoor blue",
+   "sacoor outlet"
+  ],
+  "salsa": [
+   "salsa jeans"
+  ],
+  "freeport": [
+   "freeport lisboa fashion outlet"
+  ],
+  "impress": [
+   "impress especialistas"
+  ],
+  "flixbus": [
+   "flixbus"
+  ],
+  "quintadofojo": [
+   "golfe da quinta do fojo"
+  ],
+  "hardrockcafeporto": [
+   "hard rock cafe porto"
+  ],
+  "zarahome": [
+   "zara home"
+  ],
+  "kikoourivesarias": [
+   "kiko ourivesarias",
+   "kiko ouriversarias"
+  ],
+  "balancepilatesstudio": [
+   "bps balance pilates"
+  ],
+  "praiadalotaresort": [
+   "praia da lota resort"
+  ]
+ },
+ "tipos": {
+  "saba": "^amenity=parking$",
+  "continente": "^shop=supermarket$",
+  "intermarche": "^shop=supermarket$|^amenity=fuel$",
+  "auchan": "^shop=(supermarket|convenience)$",
+  "pingodoce": "^shop=(supermarket|convenience)$",
+  "galp": "^amenity=fuel$",
+  "repsol": "^amenity=fuel$",
+  "bp": "^amenity=fuel$",
+  "prio": "^amenity=fuel$",
+  "q8": "^amenity=fuel$",
+  "bxpress": "^amenity=fuel$",
+  "petroprix": "^amenity=fuel$",
+  "westernunion": "money_transfer|bureau",
+  "ludite": "greengrocer|supermarket",
+  "kiko": "cosmetics",
+  "freeport": "mall",
+  "pans": "fast_food|restaurant",
+  "aquashow": "theme_park|water_park",
+  "jardimzoologico": "^tourism=zoo$",
+  "zoomarine": "theme_park",
+  "euronics": "electronics|appliance",
+  "goldenergy": "^office=energy_supplier$",
+  "starwash": "car_wash",
+  "cleancar": "car_wash",
+  "dreamfly": "sports_centre|attraction",
+  "casadaguitarra": ".",
+  "theeditoryriverside": "hotel",
+  "rodonorte": "bus_station|travel|ticket",
+  "hippotrip": ".",
+  "tigredepapel": "books",
+  "wells": "^shop=(chemist|optician)$",
+  "wook": "books"
+ },
+ "soProprias": [
+  "saboresdaterra"
+ ],
+ "semOE": [],
+ "marcasCJ": {
+  "capricciosapizzasartesanais": "grupocapricciosa"
+ },
+ "fixos": {
+  "conventodecristo": [
+   [
+    39.6036,
+    -8.4194,
+    "Tomar"
+   ]
+  ],
+  "fortalezadesagres": [
+   [
+    37.001,
+    -8.948,
+    "Sagres"
+   ]
+  ],
+  "mosteirodealcobaca": [
+   [
+    39.5482,
+    -8.9787,
+    "Alcobaça"
+   ]
+  ],
+  "mosteirodesantamariadavitoria": [
+   [
+    39.6592,
+    -8.8256,
+    "Batalha"
+   ]
+  ],
+  "mosteirodosjeronimos": [
+   [
+    38.6978,
+    -9.2066,
+    "Belém, Lisboa"
+   ]
+  ],
+  "museudaceramica": [
+   [
+    39.3996,
+    -9.1304,
+    "Caldas da Rainha"
+   ]
+  ],
+  "museudaterrademiranda": [
+   [
+    41.4942,
+    -6.2744,
+    "Miranda do Douro"
+   ]
+  ],
+  "museuddiogodesousa": [
+   [
+    41.5461,
+    -8.4271,
+    "Braga"
+   ]
+  ],
+  "museudealbertosampaio": [
+   [
+    41.4429,
+    -8.2922,
+    "Guimarães"
+   ]
+  ],
+  "museudeartepopular": [
+   [
+    38.6936,
+    -9.2085,
+    "Belém, Lisboa"
+   ]
+  ],
+  "museudelamego": [
+   [
+    41.0975,
+    -7.806,
+    "Lamego"
+   ]
+  ],
+  "museudoabadedebacal": [
+   [
+    41.8058,
+    -6.7529,
+    "Bragança"
+   ]
+  ],
+  "museudosbiscainhos": [
+   [
+    41.5512,
+    -8.4298,
+    "Braga"
+   ]
+  ],
+  "museudrjoaquimmanso": [
+   [
+    39.6064,
+    -9.0764,
+    "Nazaré"
+   ]
+  ],
+  "museujosemalhoa": [
+   [
+    39.4008,
+    -9.134,
+    "Caldas da Rainha"
+   ]
+  ],
+  "museunacionaldamusica": [
+   [
+    38.9375,
+    -9.3269,
+    "Mafra"
+   ]
+  ],
+  "museunacionaldaresistenciaedaliberdade": [
+   [
+    39.3534,
+    -9.3809,
+    "Fortaleza de Peniche"
+   ]
+  ],
+  "museunacionaldearqueologia": [
+   [
+    38.6974,
+    -9.2071,
+    "Belém, Lisboa"
+   ]
+  ],
+  "museunacionaldearteantiga": [
+   [
+    38.7048,
+    -9.1614,
+    "Lisboa"
+   ]
+  ],
+  "museunacionaldeartecontemporaneachiado": [
+   [
+    38.7097,
+    -9.1411,
+    "Chiado, Lisboa"
+   ]
+  ],
+  "museunacionaldeconimbriga": [
+   [
+    40.0983,
+    -8.4904,
+    "Condeixa-a-Nova"
+   ]
+  ],
+  "museunacionaldeetnologia": [
+   [
+    38.7048,
+    -9.2085,
+    "Restelo, Lisboa"
+   ]
+  ],
+  "museunacionaldemachadodecastro": [
+   [
+    40.2091,
+    -8.4257,
+    "Coimbra"
+   ]
+  ],
+  "museunacionaldesoaresdosreis": [
+   [
+    41.1483,
+    -8.6218,
+    "Porto"
+   ]
+  ],
+  "museunacionaldoazulejo": [
+   [
+    38.7248,
+    -9.114,
+    "Lisboa"
+   ]
+  ],
+  "museunacionaldoscoches": [
+   [
+    38.6973,
+    -9.1987,
+    "Belém, Lisboa"
+   ]
+  ],
+  "museunacionaldoteatroedadanca": [
+   [
+    38.7748,
+    -9.1669,
+    "Lumiar, Lisboa"
+   ]
+  ],
+  "museunacionaldotraje": [
+   [
+    38.7752,
+    -9.1648,
+    "Lumiar, Lisboa"
+   ]
+  ],
+  "museunacionalfreimanueldocenaculo": [
+   [
+    38.572,
+    -7.9071,
+    "Évora"
+   ]
+  ],
+  "museunacionalgraovasco": [
+   [
+    40.6601,
+    -7.9108,
+    "Viseu"
+   ]
+  ],
+  "museurainhadleonor": [
+   [
+    38.0139,
+    -7.863,
+    "Beja"
+   ]
+  ],
+  "pacodosduquesecastelodeguimaraes": [
+   [
+    41.4465,
+    -8.2912,
+    "Guimarães"
+   ]
+  ],
+  "palacionacionaldaajuda": [
+   [
+    38.7075,
+    -9.1978,
+    "Ajuda, Lisboa"
+   ]
+  ],
+  "palacionacionaldemafra": [
+   [
+    38.9369,
+    -9.3259,
+    "Mafra"
+   ]
+  ],
+  "panteaonacional": [
+   [
+    38.715,
+    -9.1247,
+    "Lisboa"
+   ]
+  ],
+  "torredebelem": [
+   [
+    38.6916,
+    -9.2159,
+    "Belém, Lisboa"
+   ]
+  ],
+  "casamuseudranastaciogoncalves": [
+   [
+    38.7326,
+    -9.1463,
+    "Lisboa"
+   ]
+  ],
+  "novasbe": [
+   [
+    38.6783,
+    -9.327,
+    "Rua da Holanda, 1, 2775-405 Carcavelos"
+   ]
+  ],
+  "boalihealthyfood": [
+   [
+    38.76722,
+    -9.09631,
+    "Lisboa"
+   ]
+  ],
+  "bruxelasstore": [
+   [
+    41.14997,
+    -8.60627,
+    "Porto"
+   ],
+   [
+    41.1493,
+    -8.60608,
+    "Porto"
+   ],
+   [
+    41.1473,
+    -8.60663,
+    "Porto"
+   ],
+   [
+    41.14963,
+    -8.61667,
+    "Porto"
+   ],
+   [
+    38.75179,
+    -8.94189,
+    "Alcochete"
+   ],
+   [
+    41.55075,
+    -8.42249,
+    "Braga"
+   ]
+  ],
+  "deltacoffeehouse": [
+   [
+    38.71937,
+    -9.14416,
+    "Avenida da Liberdade, Lisboa"
+   ],
+   [
+    38.74561,
+    -9.09772,
+    "Prata Riverside, Lisboa"
+   ]
+  ],
+  "hardrockcafeporto": [
+   [
+    41.14722,
+    -8.61207,
+    "Porto"
+   ]
+  ],
+  "meiaduzia": [
+   [
+    41.14625,
+    -8.60723,
+    "Porto"
+   ]
+  ],
+  "quintadavacaria": [
+   [
+    41.15505,
+    -7.76889,
+    "Peso da Régua"
+   ]
+  ],
+  "racketsprosport": [
+   [
+    38.75275,
+    -9.16392,
+    "Estádio Universitário, Lisboa"
+   ]
+  ],
+  "restaurantebistro4": [
+   [
+    38.72233,
+    -9.14897,
+    "Lisboa"
+   ]
+  ],
+  "shaubefischer": [
+   [
+    38.74404,
+    -9.16767,
+    "Lisboa"
+   ]
+  ],
+  "restaurantemontemar": [
+   [
+    38.7011,
+    -9.47197,
+    "Avenida Nossa Senhora do Cabo, 2845, 2750-053 Cascais"
+   ],
+   [
+    38.70581,
+    -9.14846,
+    "Rua da Cintura do Porto de Lisboa, Lisboa"
+   ]
+  ],
+  "abrigodamontanhahotelruralespa": [
+   [
+    40.40464,
+    -7.64519,
+    "Rua do Comércio, 46, 6270-151 Sabugueiro"
+   ]
+  ],
+  "almalusabaixachiado": [
+   [
+    38.70833,
+    -9.13948,
+    "Baixa, Lisboa"
+   ]
+  ],
+  "delfinacantina": [
+   [
+    38.7083,
+    -9.13957,
+    "Baixa, Lisboa"
+   ]
+  ],
+  "camadafrancesinhas": [
+   [
+    41.55239,
+    -8.42748,
+    "Braga"
+   ],
+   [
+    41.54619,
+    -8.41485,
+    "Braga"
+   ],
+   [
+    41.35188,
+    -8.7414,
+    "Vila do Conde"
+   ],
+   [
+    41.53838,
+    -8.61151,
+    "Barcelos"
+   ],
+   [
+    40.92636,
+    -8.54372,
+    "Rua Doutor António Carlos Ferreira Soares, Santa Maria da Feira"
+   ],
+   [
+    41.45282,
+    -8.17185,
+    "Praça Mártires do Fascismo, Fafe"
+   ],
+   [
+    41.15693,
+    -8.63066,
+    "Porto"
+   ],
+   [
+    41.14185,
+    -8.63718,
+    "Porto"
+   ],
+   [
+    41.34387,
+    -8.47407,
+    "Rua de Francisco Moreira, Santo Tirso"
+   ]
+  ],
+  "donatella": [
+   [
+    38.70791,
+    -9.14617,
+    "Lisboa"
+   ]
+  ],
+  "hotelcasadaamieira": [
+   [
+    39.44198,
+    -8.76749,
+    "Amieira"
+   ]
+  ],
+  "hotelinglaterraestoril": [
+   [
+    38.70588,
+    -9.39502,
+    "Estoril"
+   ]
+  ],
+  "hotelnovasintra": [
+   [
+    38.80153,
+    -9.38329,
+    "Sintra"
+   ]
+  ],
+  "leitariaquintadopaco": [
+   [
+    41.15547,
+    -8.62902,
+    "Praça do Bom Sucesso, Porto"
+   ],
+   [
+    41.14774,
+    -8.61495,
+    "Praça Guilherme Gomes Fernandes, Porto"
+   ],
+   [
+    41.1764,
+    -8.68932,
+    "Rua Brito Capelo, Matosinhos"
+   ],
+   [
+    41.20963,
+    -8.68683,
+    "Matosinhos"
+   ],
+   [
+    41.18029,
+    -8.65459,
+    "Senhora da Hora"
+   ]
+  ],
+  "museudopresunto": [
+   [
+    41.44453,
+    -8.29825,
+    "Guimarães"
+   ]
+  ],
+  "parquedosmonges": [
+   [
+    39.54124,
+    -8.95542,
+    "Alcobaça"
+   ]
+  ],
+  "paztelfactorylaranjeiras": [
+   [
+    38.7548,
+    -9.17201,
+    "Rua Lúcio de Azevedo, 25B, 1600-145 Lisboa"
+   ]
+  ],
+  "praiadalotaresort": [
+   [
+    37.16946,
+    -7.51119,
+    "Praia da Lota"
+   ]
+  ],
+  "restaurantedabeira": [
+   [
+    40.27322,
+    -7.47772,
+    "Covilhã"
+   ]
+  ],
+  "shakaitabernajaponesa": [
+   [
+    41.5527,
+    -8.42632,
+    "Braga"
+   ]
+  ],
+  "surfat": [
+   [
+    38.82495,
+    -9.46893,
+    "Praia das Maçãs"
+   ],
+   [
+    38.81333,
+    -9.47733,
+    "Praia Grande, Colares"
+   ]
+  ],
+  "barcelohotelgroup": [
+   [
+    32.64747,
+    -16.90898,
+    "Funchal"
+   ]
+  ],
+  "barcelohotelseresorts": [
+   [
+    32.64747,
+    -16.90898,
+    "Funchal"
+   ]
+  ],
+  "pestanacr7lifestylehotels": [
+   [
+    38.70914,
+    -9.13605,
+    "Rua do Comércio, Lisboa"
+   ],
+   [
+    32.64383,
+    -16.91431,
+    "Funchal"
+   ]
+  ],
+  "ginasioseducacaodavinci": [
+   [
+    40.57507,
+    -8.44678,
+    "Rua dos Bombeiros Voluntários, Águeda"
+   ],
+   [
+    40.65585,
+    -7.91828,
+    "Viseu"
+   ],
+   [
+    38.67165,
+    -9.16865,
+    "Rua de Manuel Parada, Almada"
+   ],
+   [
+    41.87215,
+    -8.83515,
+    "Caminha"
+   ],
+   [
+    38.79152,
+    -9.19414,
+    "Avenida Magalhães Coutinho, Odivelas"
+   ],
+   [
+    41.54664,
+    -8.41766,
+    "Braga"
+   ],
+   [
+    41.3403,
+    -8.47626,
+    "Praça Conde São Bento, Santo Tirso"
+   ]
+  ],
+  "marinadaamieira": [
+   [
+    38.27631,
+    -7.53347,
+    "Amieira Marina, 7220-999 Amieira"
+   ]
+  ],
+  "vilagaleclubedecampo": [
+   [
+    37.8891,
+    -8.02073,
+    "Herdade da Figueirinha, 7800-730 Santa Vitória"
+   ]
+  ]
+ },
+ "moradas": {
+  "Calçada da Cabouqueira, 61, 6000-171 Funchal": [
+   32.64741,
+   -16.91818
+  ],
+  "Rua da Pimenta, 57 a 61, Parque das Nações, 1900-280 Lisboa": [
+   38.77177,
+   -9.0924
+  ],
+  "Rua Damião de Góis, 39B Algés, 1400-043 Lisboa": [
+   38.6994,
+   -9.2285
+  ],
+  "R. Francisco Lyon de Castro 27 1C, 2725-397 Sintra": [
+   38.77842,
+   -9.34838
+  ],
+  "Galeria Jumbo Sintra Loja Nº2, Rua Francisco Lyon de Castro, 2725-397 Mem Martins": [
+   38.77842,
+   -9.34838
+  ],
+  "Leroy Merlin Cascais, Estrada Nacional 9, 2645-544 Alcabideche": [
+   38.73762,
+   -9.40207
+  ],
+  "Amieira Marina, 7220-999 Amieira": [
+   38.27631,
+   -7.53347
+  ],
+  "Amieira Marina, Amieira, 7220 Portel, 7220-999 Amieira": [
+   38.27631,
+   -7.53347
+  ],
+  "Amieira Marina, 7220-999 Portel": [
+   38.27631,
+   -7.53347
+  ],
+  "Estádio Municipal de Leiria Dr. Magalhães Pessoa, Arrabalde d’Aquém, 2400-137 Leiria": [
+   39.74884,
+   -8.81293
+  ],
+  "Impress Coimbra, Rua António Gonçalves Lote 1B – Loja 9, 3040-373 Coimbra": [
+   40.1955,
+   -8.4325
+  ],
+  "Galeria Comercial do Intermarché, Quinta de Alcântara - Loja 12, 7005-345 Évora": [
+   38.55287,
+   -7.91324
+  ],
+  "Marina de Vilamoura, 8125-507 Quarteira": [
+   37.07662,
+   -8.12159
+  ],
+  "C. Comercial Dolce Vita Miraflores, piso 0, loja 0.09 Avenida das Túlipas, 6, 1495-190 Miraflores": [
+   38.71018,
+   -9.22839
+  ],
+  "C. C. Continente Portimão, piso 0, loja 119B, 8500-510 Portimão": [
+   37.13363,
+   -8.54436
+  ],
+  "Rua do Comércio, 43, 8500-510 Portimão": [
+   37.14043,
+   -8.53717
+  ],
+  "Rua Mouzinho da Silveira, 32, 1250-096 Lisboa": [
+   38.7232,
+   -9.1506
+  ],
+  "Av Infante D Henrique Centro Comercial Solmar 14 Rc, 9500-529 Lisboa": [
+   37.74039,
+   -25.66467
+  ],
+  "Lajes Int Airport, Praia Da Vitoria, 9560-251 Lisboa": [
+   38.75273,
+   -27.08524
+  ],
+  "Rua das Figueiras, Lote 135, Aldeia do Possanco, 7580-680 Comporta": [
+   38.39927,
+   -8.76988
+  ],
+  "Estrada Nacional Nº3, Rua Manuel Silva Vieira, Lote 3, 2000-495 Pernes": [
+   39.38459,
+   -8.65997
+  ],
+  "Rua Rei da Memória, 72 R/c, 2745-149 BENEDITA": [
+   39.42649,
+   -8.97978
+  ],
+  "Centro Comercial Fórum Algarve, piso 0, loja 0.76A, 8005-145 Faro": [
+   37.02892,
+   -7.94503
+  ],
+  "C. C. TorreShopping Rotunda da Ponte do Bico, lojas 44/46, 2350-464 Atouguia": [
+   39.46497,
+   -8.52445
+  ],
+  "Cascaishopping, loja 0.009A, 2645-014 Alcabideche": [
+   38.738,
+   -9.39962
+  ],
+  "Braga - Loja 1.16 Piso 1, C. C. Nova Arcada Avenida de Lamas nº100, 4700-038 Braga": [
+   41.57876,
+   -8.43004
+  ],
+  "Centro Comercial UBBO Lisboa, Av. Cruzeiro Seixas 5 e 7, 2650-505 Amadora, Piso": [
+   38.77693,
+   -9.22008
+  ],
+  "Gleba UBBO, Av. Cruzeiro Seixas 5 e 7, 2650-504 Amadora": [
+   38.77693,
+   -9.22008
+  ],
+  "UBBO Shopping Resort, piso 0, loja 0.061 - Avenida Cruzeiro Seixas, 5 e 7, 2650-505 Amadora": [
+   38.77693,
+   -9.22008
+  ],
+  "Rua do Palácio do Gelo, n.º 3, Lote 215, 3509-606 Viseu": [
+   40.64353,
+   -7.91116
+  ],
+  "Praça Velha, Angra Heroism, 9700-000 Lisboa": [
+   38.65585,
+   -27.21861
+  ]
+ }
+}

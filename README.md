@@ -62,3 +62,15 @@ python3 -m http.server 4180 --bind 127.0.0.1 --directory site
 O último comando mostra a página em http://127.0.0.1:4180, só neste computador.
 
 Projeto pessoal, sem ligação às marcas. Confirma sempre as condições em cada fonte.
+
+## Mapa
+
+O botão **Mapa** (ou `#mapa` no endereço) mostra onde ficam as lojas e os museus. Os pontos estão em `site/mapa.json`,
+que não é atualizado pela tarefa diária: uma loja nova só aparece no mapa depois de correr, à mão,
+
+```bash
+node leitor/moradas.js
+```
+
+As moradas vêm de `dados/moradas.json` (vistas à mão), da Ordem dos Enfermeiros, do Cartão Jovem e do
+OpenStreetMap, com as regras de `dados/mapa-regras.json`. Mapa © OpenStreetMap; desenhado com o Leaflet (`site/leaflet/`).

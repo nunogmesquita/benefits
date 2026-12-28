@@ -1,5 +1,5 @@
 (function () {
-  var D, LOJAS = [], atual = null, MAX = 60, limite = MAX, cat = '', CATDE = {};
+  var D, M, noMapa = false, LOJAS = [], atual = null, MAX = 60, limite = MAX, cat = '', CATDE = {};
   function $(id) { return document.getElementById(id); }
   function norm(s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
   function junto(s) { return norm(s).replace(/[^a-z0-9]+/g, ''); }
@@ -48,6 +48,7 @@
       return el('li', { texto: n + ': ' + D.manuais[n].total + ' ofertas, lidas a ' + data(D.manuais[n].dia) });
     })));
     listar();
+    if (location.hash === '#mapa') verMapa();
   }
   /* Entre "SAMSUNG", "samsung" e "Samsung", mostra a última. */
   function nomeMelhor(of) {
@@ -148,7 +149,7 @@
   }
 
   /* Mudou a pesquisa, um filtro ou a ordem: volta ao início da lista. */
-  function mudou() { if (!D) return; limite = MAX; if (atual) { posicao = 0; fechar(); } else listar(); }
+  function mudou() { if (!D) return; if (noMapa) { if (M) M.filtrar(); falar(FALAS[cat] || FALAS['']); return; } limite = MAX; if (atual) { posicao = 0; fechar(); } else listar(); }
 
   /* O desconto que aparece na lista. */
   function resumo(l) {
@@ -194,11 +195,13 @@
       /^https?:\/\//i.test(o.link || '') && el('a', { href: o.link, target: '_blank', rel: 'noopener noreferrer', 'aria-label': ver + ': ' + o.fonte, texto: ver }));
   }
 
+  function ofertas(l) {
+    return l.ofertas.filter(function (o) { return !Motor.expirada(o, D.hoje); })
+      .sort(function (a, b) { return !(a.valor > 0) - !(b.valor > 0) || Motor.comparar(a, b) || 0; }).map(oferta);
+  }
   function mostrar() {
-    var ofertas = atual.ofertas.filter(function (o) { return !Motor.expirada(o, D.hoje); })
-      .sort(function (a, b) { return !(a.valor > 0) - !(b.valor > 0) || Motor.comparar(a, b) || 0; });
     var lista = el('ul');
-    ofertas.forEach(function (o) { lista.append(oferta(o)); });
+    ofertas(atual).forEach(function (o) { lista.append(o); });
     $('talao').replaceChildren(
       el('button', { type: 'button', class: 'b voltar', texto: 'Voltar à lista', onclick: fechar }),
       el('div', { class: 'titulo' }, logo(atual), el('h2', { texto: atual.nome })), lista);
@@ -212,9 +215,35 @@
     navigator.clipboard.writeText(c).then(function () { feito('Copiado'); }, function () { feito('Copia à mão: ' + c); });
   }
 
+  /* ---------- Lista ou mapa ---------- */
+  function vista(mapa) {
+    noMapa = mapa;
+    document.body.className = mapa ? 'com-mapa' : '';
+    $('vista').hidden = !mapa; $('grelha').hidden = mapa;
+    $('ver-mapa').setAttribute('aria-pressed', String(mapa)); $('ver-lista').setAttribute('aria-pressed', String(!mapa));
+    $('q').placeholder = mapa ? 'Loja, museu ou terra' : 'Loja, marca ou categoria';
+    history.replaceState(null, '', mapa ? '#mapa' : location.pathname + location.search);
+  }
+  function verLista() { vista(false); mudou(); }
+  function verMapa() {
+    if (!D || noMapa) return;
+    if (atual) { posicao = 0; fechar(); }
+    vista(true); scrollTo(0, 0);
+    if (M) { M.ajustar(); M.filtrar(); return; }
+    $('info').textContent = 'A abrir o mapa…';
+    var m = window.Mapa({ el: el, norm: norm, passa: passa, valor: valor, cor: cor, logo: logo, ofertas: ofertas, porValor: porValor, categorias: categorias, verLista: verLista,
+      lojas: function () { return LOJAS; }, hoje: function () { return D.hoje; }, cat: function () { return cat; },
+      info: function (t) { $('info').textContent = t; }, estreito: function () { return window.innerWidth < 900; } });
+    m.carregar().then(function () { M = m; if (noMapa) M.filtrar(); }).catch(function (e) {
+      verLista(); $('info').textContent = 'Não consegui abrir o mapa (' + e.message + ').';
+    });
+  }
+
   var espera;
   $('q').addEventListener('input', function () { clearTimeout(espera); espera = setTimeout(mudou, 120); });
   ['fonte', 'ordem'].forEach(function (id) { $(id).addEventListener('change', mudou); });
+  $('ver-lista').addEventListener('click', function () { if (noMapa) verLista(); });
+  $('ver-mapa').addEventListener('click', verMapa);
   $('mais').addEventListener('click', function () { limite += MAX; listar(); });
   fetch('dados.json', { cache: 'no-cache' }).then(function (r) {
     if (!r.ok) throw new Error('erro ' + r.status);
