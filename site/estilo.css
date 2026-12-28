@@ -27,10 +27,14 @@ main{padding:20px 0}
 #info{margin:0 0 0 auto}
 .grelha{display:grid;gap:20px;align-items:start}#coluna{min-width:0}
 ul{list-style:none;margin:0;padding:0}#lista{display:grid;gap:10px}
-.loja{display:flex;align-items:center;gap:16px;width:100%;text-align:left;border:0;border-radius:18px;background:var(--papel);padding:12px 12px 12px 20px}
+.loja{display:flex;align-items:center;gap:16px;width:100%;text-align:left;border:0;border-radius:18px;background:var(--papel);padding:12px}
 .loja:hover{background:#fff6d1}.loja[aria-pressed=true]{outline:4px solid var(--preto)}
 .quem{flex:1;min-width:0;display:grid;gap:2px;overflow-wrap:anywhere}
 .quem b{font:700 21px/1.15 var(--festa)}.quem small{font-size:15px;color:var(--fraca)}
+.logo{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:12px;background:#fff;border:1px solid #d5e0f2;overflow:hidden}
+.logo img{display:block;width:100%;height:100%;object-fit:contain}
+.letra{background:var(--ceu);font:800 26px/1 var(--festa);color:var(--fraca)}
+.titulo{display:flex;align-items:center;gap:14px;margin-bottom:14px}
 .num{flex:none;width:148px;border-radius:14px;padding:12px 8px 10px;text-align:center}
 .num b{display:block;font:800 26px/1 var(--festa);white-space:nowrap}.num i{display:block;margin-top:4px;font-style:normal;font-weight:700;font-size:14px;line-height:1.2}
 .n5{background:var(--preto);color:var(--amarelo)}.n4{background:var(--vermelho);color:#fff}.n3{background:var(--azul);color:#fff}.n2{background:var(--amarelo)}.n1{background:#d5e0f2}
@@ -38,7 +42,7 @@ ul{list-style:none;margin:0;padding:0}#lista{display:grid;gap:10px}
 .b{border:2px solid var(--preto);background:#fff;border-radius:22px;min-height:44px;padding:8px 18px;font-weight:700}.b:hover{background:var(--amarelo)}
 #mais{display:block;margin:20px auto 0}
 .talao{background:var(--papel);border-radius:18px;padding:24px;min-width:0}
-.talao h2{font:800 34px/1.05 var(--festa);margin:0 0 14px;overflow-wrap:anywhere}
+.talao h2{font:800 34px/1.05 var(--festa);margin:0;min-width:0;overflow-wrap:anywhere}
 .of{padding:14px 0;border-top:2px solid var(--ceu)}
 .of h3{font:800 24px/1.1 var(--festa);margin:0}.of .semvalor{font-size:19px;line-height:1.2;overflow-wrap:anywhere}
 .of p{margin:4px 0;font-size:16px;overflow-wrap:anywhere}.of .fonte{color:var(--fraca);font-size:15px}
@@ -53,6 +57,6 @@ footer{color:var(--fraca);font-size:15px;padding:16px 0}footer summary{cursor:po
 .procura{padding:14px 0 18px}h1{font-size:32px;margin-bottom:12px}#q{height:50px;font-size:17px}
 .cats{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:4px 16px 8px}
 .filtros{gap:10px 12px;margin:10px 0 14px}.filtros label:has(select){flex:1 1 40%;min-width:0;flex-direction:column;align-items:stretch;gap:4px}.filtros select{padding:0 4px;font-size:16px}
-.loja{padding-left:16px;gap:10px}.quem b{font-size:19px}.num{width:118px}.num b{font-size:22px}.talao{padding:18px}
+.loja{gap:10px}.logo{width:44px;height:44px;border-radius:10px}.letra{font-size:21px}.quem b{font-size:19px}.num{width:118px}.num b{font-size:22px}.talao{padding:18px}
 }
 @media(prefers-reduced-motion:no-preference){.fala{transition:none}.poleiro:hover .galo{animation:abana .5s}@keyframes abana{30%{transform:rotate(-5deg)}70%{transform:rotate(5deg)}}}

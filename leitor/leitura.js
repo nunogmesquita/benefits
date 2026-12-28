@@ -62,6 +62,14 @@ function dataIso(s) {
   return ano + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[1]).slice(-2);
 }
 
+/** Endereço completo do logótipo. Só https, que é o que a página aceita. */
+function imagem(src, site) {
+  var s = texto(src);
+  if (!s) return '';
+  try { s = new URL(s, site).href; } catch (e) { return ''; }
+  return /^https:/.test(s) ? s : '';
+}
+
 function oferta(o) {
   var d = o.desconto || {};
   var loja = String(o.loja || '').replace(/\s+/g, ' ').trim();
@@ -70,7 +78,7 @@ function oferta(o) {
     valor: d.valor === undefined ? '' : d.valor, unidade: d.unidade || '', ate: !!d.ate,
     ambito: o.ambito || 'geral', titulo: o.titulo || '', codigo: o.codigo || '', link: o.link || '',
     onde: o.onde || '', local: o.local || '', categoria: o.categoria || '', validade: o.validade || '',
-    notas: o.notas || '', maximo: o.maximo || ''
+    notas: o.notas || '', maximo: o.maximo || '', imagem: o.imagem || ''
   };
 }
 
@@ -82,6 +90,8 @@ function lerEnfermeiros(html) {
     var nome = (b.match(/class="listing-heading"[^>]*>([\s\S]*?)<\/p>/) || [])[1];
     if (!link || !nome) return null;
     link = texto(link);
+    // O site corta a imagem à medida; pede-se inteira e pequena
+    var img = ((b.match(/<img[^>]*\bsrc="([^"]+)"/) || [])[1] || '').split('?')[0];
     var desc = texto((b.match(/class="discount"[^>]*>([\s\S]*?)<\/p>/) || [])[1]);
     var corpo = (b.match(/bloglist-text"[^>]*>([\s\S]*?)<\/div>/) || [])[1] || '';
     var local = texto((corpo.match(/class="location"[^>]*>([\s\S]*?)<\/p>/) || [])[1]);
@@ -90,7 +100,7 @@ function lerEnfermeiros(html) {
       id: 'oe:' + link.replace(/\/+$/, '').split('/').pop(), fonte: 'Ordem dos Enfermeiros', loja: texto(nome),
       camada: 'desconto', tipo: 'Desconto de membro', desconto: lerDesconto(desc), titulo: desc || 'Ver condições',
       link: 'https://www.ordemenfermeiros.pt' + encodeURI(link), local: local, categoria: tipo,
-      notas: 'Só com cédula profissional'
+      notas: 'Só com cédula profissional', imagem: img && imagem(img + '?mode=max&width=120&height=120', 'https://www.ordemenfermeiros.pt')
     });
   }).filter(Boolean);
 }
@@ -146,7 +156,8 @@ function lerCartaoJovemParceiro(html, id) {
     desconto: lerDesconto(desc), titulo: (descricao || desc).slice(0, 220),
     ambito: /na aquisição d[oae]s? cartão/i.test(descricao || desc) ? 'selecionado' : 'geral', // desconto num cartão da loja, não nas compras notas: cond.slice(0, 220),
     categoria: texto((html.match(/class="categoria-titulo"[^>]*>([\s\S]*?)<\/h2>/) || [])[1]),
-    onde: lerOnde(descricao + ' ' + cond), link: 'https://www.cartaojovem.pt/Vantagens/Parceiro/' + id
+    onde: lerOnde(descricao + ' ' + cond), link: 'https://www.cartaojovem.pt/Vantagens/Parceiro/' + id,
+    imagem: imagem((html.match(/<img src="([^"]+)" alt="Log[^" ]*tipo /) || [])[1], 'https://www.cartaojovem.pt')
   });
 }
 
@@ -157,7 +168,8 @@ function lerBeruby(json, categoria) {
     return oferta({
       id: 'bb:' + w.id, fonte: 'beruby', loja: texto(w.name), camada: 'portal', tipo: 'Cashback',
       desconto: lerDesconto(w.payment), titulo: 'Cashback ' + texto(w.payment), categoria: categoria,
-      link: 'https://pt.beruby.com/', onde: 'online', notas: 'Entra na loja a partir do beruby'
+      link: 'https://pt.beruby.com/', onde: 'online', notas: 'Entra na loja a partir do beruby',
+      imagem: imagem(String(w.image_path || '').replace(/_60\.png$/, '_100.png'), 'https://pt.beruby.com')
     });
   }).filter(function (o) { return o.valor !== ''; }); // "0,00%" ou "-": sem cashback de momento
 }
@@ -200,6 +212,8 @@ function lerPicodiLoja(html, slug, loja) {
       notas: codigo ? 'Código visível na página do Picodi' : ''
     }));
   });
+  // Uma vez por loja chega: são muitas ofertas por página
+  if (r.length) r[0].imagem = imagem((html.match(/og:image" content="([^"]+\/shop\/[^"]+)"/) || [])[1]);
   return r;
 }
 
@@ -207,7 +221,8 @@ function lerPicodiLoja(html, slug, loja) {
 
 function lerMbwayCashback(html) {
   var r = [], vistos = {}, partes = String(html).split(/class="iwt-text"[^>]*>/).slice(1);
-  partes.forEach(function (b) {
+  var antes = String(html).split(/class="iwt-text"[^>]*>/); // o logótipo vem logo antes do nome
+  partes.forEach(function (b, i) {
     var loja = texto(b.slice(0, b.indexOf('</div>')));
     var c = texto((b.match(/<p>\s*(\d[\d.,]*\s*% cashback[\s\S]*?)<\/p>/i) || [])[1]);
     if (!loja || !c) return;
@@ -219,7 +234,8 @@ function lerMbwayCashback(html) {
       id: id, fonte: 'MB WAY UP!', loja: loja, camada: 'app', tipo: 'Cashback', desconto: lerDesconto(c),
       titulo: c, onde: lerOnde(c), link: 'https://www.mbway.pt/mb-way-up/cashback-e-desafios/',
       ambito: primeira ? 'selecionado' : 'geral',
-      notas: primeira ? 'Só no primeiro pagamento' : 'Paga com MB WAY'
+      notas: primeira ? 'Só no primeiro pagamento' : 'Paga com MB WAY',
+      imagem: imagem((antes[i].match(/class="iwt-icon">\s*<img[^>]*\bsrc="([^"]+)"[^>]*>\s*<\/div>\s*<div\s*$/) || [])[1])
     }));
   });
   // Várias percentagens para a mesma loja: a conta automática usa só a mais baixa
@@ -257,7 +273,8 @@ function lerMbwayPromo(html, url) {
     link: url, validade: dataIso(datas[1]), onde: /loja online/i.test(frase) ? 'online' : '',
     ambito: so || /selecionad/i.test(frase) ? 'selecionado' : 'geral',
     notas: [minimo, so ? 'Só ' + so + '.' : '', acumula ? 'Acumulável com outras promoções.' : '',
-      'Código na página do MB WAY; paga com MB WAY.'].filter(Boolean).join(' ')
+      'Código na página do MB WAY; paga com MB WAY.'].filter(Boolean).join(' '),
+    imagem: imagem((html.match(/<img src="([^"]+)" \/>/) || [])[1])
   });
 }
 
@@ -269,12 +286,13 @@ var HAPPY = { servicos: 'Serviços', casa: 'Casa', hobbies: 'Lazer', viagens_: '
 function lerHappy(html) {
   return String(html).split('<li id="').slice(1).map(function (b) {
     var grupo = (b.match(/^([a-z_]+)-\d+" class="js-carousel-slide/) || [])[1];
-    var nome = texto((b.split('</li>')[0].match(/<img[^>]*\btitle="([^"]+)"/) || [])[1]);
+    var img = (b.split('</li>')[0].match(/<img[^>]*\btitle="[^"]+"[^>]*>/) || [''])[0], nome = texto((img.match(/\btitle="([^"]+)"/) || [])[1]);
     if (!grupo || grupo === 'carousel' || !nome) return null;
     return oferta({
       id: 'vh:' + chaveLoja(nome), fonte: 'Vodafone Happy', loja: nome, camada: 'desconto', tipo: 'Desconto de cliente',
       titulo: 'Vê o desconto na app My Vodafone', link: 'https://www.vodafone.pt/happy.html', categoria: HAPPY[grupo] || '',
-      notas: 'Só para clientes Vodafone. Na app, toca em Vodafone Happy.'
+      notas: 'Só para clientes Vodafone. Na app, toca em Vodafone Happy.',
+      imagem: imagem(((img.match(/\bdata-srcset="([^" ]+)/) || [])[1] || '').replace('web.1920.', 'web.320.'), 'https://www.vodafone.pt')
     });
   }).filter(Boolean);
 }
@@ -305,7 +323,8 @@ function lerEdenred(html) {
       id: 'er:' + chaveLoja(nome) + ':' + chaveLoja(titulo), fonte: 'Edenred', loja: nome, camada: 'desconto', tipo: 'Desconto de utilizador',
       desconto: /\bdesde\b|\bpor \d|cartão combust/i.test(titulo) ? {} : lerDesconto(titulo), titulo: titulo, onde: onde, ambito: parcial ? 'selecionado' : 'geral',
       link: 'https://www.edenred.pt/programa-descontos-vantagens/',
-      notas: (parcial ? 'Só em parte dos produtos ou serviços. ' : '') + (minimo ? 'Compras acima de ' + minimo + ' €. ' : '') + 'Para utilizadores do cartão Edenred. Condições na app MyEdenred.'
+      notas: (parcial ? 'Só em parte dos produtos ou serviços. ' : '') + (minimo ? 'Compras acima de ' + minimo + ' €. ' : '') + 'Para utilizadores do cartão Edenred. Condições na app MyEdenred.',
+      imagem: imagem((img.match(/(https:[^" ,]+) 200w/) || img.match(/\bsrc="([^"]+)"/) || [])[1])
     });
   }).filter(Boolean);
 }

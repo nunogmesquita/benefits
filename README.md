@@ -45,6 +45,10 @@ Quando a mesma loja aparece com dois nomes, junta-os em `dados/nomes-iguais.json
 
 Cada loja mostra a sua melhor oferta: primeiro as que valem na loja toda, depois as percentagens antes dos euros. Os descontos não se somam. A regra está em `site/motor.js`.
 
+## Os logótipos
+
+Vêm dos mesmos sites que as ofertas (campo `imagem` em `site/dados.json`) e abrem-se diretamente de lá, sem cópia no repositório. Se um não abrir, a página tenta o de outra fonte; sem nenhum, mostra a inicial da loja. É o caso das lojas que só estão nas listas à mão. Um site novo tem de entrar também no `img-src` de `site/index.html`.
+
 ## Correr no computador
 
 ```

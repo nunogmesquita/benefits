@@ -33,7 +33,7 @@
       var validas = of.filter(function (o) { return !Motor.expirada(o, D.hoje); });
       var fins = validas.map(function (o) { return o.validade; }).filter(Boolean).sort();
       var gratis = validas.filter(function (o) { return o.tipo === 'Grátis' || o.tipo === 'Fechado'; })[0];
-      return { chave: k, gratis: gratis && gratis.tipo, terra: gratis && gratis.local, cat: CATDE[k] || 'Outras', fim: fins[0] || '', nome: nomeMelhor(of), ofertas: of, fontes: fontes, validas: validas.length,
+      return { chave: k, gratis: gratis && gratis.tipo, terra: gratis && gratis.local, cat: CATDE[k] || 'Outras', fim: fins[0] || '', nome: nomeMelhor(of), ofertas: of, fontes: fontes, validas: validas.length, imagens: imagens(of),
         melhor: Motor.melhor(of, D.hoje),
         busca: norm(of.map(function (o) { return o.loja + ' ' + (o.categoria || '') + ' ' + (o.local || ''); }).join(' ') + ' ' + (CATDE[k] || '')) };
     }).filter(function (l) { return l.validas; });
@@ -53,6 +53,27 @@
   function nomeMelhor(of) {
     var n = of.map(function (o) { return o.loja; });
     return n.filter(function (x) { return x !== x.toUpperCase() && x !== x.toLowerCase(); })[0] || n[0];
+  }
+
+  /* Logótipos, do site com os melhores para o pior. Se um não abrir, tenta-se o seguinte; sem nenhum, fica a inicial. */
+  var LOGOS = ['MB WAY UP!', 'beruby', 'Picodi', 'Edenred', 'Cartão Jovem', 'Vodafone Happy', 'Ordem dos Enfermeiros'];
+  function imagens(of) {
+    return of.filter(function (o) { return /^https:\/\//.test(o.imagem || ''); })
+      .sort(function (a, b) { return LOGOS.indexOf(a.fonte) - LOGOS.indexOf(b.fonte); })
+      .map(function (o) { return o.imagem; })
+      .filter(function (u, i, t) { return t.indexOf(u) === i; });
+  }
+  function logo(l) {
+    var caixa = el('span', { class: 'logo', 'aria-hidden': 'true' });
+    function inicial() { caixa.className = 'logo letra'; caixa.textContent = (l.nome.match(/[\p{L}\p{N}]/u) || ['?'])[0].toUpperCase(); }
+    if (!l.imagens.length) { inicial(); return caixa; }
+    var img = el('img', { alt: '', loading: 'lazy', decoding: 'async', referrerpolicy: 'no-referrer', onerror: function () {
+      l.imagens.shift(); // não volta a tentar a que falhou
+      if (l.imagens.length) img.src = l.imagens[0]; else inicial();
+    } });
+    img.src = l.imagens[0];
+    caixa.append(img);
+    return caixa;
   }
 
   /* ---------- O galo ---------- */
@@ -104,7 +125,7 @@
     $('lista').replaceChildren.apply($('lista'), r.slice(0, limite).map(function (x) {
       var l = x.l;
       return el('li', {}, el('button', { type: 'button', class: 'loja', 'aria-pressed': String(atual === l), onclick: function () { abrir(l); } },
-        el('span', { class: 'quem' }, el('b', { texto: l.nome }), l.terra && el('small', { texto: l.terra }),
+        logo(l), el('span', { class: 'quem' }, el('b', { texto: l.nome }), l.terra && el('small', { texto: l.terra }),
           ordem === 'fim' && l.fim && el('small', { texto: 'Uma oferta acaba a ' + data(l.fim) })),
         resumo(l)));
     }));
@@ -175,7 +196,7 @@
     ofertas.forEach(function (o) { lista.append(oferta(o)); });
     $('talao').replaceChildren(
       el('button', { type: 'button', class: 'b voltar', texto: 'Voltar à lista', onclick: fechar }),
-      el('h2', { texto: atual.nome }), lista);
+      el('div', { class: 'titulo' }, logo(atual), el('h2', { texto: atual.nome })), lista);
     $('talao').scrollTop = 0;
   }
 
