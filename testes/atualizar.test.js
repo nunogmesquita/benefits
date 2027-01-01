@@ -19,20 +19,11 @@ test('fontes semanais só se leem uma vez por semana', async () => {
   for (let d = 1; d <= 8; d++) await atualizar(e, f, { agora: dia(d) });
   assert.equal(vezes, 2);
 });
-test('Picodi por partes: só troca as lojas lidas, tira as que desapareceram e avança', async () => {
-  let v = 0; const pedidas = [];
-  const f = { Picodi: { dias: 1, partes: 7, ler: async p => {
-    pedidas.push(p); const l = v ? ['a'] : ['a', 'b'];
-    const r = l.map(s => oferta({ id: `pc:${s}:${v}`, fonte: 'Picodi', loja: s, camada: 'portal' }));
-    Object.assign(r, { lidas: l, existentes: v ? ['a', 'z'] : ['a', 'b'], completa: v !== 1 }); v++; return r; } } }, e = vazio();
-  for (const d of [1, 2, 3]) await atualizar(e, f, { agora: dia(d) });
-  assert.deepEqual(e.ofertas.map(o => o.id), ['pc:a:2']); assert.deepEqual(pedidas, [0, 1, 1]);
-});
 test('juntar as listas fixas duas vezes não duplica, e o ficheiro volta a ler-se', () => {
-  const fixas = { coverflex: () => n('Coverflex', 2), continente: () => n('Cartão Continente', 2), parcerias: () => n('EDP', 1), museus: () => n('Museus grátis', 1), minhas: () => [oferta({ id: 'eu:x', fonte: 'MB WAY UP!', loja: 'X', camada: 'app' })], nomesIguais: () => ({ loja0: 'igual' }) };
-  const e = comFixas(comFixas(vazio(), fixas), fixas);
-  assert.equal(e.ofertas.length, 7); assert.equal(e.ofertas[0].chave, 'igual');
-  assert.equal(JSON.parse(escrever({ ...e, atualizado: 'x' })).ofertas.length, 7);
+  const fixas = { picodi: () => n('Picodi', 1), coverflex: () => n('Coverflex', 2), continente: () => n('Cartão Continente', 2), parcerias: () => n('EDP', 1), museus: () => n('Museus grátis', 1), minhas: () => [oferta({ id: 'eu:x', fonte: 'MB WAY UP!', loja: 'X', camada: 'app' })], nomesIguais: () => ({ loja0: 'igual' }) };
+  const e = comFixas(comFixas({ ...vazio(), fontes: { Picodi: { ok: 'x' }, beruby: { ok: 'x' } } }, fixas), fixas);
+  assert.equal(e.ofertas.length, 8); assert.equal(e.ofertas[0].chave, 'igual'); assert.deepEqual(Object.keys(e.fontes), ['beruby']);
+  assert.equal(JSON.parse(escrever({ ...e, atualizado: 'x' })).ofertas.length, 8);
 });
 test('o GitHub salta as fontes "mac", e o Mac só lê essas quando está na altura ou a última falhou', () => {
   const f = { A: { dias: 1 }, M: { dias: 7, mac: true } }, nomes = (e, o) => Object.keys(escolher(f, { fontes: e }, { agora: dia(8), ...o }));

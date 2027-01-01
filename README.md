@@ -7,10 +7,10 @@ Página que junta descontos e cashback de várias fontes: o desconto, as condiç
 | Fonte | Como atualiza |
 |---|---|
 | beruby, MB WAY UP! | Todos os dias |
-| Picodi | 1/7 das lojas por dia, porque o site recusa muitos pedidos seguidos |
 | Ordem dos Enfermeiros, Vodafone Happy | Uma vez por semana (do Happy só se leem os parceiros, o desconto vê-se na app) |
 | Cartão Jovem | Uma vez por semana, a partir do Mac, porque a ligação falha a partir do GitHub |
 | Edenred | Uma vez por semana, a partir do Mac, porque o site recusa os servidores do GitHub. Só as vantagens de quem usa o cartão. As marcadas "regressa em breve" ficam de fora |
+| Picodi | À mão, em `dados/picodi.json`: só o cashback, copiado do site com a sessão iniciada (o JSON com `shops`, tal e qual). Quando voltares a copiar, muda a data em `dados/lidas-a-mao.json` |
 | Coverflex | À mão, em `dados/coverflex.json` (sem códigos, que são só para membros) |
 | Cartão Continente | À mão, em `dados/continente.json`: só as marcas, o desconto vê-se no site |
 | Parcerias EDP e Galp | À mão, em `dados/parcerias.json` |

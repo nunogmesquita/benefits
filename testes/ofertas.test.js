@@ -48,7 +48,7 @@ test('novobanco: sem ligação própria leva às condições do programa, e nenh
   for (const x of l) { assert.ok(x.valor > 0 && x.camada === 'cartao' && x.tipo === 'Cashback', x.loja); assert.match(x.link, /^https:\/\/www\.novobanco\.pt\//); }
 });
 test('as fontes copiadas à mão têm data e ofertas', () => {
-  const l = F.minhas();
+  const l = F.minhas().concat(F.picodi());
   for (const [n, dia] of Object.entries(F.lidasAMao())) { assert.match(dia, /^\d{4}-\d\d-\d\d$/); assert.ok(l.some(x => x.fonte === n), n); }
 });
 test('nada do que é público traz códigos ou ligações de parceiro da Coverflex', () => {
@@ -100,14 +100,14 @@ test('logótipos: cada fonte dá um endereço completo, num site que a página d
     L.lerEnfermeiros('<div id="block-benefit"><a href="/x/conteudos/alabote/"><img src="/media/1/listagem.png?anchor=center&amp;mode=crop&amp;rnd=1" alt=""></a><p class="listing-heading">Alabote</p>')[0],
     L.lerCartaoJovemParceiro('<img src="/Imagem/Visualizar/28" class="background-categoria" /><img src="/Imagem/Visualizar/634" alt="Logótipo 5&#224;sec" /><h1 class="parceiro-nome">5&#224;sec</h1>', '1'),
     L.lerBeruby('{"widgets":[{"id":1,"name":"Condor","payment":"1,40%","image_path":"/logos/pt/1/1/logo_square_crop_60.png"}]}', '')[0],
-    L.lerPicodiLoja('<meta property="og:image" content="https://cdn.picodi.com/pt/shop/original/anuncio.png"><img class="hero-shop__img img--responsive"\n src="https://cdn.picodi.com/pt/shop/thumb_200/x.png" alt="X"><li class="of of--row type-code" data-offer-id="1"><h3 class="of__title">10%</h3>', 'x', 'X')[0],
+    require('../leitor/fixas').picodi()[0],
     L.lerMbwayCashback('<div class="iwt-icon"> <img src="https://endpoint-mbway.azureedge.net/a.png" alt="" /> </div><div class="iwt-text"> A </div><p>2% cashback</p>')[0],
     L.lerMbwayPromo('<img class="logo" src="https://endpoint-mbway.azureedge.net/mbway.png"><img src="https://endpoint-mbway.azureedge.net/b.png" /><a>Ir para Samsung</a>', 'https://www.mbway.pt/promocoes/5-samsung/'),
     L.lerHappy('<li id="compras-0" class="js-carousel-slide"><img data-srcset="/content/n.png/cq5dam.web.1920.1000.png" title="Nike"/></li>')[0],
     L.lerEdenred('<div class="benefits-col"><img src="https://www.edenred.pt/v.jpg" alt="V" srcset="https://www.edenred.pt/v.jpg 451w, https://www.edenred.pt/v-200x67.jpg 200w" /><div class="beneficts-title">10%</div>')[0]
   ].map(x => x.imagem);
   assert.deepEqual(i, ['https://www.ordemenfermeiros.pt/media/1/listagem.png?mode=max&width=120&height=120', 'https://www.cartaojovem.pt/Imagem/Visualizar/634',
-    'https://pt.beruby.com/logos/pt/1/1/logo_square_crop_100.png', 'https://cdn.picodi.com/pt/shop/thumb_200/x.png', 'https://endpoint-mbway.azureedge.net/a.png',
+    'https://pt.beruby.com/logos/pt/1/1/logo_square_crop_100.png', 'https://cdn.picodi.com/pt/shop/thumb_150/temu_4063_001_2.png', 'https://endpoint-mbway.azureedge.net/a.png',
     'https://endpoint-mbway.azureedge.net/b.png', 'https://www.vodafone.pt/content/n.png/cq5dam.web.320.1000.png', 'https://www.edenred.pt/v-200x67.jpg']);
   const csp = fs.readFileSync(path.join(__dirname, '../site/index.html'), 'utf8').match(/img-src ([^;]+)/)[1].split(' ');
   for (const u of i) assert.ok(csp.includes(new URL(u).origin), u);

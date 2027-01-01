@@ -22,9 +22,8 @@ test('os dados publicados têm todas as lojas arrumadas', () => {
   assert.equal(k.length, new Set(k).size); assert.equal(k.length, new Set(d.ofertas.map(x => x.chave)).size);
   assert.ok((d.categorias.Outras || []).length < k.length * 0.1);
 });
-test('Picodi: se o título diz "Até", o desconto é um máximo', () => {
-  const { lerPicodiLoja } = require('../leitor/leitura');
-  const b = t => `<li class="of of--row type-code" data-offer-id="1"><span class="discount__value">40%</span><h3 class="of__title">${t}</h3>`;
-  assert.equal(lerPicodiLoja(b('Até 40% em todo o site'), 'x', 'X')[0].ate, true);
-  assert.ok(!lerPicodiLoja(b('40% em todo o site'), 'x', 'X')[0].ate);
+test('Picodi: percentagens, euros e outras moedas', () => {
+  const s = c => require('../leitor/fixas').picodi([{ urlName: 'x', name: 'X', logo: 'https://cdn.picodi.com/x.png', cashbackDesc: c }])[0];
+  assert.deepEqual(['até 5,8%', '1,1%', 'até 18,25 EUR', '22,50 USD'].map(c => { const o = s(c); return [o.valor, o.unidade, o.ate, o.titulo].join('|'); }),
+    ['5.8|%|true|Cashback até 5,8%', '1.1|%|false|Cashback 1,1%', '18.25|€|true|Cashback até 18,25€', '||false|Cashback 22,50 USD']);
 });

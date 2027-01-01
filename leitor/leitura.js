@@ -175,49 +175,6 @@ function lerBeruby(json, categoria) {
   }).filter(function (o) { return o.valor !== ''; }); // "0,00%" ou "-": sem cashback de momento
 }
 
-/* ---------- Picodi ---------- */
-
-function lerPicodiLojas(html) {
-  var i = html.indexOf('class="retailers"');
-  var r = [], vistos = {}, re = /<li><a href="\/pt\/([a-z0-9-]+)">([\s\S]*?)<\/a><\/li>/g, m;
-  var zona = i < 0 ? '' : html.slice(i);
-  while ((m = re.exec(zona))) if (!vistos[m[1]]) { vistos[m[1]] = 1; r.push({ slug: m[1], loja: texto(m[2]) }); }
-  return r;
-}
-
-function lerPicodiLoja(html, slug, loja) {
-  var link = 'https://www.picodi.com/pt/' + slug, r = [];
-  var cb = texto((html.match(/g--highlight">([^<]*CASHBACK[^<]*)</) || [])[1]);
-  if (cb) {
-    r.push(oferta({
-      id: 'pc:' + slug + ':cashback', fonte: 'Picodi', loja: loja, camada: 'portal', tipo: 'Cashback',
-      desconto: lerDesconto(cb), titulo: 'Cashback ' + cb.replace(/\s*CASHBACK/i, ''), link: link, onde: 'online',
-      notas: 'Entra na loja a partir do Picodi'
-    }));
-  }
-  html.split(/<li class="of of--row type-/).slice(1).forEach(function (b) {
-    var id = (b.match(/data-offer-id="(\d+)"/) || [])[1];
-    var titulo = texto((b.match(/class="of__title">([\s\S]*?)<\/h3>/) || [])[1]);
-    if (!id || !titulo) return;
-    var codigo = /^code/.test(b);
-    var fim = (b.match(/data-c=(\d{4})\/(\d{2})\/(\d{2})/) || []);
-    var geral = /primeira (compra|encomenda)|todas? as? (compra|encomenda|loja)|todo o site|em tudo/i.test(titulo);
-    var desconto = lerDesconto((b.match(/class="discount__value">([\s\S]*?)<\/span>/) || [])[1]);
-    if (/^at[eé]\s/i.test(titulo)) desconto.ate = true; // o selo diz "40%", o título diz "Até 40%"
-    r.push(oferta({
-      id: 'pc:' + slug + ':' + id, fonte: 'Picodi', loja: loja, camada: codigo ? 'desconto' : 'promo',
-      tipo: codigo ? 'Código' : 'Promoção', titulo: titulo, link: link + '#cid=' + id, onde: 'online',
-      desconto: desconto,
-      ambito: codigo && geral ? 'geral' : 'selecionado',
-      validade: fim[1] && fim[1] !== '2099' ? fim[1] + '-' + fim[2] + '-' + fim[3] : '',
-      notas: codigo ? 'Código visível na página do Picodi' : ''
-    }));
-  });
-  // Uma vez por loja chega: são muitas ofertas por página. O og:image não serve: quase sempre é um anúncio do Picodi
-  if (r.length) r[0].imagem = imagem((html.match(/class="hero-shop__img[^>]*?\bsrc="([^"]+)"/) || [])[1]);
-  return r;
-}
-
 /* ---------- MB WAY UP! ---------- */
 
 function lerMbwayCashback(html) {
@@ -329,4 +286,4 @@ function lerEdenred(html) {
     });
   }).filter(Boolean);
 }
-module.exports = { EDENRED, lerEdenred, lerHappy, texto, chaveLoja, lerDesconto, lerOnde, dataIso, oferta, lerEnfermeiros, lerCartaoJovemMapa, lerCartaoJovemLista, lerCartaoJovemParceiro, lerBeruby, lerPicodiLojas, lerPicodiLoja, lerMbwayCashback, lerMbwayPromos, lerMbwayPromo };
+module.exports = { EDENRED, lerEdenred, lerHappy, texto, chaveLoja, lerDesconto, lerOnde, dataIso, oferta, lerEnfermeiros, lerCartaoJovemMapa, lerCartaoJovemLista, lerCartaoJovemParceiro, lerBeruby, lerMbwayCashback, lerMbwayPromos, lerMbwayPromo };

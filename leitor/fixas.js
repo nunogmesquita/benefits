@@ -17,6 +17,17 @@ function completarLogotipos(ofertas, site = sites(json('sites-lidas.json'))) {
   const com = new Set(ofertas.filter(o => o.imagem).map(o => o.chave));
   ofertas.forEach(o => { if (!com.has(o.chave)) Object.assign(o, logotipo(o.loja, site)); });
 }
+/** Lista de cashback copiada do Picodi com a sessão iniciada, tal como o site a dá. */
+function picodi(lista = json('picodi.json').shops) {
+  return lista.map(s => {
+    const valor = s.cashbackDesc.replace(/\s*EUR\b/, '€');
+    return L.oferta({
+      id: 'pc:' + s.urlName + ':cashback', fonte: 'Picodi', loja: s.name, camada: 'portal', tipo: 'Cashback',
+      desconto: L.lerDesconto(valor), titulo: 'Cashback ' + valor, link: 'https://www.picodi.com/pt/' + s.urlName, onde: 'online',
+      notas: 'Entra na loja a partir do Picodi, com a sessão iniciada', imagem: s.logo
+    });
+  });
+}
 function coverflex(lista = json('coverflex.json'), site = sites()) {
   return lista.map(c => L.oferta({
     id: 'cf:' + c.id, fonte: 'Coverflex', loja: c.loja, camada: 'desconto', tipo: 'Desconto de membro',
@@ -87,4 +98,4 @@ function nomesIguais(pares = json('nomes-iguais.json')) {
 const categorias = () => json('categorias.json');
 /** Dia em que se copiou à mão cada fonte que só se vê numa app. */
 const lidasAMao = () => json('lidas-a-mao.json');
-module.exports = { coverflex, continente, parcerias, museus, minhas, sites, completarLogotipos, nomesIguais, categorias, lidasAMao, lerCsv };
+module.exports = { picodi, coverflex, continente, parcerias, museus, minhas, sites, completarLogotipos, nomesIguais, categorias, lidasAMao, lerCsv };

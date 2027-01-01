@@ -57,27 +57,6 @@ async function beruby() {
   return semRepetidos(todas);
 }
 
-// O Picodi recusa muitos pedidos seguidos: lê-se 1/7 das lojas por dia e pára-se à primeira recusa.
-async function picodi(parte = 0) {
-  const lojas = L.lerPicodiLojas(exigir(await buscar('https://www.picodi.com/pt/lojas'), 'Picodi'));
-  if (!lojas.length) throw new Error('Picodi: lista de lojas vazia');
-  const minhas = lojas.filter((_, i) => i % 7 === parte % 7), lidas = [];
-  let todas = [];
-  for (let i = 0; i < minhas.length; i += 3) {
-    const grupo = minhas.slice(i, i + 3);
-    await esperar(1500);
-    const paginas = await buscarTodos(grupo.map(l => 'https://www.picodi.com/pt/' + l.slug), 3);
-    paginas.forEach((h, j) => {
-      if (!h) return;
-      lidas.push(grupo[j].slug);
-      todas = todas.concat(L.lerPicodiLoja(h, grupo[j].slug, grupo[j].loja));
-    });
-    if (paginas.every(h => !h)) break;
-  }
-  if (!lidas.length) throw new Error('Picodi recusou os pedidos');
-  return Object.assign(semRepetidos(todas), { lidas, existentes: lojas.map(l => l.slug), completa: lidas.length === minhas.length });
-}
-
 async function mbway() {
   const cash = L.lerMbwayCashback(exigir(await buscar('https://www.mbway.pt/mb-way-up/cashback-e-desafios/'), 'MB WAY UP!'));
   const urls = L.lerMbwayPromos(exigir(await buscar('https://www.mbway.pt/promos/'), 'MB WAY UP!'));
@@ -115,7 +94,6 @@ async function happy() {
 module.exports = {
   'Ordem dos Enfermeiros': { ler: enfermeiros, dias: 7 },
   'Cartão Jovem': { ler: cartaoJovem, dias: 7, mac: true }, // do GitHub a ligação falha quase sempre
-  'Picodi': { ler: picodi, dias: 1, partes: 7 },
   'beruby': { ler: beruby, dias: 1 },
   'MB WAY UP!': { ler: mbway, dias: 1 },
   'Vodafone Happy': { ler: happy, dias: 7 },

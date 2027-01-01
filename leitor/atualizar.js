@@ -1,14 +1,10 @@
-// node leitor/atualizar.js [--tudo] [--mac] [--so "Picodi"]   -> site/dados.json
+// node leitor/atualizar.js [--tudo] [--mac] [--so "beruby"]   -> site/dados.json
 const fs = require('fs'), path = require('path');
 const FICHEIRO = path.join(__dirname, '..', 'site', 'dados.json');
 const hojeLisboa = d => d.toLocaleString('sv-SE', { timeZone: 'Europe/Lisbon' }).slice(0, 16);
 
 /** Junta uma leitura nova às ofertas que já havia. Lança erro se parecer que o site mudou. */
-function juntar(antigas, nome, novas, partes) {
-  if (partes) {
-    const lidas = new Set(novas.lidas), existentes = new Set(novas.existentes);
-    return antigas.filter(o => { const s = o.id.split(':')[1]; return o.fonte !== nome || (!lidas.has(s) && existentes.has(s)); }).concat(novas);
-  }
+function juntar(antigas, nome, novas) {
   const havia = antigas.filter(o => o.fonte === nome).length;
   if (!novas.length || (havia >= 10 && novas.length < havia / 2)) throw new Error(`só vieram ${novas.length} ofertas, antes havia ${havia}`);
   return antigas.filter(o => o.fonte !== nome).concat(novas);
@@ -22,15 +18,14 @@ async function atualizar(estado, fontes, { agora = new Date(), tudo = false, so 
   });
   // Sites diferentes ao mesmo tempo; dentro de cada site, devagar
   const lidas = await Promise.all(nomes.map(async n => {
-    try { return { n, r: await fontes[n].ler(estado.fontes[n]?.parte || 0) }; } catch (e) { return { n, erro: e.message }; }
+    try { return { n, r: await fontes[n].ler() }; } catch (e) { return { n, erro: e.message }; }
   }));
   for (const { n, r, erro } of lidas) {
     const f = estado.fontes[n] = estado.fontes[n] || {};
     try {
       if (erro) throw new Error(erro);
-      estado.ofertas = juntar(estado.ofertas, n, r, fontes[n].partes);
+      estado.ofertas = juntar(estado.ofertas, n, r);
       f.ok = agora.toISOString(); delete f.erro;
-      if (fontes[n].partes && r.completa) f.parte = ((f.parte || 0) + 1) % fontes[n].partes;
     } catch (e) { f.erro = e.message; }
     f.total = estado.ofertas.filter(o => o.fonte === n).length;
     console.log(`${n}: ${f.total} ofertas${f.erro ? ' | FALHOU: ' + f.erro : ''}`);
@@ -41,7 +36,9 @@ async function atualizar(estado, fontes, { agora = new Date(), tudo = false, so 
 function comFixas(estado, fixas) {
   const fora = new Set(Object.keys(require('./fontes')));
   estado.ofertas = estado.ofertas.filter(o => fora.has(o.fonte) && !o.id.startsWith('eu:'))
-    .concat(fixas.coverflex(), fixas.continente(), fixas.parcerias(), fixas.museus(), fixas.minhas());
+    .concat(fixas.picodi(), fixas.coverflex(), fixas.continente(), fixas.parcerias(), fixas.museus(), fixas.minhas());
+  // Uma fonte que deixou de se ler sozinha sai daqui, para o vigiar.js não se queixar dela
+  Object.keys(estado.fontes).forEach(n => { if (!fora.has(n)) delete estado.fontes[n]; });
   const iguais = fixas.nomesIguais();
   estado.ofertas.forEach(o => { o.chave = iguais[o.chave] || o.chave; });
   if (fixas.completarLogotipos) fixas.completarLogotipos(estado.ofertas);

@@ -1,0 +1,1420 @@
+{
+ "shops": [
+  {
+   "id": 4063,
+   "urlName": "temu",
+   "url": "https://metric.picodi.com/pt/cr/s/4063/v252",
+   "name": "Temu",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/temu_4063_001_2.png",
+   "color": "#ffffff",
+   "cashbackDesc": "até 5,8%"
+  },
+  {
+   "id": 3454,
+   "urlName": "odisseias",
+   "url": "https://metric.picodi.com/pt/cr/s/3454/v92",
+   "name": "Odisseias",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/odisseias_3454_001_3.png",
+   "color": "#ffffff",
+   "cashbackDesc": "até 4,3%"
+  },
+  {
+   "id": 3902,
+   "urlName": "zooplus",
+   "url": "https://metric.picodi.com/pt/cr/s/3902/v103",
+   "name": "Zooplus",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/zooplus_3902_001_4.png",
+   "cashbackDesc": "até 8,5%"
+  },
+  {
+   "id": 3993,
+   "urlName": "samsung",
+   "url": "https://metric.picodi.com/pt/cr/s/3993/v18",
+   "name": "Samsung",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/samsung_3993_001_3.png",
+   "color": "#ffffff",
+   "cashbackDesc": "até 3,7%"
+  },
+  {
+   "id": 3514,
+   "urlName": "adidas",
+   "url": "https://metric.picodi.com/pt/cr/s/3514/v199",
+   "name": "adidas",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/adidas_3514_001_6.png",
+   "cashbackDesc": "até 3,2%"
+  },
+  {
+   "id": 4021,
+   "urlName": "primor",
+   "url": "https://metric.picodi.com/pt/cr/s/4021/v20",
+   "name": "Primor",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/primor_4021_001_2.png",
+   "color": "#ffffff",
+   "cashbackDesc": "1,1%"
+  },
+  {
+   "id": 3563,
+   "urlName": "lookfantastic",
+   "url": "https://metric.picodi.com/pt/cr/s/3563/v28",
+   "name": "LookFantastic",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/lookfantastic_3563_001_3.png",
+   "cashbackDesc": "até 1,3%"
+  },
+  {
+   "id": 3587,
+   "urlName": "pull-bear",
+   "url": "https://metric.picodi.com/pt/cr/s/3587/v64",
+   "name": "Pull and Bear",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/pull-bear_3587_001_2.png",
+   "cashbackDesc": "1,3%"
+  },
+  {
+   "id": 3935,
+   "urlName": "udemy",
+   "url": "https://metric.picodi.com/pt/cr/s/3935/v7",
+   "name": "Udemy",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/udemy_3935_001_3.png",
+   "cashbackDesc": "1,3%"
+  },
+  {
+   "id": 3501,
+   "urlName": "tiendanimal",
+   "url": "https://metric.picodi.com/pt/cr/s/3501/v51",
+   "name": "Tiendanimal",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/tiendanimal_3501_001_2.png",
+   "cashbackDesc": "até 4,3%"
+  },
+  {
+   "id": 3430,
+   "urlName": "worten",
+   "url": "https://metric.picodi.com/pt/cr/s/3430/v54",
+   "name": "Worten",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/worten_3430_001_3.png",
+   "color": "#ffffff",
+   "cashbackDesc": "até 4%"
+  },
+  {
+   "id": 3494,
+   "urlName": "aliexpress",
+   "url": "https://metric.picodi.com/pt/cr/s/3494/v207",
+   "name": "Aliexpress",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/aliexpress_3494_001_3.png",
+   "cashbackDesc": "até 17,3%"
+  },
+  {
+   "id": 3674,
+   "urlName": "asos",
+   "url": "https://metric.picodi.com/pt/cr/s/3674/v6",
+   "name": "Asos",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/asos_3674_001_2.png",
+   "cashbackDesc": "até 0,8%"
+  },
+  {
+   "id": 3745,
+   "urlName": "prozis",
+   "url": "https://metric.picodi.com/pt/cr/s/3745/v2",
+   "name": "Prozis",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/prozis_3745_001.png",
+   "cashbackDesc": "0,25 EUR"
+  },
+  {
+   "id": 3455,
+   "urlName": "sportzone",
+   "url": "https://metric.picodi.com/pt/cr/s/3455/v77",
+   "name": "Sport Zone",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/sportzone_3455_001_3.png",
+   "cashbackDesc": "5,7%"
+  },
+  {
+   "id": 3978,
+   "urlName": "autodoc",
+   "url": "https://metric.picodi.com/pt/cr/s/3978/v91",
+   "name": "AutoDoc",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/autodoc_3978_001_2.png",
+   "cashbackDesc": "até 4,2%"
+  },
+  {
+   "id": 4011,
+   "urlName": "lefties",
+   "url": "https://metric.picodi.com/pt/cr/s/4011/v28",
+   "name": "Lefties",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/lefties_4011_001_3.png",
+   "cashbackDesc": "3,2%"
+  },
+  {
+   "id": 3540,
+   "urlName": "spartoo",
+   "url": "https://metric.picodi.com/pt/cr/s/3540/v40",
+   "name": "Spartoo",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/spartoo_3540_001_5.png",
+   "color": "#ffffff",
+   "cashbackDesc": "até 2,8%"
+  },
+  {
+   "id": 3600,
+   "urlName": "stradivarius",
+   "url": "https://metric.picodi.com/pt/cr/s/3600/v16",
+   "name": "Stradivarius",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/stradivarius_3600_001_2.png",
+   "color": "#ffffff",
+   "cashbackDesc": "até 1,5%"
+  },
+  {
+   "id": 3881,
+   "urlName": "flixbus",
+   "url": "https://metric.picodi.com/pt/cr/s/3881/v24",
+   "name": "FlixBus",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/flixbus_3881_001_2.png",
+   "cashbackDesc": "até 1,3%"
+  },
+  {
+   "id": 3529,
+   "urlName": "mango",
+   "url": "https://metric.picodi.com/pt/cr/s/3529/v1",
+   "name": "Mango",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/mango_3529_001.png",
+   "cashbackDesc": "até 0,8%"
+  },
+  {
+   "id": 3919,
+   "urlName": "sklum",
+   "url": "https://metric.picodi.com/pt/cr/s/3919/v1",
+   "name": "Sklum",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/sklum_3919_001.png",
+   "cashbackDesc": "0,3%"
+  },
+  {
+   "id": 3499,
+   "urlName": "auchan",
+   "url": "https://metric.picodi.com/pt/cr/s/3499/v35",
+   "name": "Auchan",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/auchan_3499_001_2.png",
+   "color": "#ffffff",
+   "cashbackDesc": "até 1%"
+  },
+  {
+   "id": 4001,
+   "urlName": "havaianas",
+   "url": "https://metric.picodi.com/pt/cr/s/4001/v9",
+   "name": "Havaianas",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/havaianas_4001_001_2.png",
+   "cashbackDesc": "1,5%"
+  },
+  {
+   "id": 4019,
+   "urlName": "jd-sports",
+   "url": "https://metric.picodi.com/pt/cr/s/4019/v35",
+   "name": "JD Sports",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/jd-sports_4019_001_2.png",
+   "color": "#ffffff",
+   "cashbackDesc": "até 5,1%"
+  },
+  {
+   "id": 3559,
+   "urlName": "europcar",
+   "url": "https://metric.picodi.com/pt/cr/s/3559/v7",
+   "name": "Europcar",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/europcar_3559_001_3.png",
+   "color": "#ffffff",
+   "cashbackDesc": "até 1,8%"
+  },
+  {
+   "id": 3882,
+   "urlName": "norauto",
+   "url": "https://metric.picodi.com/pt/cr/s/3882/v58",
+   "name": "Norauto",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/norauto_3882_001_4.png",
+   "color": "#ffffff",
+   "cashbackDesc": "até 1,3%"
+  },
+  {
+   "id": 3492,
+   "urlName": "vila-gale",
+   "url": "https://metric.picodi.com/pt/cr/s/3492/v2",
+   "name": "Vila Gale",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/vila-gale_3492_001.png",
+   "cashbackDesc": "até 1,5%"
+  },
+  {
+   "id": 3699,
+   "urlName": "reebok",
+   "url": "https://metric.picodi.com/pt/cr/s/3699/v41",
+   "name": "Reebok",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/reebok_3699_001_5.png",
+   "color": "#ffffff",
+   "cashbackDesc": "2,1%"
+  },
+  {
+   "id": 4004,
+   "urlName": "huawei",
+   "url": "https://metric.picodi.com/pt/cr/s/4004/v1",
+   "name": "Huawei",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/huawei_4004_001_2.png",
+   "cashbackDesc": "até 1,5%"
+  },
+  {
+   "id": 3543,
+   "urlName": "edreams",
+   "url": "https://metric.picodi.com/pt/cr/s/3543/v13",
+   "name": "eDreams",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/edreams_3543_001_2.png",
+   "color": "#ffffff",
+   "cashbackDesc": "até 4,3%"
+  },
+  {
+   "id": 3581,
+   "urlName": "tous",
+   "url": "https://metric.picodi.com/pt/cr/s/3581/v11",
+   "name": "Tous",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/tous_3581_001_4.png",
+   "color": "#ffffff",
+   "cashbackDesc": "5%"
+  },
+  {
+   "id": 3583,
+   "urlName": "hawkers",
+   "url": "https://metric.picodi.com/pt/cr/s/3583/v11",
+   "name": "Hawkers",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/hawkers_3583_001_2.png",
+   "color": "#ffffff",
+   "cashbackDesc": "até 9,2%"
+  },
+  {
+   "id": 3646,
+   "urlName": "mango-outlet",
+   "url": "https://metric.picodi.com/pt/cr/s/3646/v1",
+   "name": "Mango Outlet",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/mango-outlet_3646_001_2.png",
+   "color": "#ffffff",
+   "cashbackDesc": "1%"
+  },
+  {
+   "id": 3715,
+   "urlName": "new-balance",
+   "url": "https://metric.picodi.com/pt/cr/s/3715/v86",
+   "name": "New Balance",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/new-balance_3715_001_2.png",
+   "color": "#ffffff",
+   "cashbackDesc": "1,3%"
+  },
+  {
+   "id": 4000,
+   "urlName": "decathlon",
+   "url": "https://metric.picodi.com/pt/cr/s/4000/v21",
+   "name": "Decathlon",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/decathlon_4000_001_3.png",
+   "cashbackDesc": "até 4,2%"
+  },
+  {
+   "id": 3609,
+   "urlName": "bimba-y-lola",
+   "url": "https://metric.picodi.com/pt/cr/s/3609/v1",
+   "name": "Bimba Y Lola",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/bimba-y-lola_3609_001.png",
+   "cashbackDesc": "1,3%"
+  },
+  {
+   "id": 3813,
+   "urlName": "notino",
+   "url": "https://metric.picodi.com/pt/cr/s/3813/v114",
+   "name": "Notino",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/notino_3813_001_2.png",
+   "color": "#ffffff",
+   "cashbackDesc": "0,1%"
+  },
+  {
+   "id": 3511,
+   "urlName": "pneus-online",
+   "url": "https://metric.picodi.com/pt/cr/s/3511/v1",
+   "name": "Pneus Online",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/pneus-online_3511_001.png",
+   "cashbackDesc": "0,8%"
+  },
+  {
+   "id": 3552,
+   "urlName": "tap",
+   "url": "https://metric.picodi.com/pt/cr/s/3552/v16",
+   "name": "TAP Air Portugal",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/tap_3552_001_2.png",
+   "cashbackDesc": "1%"
+  },
+  {
+   "id": 3554,
+   "urlName": "myprotein",
+   "url": "https://metric.picodi.com/pt/cr/s/3554/v53",
+   "name": "Myprotein",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/myprotein_3554_001_2.png",
+   "cashbackDesc": "até 8,5%"
+  },
+  {
+   "id": 3657,
+   "urlName": "pc-componentes",
+   "url": "https://metric.picodi.com/pt/cr/s/3657/v7",
+   "name": "PC Componentes",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/pc-componentes_3657_001_2.png",
+   "cashbackDesc": "até 5%"
+  },
+  {
+   "id": 4038,
+   "urlName": "aboutyou",
+   "url": "https://metric.picodi.com/pt/cr/s/4038/v7",
+   "name": "About You",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/aboutyou_4038_001_2.png",
+   "color": "#ffffff",
+   "cashbackDesc": "até 7,6%"
+  },
+  {
+   "id": 3480,
+   "urlName": "ebay",
+   "url": "https://metric.picodi.com/pt/cr/s/3480/v5",
+   "name": "eBay",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/ebay_3480_001.png",
+   "cashbackDesc": "até 1%"
+  },
+  {
+   "id": 3658,
+   "urlName": "globaldata",
+   "url": "https://metric.picodi.com/pt/cr/s/3658/v11",
+   "name": "Globaldata",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/globaldata_3658_001_2.png",
+   "cashbackDesc": "até 1,3%"
+  },
+  {
+   "id": 3930,
+   "urlName": "deporvillage",
+   "url": "https://metric.picodi.com/pt/cr/s/3930/v1",
+   "name": "Deporvillage",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/deporvillage_3930_001.png",
+   "cashbackDesc": "até 4,2%"
+  },
+  {
+   "id": 3814,
+   "urlName": "fc-moto",
+   "url": "https://metric.picodi.com/pt/cr/s/3814/v2",
+   "name": "FC Moto",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/fc-moto_3814_001_2.png",
+   "color": "#ffffff",
+   "cashbackDesc": "1,5%"
+  },
+  {
+   "id": 3927,
+   "urlName": "playstation-store",
+   "url": "https://metric.picodi.com/pt/cr/s/3927/v1",
+   "name": "PlayStation Store",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/playstation-store_3927_001.png",
+   "cashbackDesc": "até 0,7%"
+  },
+  {
+   "id": 3438,
+   "urlName": "vodafone",
+   "url": "https://metric.picodi.com/pt/cr/s/3438/v3",
+   "name": "Vodafone",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/vodafone_3438_001.png",
+   "cashbackDesc": "3,1%"
+  },
+  {
+   "id": 3481,
+   "urlName": "logitravel",
+   "url": "https://metric.picodi.com/pt/cr/s/3481/v2",
+   "name": "Logitravel",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/logitravel_3481_001_2.png",
+   "cashbackDesc": "até 3,2%"
+  },
+  {
+   "id": 3489,
+   "urlName": "desigual",
+   "url": "https://metric.picodi.com/pt/cr/s/3489/v1",
+   "name": "Desigual",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/desigual_3489_001_4.png",
+   "color": "#ffffff",
+   "cashbackDesc": "7,1%"
+  },
+  {
+   "id": 3974,
+   "urlName": "vida-xl",
+   "url": "https://metric.picodi.com/pt/cr/s/3974/v16",
+   "name": "VidaXL",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/vida-xl_3974_001_3.png",
+   "color": "#ffffff",
+   "cashbackDesc": "até 5,7%"
+  },
+  {
+   "id": 4010,
+   "urlName": "kiwoko",
+   "url": "https://metric.picodi.com/pt/cr/s/4010/v2",
+   "name": "Kiwoko",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/kiwoko_4010_001_2.png",
+   "cashbackDesc": "até 6,4%"
+  },
+  {
+   "id": 4022,
+   "urlName": "asics",
+   "url": "https://metric.picodi.com/pt/cr/s/4022/v1",
+   "name": "Asics",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/asics_4022_001_1.png",
+   "cashbackDesc": "até 1,5%"
+  },
+  {
+   "id": 4898,
+   "urlName": "agoda",
+   "url": "https://metric.picodi.com/pt/cr/s/4898/v1",
+   "name": "Agoda",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/agoda_4898_001_1.png",
+   "cashbackDesc": "4,3%"
+  },
+  {
+   "id": 4902,
+   "urlName": "padel-nuestro",
+   "url": "https://metric.picodi.com/pt/cr/s/4902/v1",
+   "name": "Padel Nuestro",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/padel-nuestro_4902_001_1.png",
+   "cashbackDesc": "até 1,5%"
+  },
+  {
+   "id": 4919,
+   "urlName": "carvertical",
+   "url": "https://metric.picodi.com/pt/cr/s/4919/v1",
+   "name": "carVertical",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/carvertical_4919_001_1.png",
+   "cashbackDesc": "0,50 EUR"
+  },
+  {
+   "id": 4934,
+   "urlName": "baseus",
+   "url": "https://metric.picodi.com/pt/cr/s/4934/v1",
+   "name": "Baseus",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/baseus_4934_001_1.png",
+   "cashbackDesc": "até 17,3%"
+  },
+  {
+   "id": 4936,
+   "urlName": "dreame",
+   "url": "https://metric.picodi.com/pt/cr/s/4936/v2",
+   "name": "Dreame",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/dreame_4936_001_1.png",
+   "cashbackDesc": "até 17,3%"
+  },
+  {
+   "id": 4940,
+   "urlName": "druni",
+   "url": "https://metric.picodi.com/pt/cr/s/4940/v1",
+   "name": "Druni",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/druni_4940_001_2.png",
+   "cashbackDesc": "até 3,6%"
+  },
+  {
+   "id": 4941,
+   "urlName": "cashconverters",
+   "url": "https://metric.picodi.com/pt/cr/s/4941/v1",
+   "name": "Cash Converters",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/cashconverters_4941_001_2.png",
+   "cashbackDesc": "até 1,3%"
+  },
+  {
+   "id": 4942,
+   "urlName": "kenay",
+   "url": "https://metric.picodi.com/pt/cr/s/4942/v2",
+   "name": "Kenay",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/kenay_4942_001_2.png",
+   "cashbackDesc": "2%"
+  },
+  {
+   "id": 4947,
+   "urlName": "papajohns",
+   "url": "https://metric.picodi.com/pt/cr/s/4947/v1",
+   "name": "Papa John's",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/papajohns_4947_001_3.png",
+   "cashbackDesc": "1,1%"
+  },
+  {
+   "id": 3864,
+   "urlName": "dhgate",
+   "url": "https://metric.picodi.com/pt/cr/s/3864/v2",
+   "name": "DHgate",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/dhgate_3864_001_2.png",
+   "cashbackDesc": "até 12,5%"
+  },
+  {
+   "id": 4072,
+   "urlName": "airhelp",
+   "url": "https://metric.picodi.com/pt/cr/s/4072/v2",
+   "name": "AirHelp",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/airhelp_4072_001_1.png",
+   "cashbackDesc": "até 0,06 EUR"
+  },
+  {
+   "id": 4897,
+   "urlName": "mous",
+   "url": "https://metric.picodi.com/pt/cr/s/4897/v2",
+   "name": "Mous",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/mous_4897_001_1.png",
+   "cashbackDesc": "1,3%"
+  },
+  {
+   "id": 4927,
+   "urlName": "365rider",
+   "url": "https://metric.picodi.com/pt/cr/s/4927/v1",
+   "name": "365Rider",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/365rider_4927_001_1.png",
+   "cashbackDesc": "até 1,1%"
+  },
+  {
+   "id": 4929,
+   "urlName": "stylevana",
+   "url": "https://metric.picodi.com/pt/cr/s/4929/v1",
+   "name": "Stylevana",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/stylevana_4929_001_1.png",
+   "cashbackDesc": "1,3%"
+  },
+  {
+   "id": 4931,
+   "urlName": "70mai",
+   "url": "https://metric.picodi.com/pt/cr/s/4931/v1",
+   "name": "70mai",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/70mai_4931_001_1.png",
+   "cashbackDesc": "até 17,3%"
+  },
+  {
+   "id": 4935,
+   "urlName": "anker",
+   "url": "https://metric.picodi.com/pt/cr/s/4935/v2",
+   "name": "Anker",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/anker_4935_001_1.png",
+   "cashbackDesc": "0,2%"
+  },
+  {
+   "id": 4943,
+   "urlName": "klast",
+   "url": "https://metric.picodi.com/pt/cr/s/4943/v2",
+   "name": "Klast",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/klast_4943_001_2.png",
+   "cashbackDesc": "2%"
+  },
+  {
+   "id": 4944,
+   "urlName": "lusini",
+   "url": "https://metric.picodi.com/pt/cr/s/4944/v1",
+   "name": "Lusini",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/lusini_4944_001_2.png",
+   "cashbackDesc": "até 3%"
+  },
+  {
+   "id": 4945,
+   "urlName": "atmosferasport",
+   "url": "https://metric.picodi.com/pt/cr/s/4945/v1",
+   "name": "Atmosfera Sport",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/atmosferasport_4945_001_2.png",
+   "cashbackDesc": "até 1,5%"
+  },
+  {
+   "id": 4946,
+   "urlName": "hellotickets",
+   "url": "https://metric.picodi.com/pt/cr/s/4946/v1",
+   "name": "Hellotickets",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/hellotickets_4946_001_2.png",
+   "cashbackDesc": "0,6%"
+  },
+  {
+   "id": 3617,
+   "urlName": "guess",
+   "url": "https://metric.picodi.com/pt/cr/s/3617/v13",
+   "name": "Guess",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/guess_3617_001.png",
+   "cashbackDesc": "até 2,4%"
+  },
+  {
+   "id": 3767,
+   "urlName": "crocs",
+   "url": "https://metric.picodi.com/pt/cr/s/3767/v3",
+   "name": "Crocs",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/crocs_3767_001_3.png",
+   "color": "#ffffff",
+   "cashbackDesc": "1,3%"
+  },
+  {
+   "id": 3942,
+   "urlName": "promofarma",
+   "url": "https://metric.picodi.com/pt/cr/s/3942/v1",
+   "name": "PromoFarma",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/promofarma_3942_001_2.png",
+   "cashbackDesc": "até 2,5%"
+  },
+  {
+   "id": 3991,
+   "urlName": "lenovo",
+   "url": "https://metric.picodi.com/pt/cr/s/3991/v1",
+   "name": "Lenovo",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/lenovo_3991_001_1.png",
+   "cashbackDesc": "0,6%"
+  },
+  {
+   "id": 4028,
+   "urlName": "cyberghost-vpn",
+   "url": "https://metric.picodi.com/pt/cr/s/4028/v1",
+   "name": "CyberGhost VPN",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/cyberghost-vpn_4028_001_2.png",
+   "color": "#ffffff",
+   "cashbackDesc": "10%"
+  },
+  {
+   "id": 4034,
+   "urlName": "patpat",
+   "url": "https://metric.picodi.com/pt/cr/s/4034/v1",
+   "name": "PatPat",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/patpat_4034_001_2.png",
+   "color": "#ffffff",
+   "cashbackDesc": "até 2%"
+  },
+  {
+   "id": 4059,
+   "urlName": "farmacia-pt",
+   "url": "https://metric.picodi.com/pt/cr/s/4059/v7",
+   "name": "Farmacia.pt",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/farmacia-pt_4059_001_2.png",
+   "color": "#ffffff",
+   "cashbackDesc": "0,6%"
+  },
+  {
+   "id": 4071,
+   "urlName": "ccleaner",
+   "url": "https://metric.picodi.com/pt/cr/s/4071/v2",
+   "name": "Ccleaner",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/ccleaner_4071_001_2.png",
+   "color": "#ffffff",
+   "cashbackDesc": "até 18,25 EUR"
+  },
+  {
+   "id": 4074,
+   "urlName": "eufy",
+   "url": "https://metric.picodi.com/pt/cr/s/4074/v7",
+   "name": "Eufy",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/eufy_4074_001_1.png",
+   "cashbackDesc": "1,8%"
+  },
+  {
+   "id": 4894,
+   "urlName": "stress-free-car-rental",
+   "url": "https://metric.picodi.com/pt/cr/s/4894/v1",
+   "name": "Stress Free Car Rental",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/stress-free-car-rental_4894_001_2.png",
+   "cashbackDesc": "até 12,5%"
+  },
+  {
+   "id": 4895,
+   "urlName": "twinset",
+   "url": "https://metric.picodi.com/pt/cr/s/4895/v1",
+   "name": "Twinset",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/twinset_4895_001_1.png",
+   "cashbackDesc": "1,3%"
+  },
+  {
+   "id": 4896,
+   "urlName": "dainese",
+   "url": "https://metric.picodi.com/pt/cr/s/4896/v1",
+   "name": "Dainese",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/dainese_4896_001_1.png",
+   "cashbackDesc": "1%"
+  },
+  {
+   "id": 4900,
+   "urlName": "volotea",
+   "url": "https://metric.picodi.com/pt/cr/s/4900/v1",
+   "name": "Volotea",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/volotea_4900_001_1.png",
+   "cashbackDesc": "até 1,13 EUR"
+  },
+  {
+   "id": 4904,
+   "urlName": "future-learn",
+   "url": "https://metric.picodi.com/pt/cr/s/4904/v2",
+   "name": "Future Learn",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/future-learn_4904_001_1.png",
+   "cashbackDesc": "2,5%"
+  },
+  {
+   "id": 4905,
+   "urlName": "musicnotes",
+   "url": "https://metric.picodi.com/pt/cr/s/4905/v1",
+   "name": "Musicnotes",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/musicnotes_4905_001_1.png",
+   "cashbackDesc": "1,3%"
+  },
+  {
+   "id": 4920,
+   "urlName": "turkish-airlines",
+   "url": "https://metric.picodi.com/pt/cr/s/4920/v1",
+   "name": "Turkish Airlines",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/turkish-airlines_4920_001_1.png",
+   "cashbackDesc": "0,5%"
+  },
+  {
+   "id": 4921,
+   "urlName": "gameseal",
+   "url": "https://metric.picodi.com/pt/cr/s/4921/v1",
+   "name": "Gameseal",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/gameseal_4921_001_1.png",
+   "cashbackDesc": "0,8%"
+  },
+  {
+   "id": 4926,
+   "urlName": "miin-cosmetics",
+   "url": "https://metric.picodi.com/pt/cr/s/4926/v1",
+   "name": "MiiN Cosmetics",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/miin-cosmetics_4926_001_1.png",
+   "cashbackDesc": "2,5%"
+  },
+  {
+   "id": 4930,
+   "urlName": "expertautopecas",
+   "url": "https://metric.picodi.com/pt/cr/s/4930/v5",
+   "name": "ExpertAutopecas",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/expertautopecas_4930_001_1.png",
+   "cashbackDesc": "até 2%"
+  },
+  {
+   "id": 4932,
+   "urlName": "laresar",
+   "url": "https://metric.picodi.com/pt/cr/s/4932/v1",
+   "name": "Laresar",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/laresar_4932_001_1.png",
+   "cashbackDesc": "0,2%"
+  },
+  {
+   "id": 4933,
+   "urlName": "ugreen",
+   "url": "https://metric.picodi.com/pt/cr/s/4933/v1",
+   "name": "UGREEN",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/ugreen_4933_001_1.png",
+   "cashbackDesc": "até 17,3%"
+  },
+  {
+   "id": 4938,
+   "urlName": "klook",
+   "url": "https://metric.picodi.com/pt/cr/s/4938/v9",
+   "name": "Klook",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/klook_4938_001_1.png",
+   "cashbackDesc": "até 1,3%"
+  },
+  {
+   "id": 4939,
+   "urlName": "radisson-hotels",
+   "url": "https://metric.picodi.com/pt/cr/s/4939/v1",
+   "name": "Radisson Hotels",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/radisson-hotels_4939_001_1.png",
+   "cashbackDesc": "3,1%"
+  },
+  {
+   "id": 4020,
+   "urlName": "kinguin",
+   "url": "https://metric.picodi.com/pt/cr/s/4020/v8",
+   "name": "Kinguin",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/kinguin_4020_001_2.png",
+   "color": "#ffffff",
+   "cashbackDesc": "até 2,5%"
+  },
+  {
+   "id": 3550,
+   "urlName": "banggood",
+   "url": "https://metric.picodi.com/pt/cr/s/3550/v1",
+   "name": "Banggood",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/banggood_3550_001_2.png",
+   "cashbackDesc": "até 2,5%"
+  },
+  {
+   "id": 3553,
+   "urlName": "hoteis-com",
+   "url": "https://metric.picodi.com/pt/cr/s/3553/v1",
+   "name": "Hoteis",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/hoteis-com_3553_001_2.png",
+   "color": "#ffffff",
+   "cashbackDesc": "até 1%"
+  },
+  {
+   "id": 3644,
+   "urlName": "benetton",
+   "url": "https://metric.picodi.com/pt/cr/s/3644/v8",
+   "name": "Benetton",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/benetton_3644_001_2.png",
+   "cashbackDesc": "1,8%"
+  },
+  {
+   "id": 4012,
+   "urlName": "kiwi",
+   "url": "https://metric.picodi.com/pt/cr/s/4012/v3",
+   "name": "Kiwi",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/kiwi_4012_001_2.png",
+   "cashbackDesc": "0,8%"
+  },
+  {
+   "id": 4036,
+   "urlName": "lentesdecontacto365",
+   "url": "https://metric.picodi.com/pt/cr/s/4036/v4",
+   "name": "Lentes de Contacto 365",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/lentesdecontacto365_4036_001_2.png",
+   "color": "#ffffff",
+   "cashbackDesc": "1,8%"
+  },
+  {
+   "id": 3464,
+   "urlName": "toysrus",
+   "url": "https://metric.picodi.com/pt/cr/s/3464/v21",
+   "name": "ToysRus",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/toysrus_3464_001_2.png",
+   "cashbackDesc": "3,6%"
+  },
+  {
+   "id": 3446,
+   "urlName": "pandora",
+   "url": "https://metric.picodi.com/pt/cr/s/3446/v1",
+   "name": "Pandora",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/pandora_3446_001_2.png",
+   "cashbackDesc": "1,5%"
+  },
+  {
+   "id": 3917,
+   "urlName": "banak-importa",
+   "url": "https://metric.picodi.com/pt/cr/s/3917/v1",
+   "name": "Banak Importa",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/banak-importa_3917_001_3.png",
+   "cashbackDesc": "até 2%"
+  },
+  {
+   "id": 3944,
+   "urlName": "interflora",
+   "url": "https://metric.picodi.com/pt/cr/s/3944/v6",
+   "name": "Interflora",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/interflora_3944_001_5.png",
+   "color": "#ffffff",
+   "cashbackDesc": "2,3%"
+  },
+  {
+   "id": 4015,
+   "urlName": "motocard",
+   "url": "https://metric.picodi.com/pt/cr/s/4015/v2",
+   "name": "Motocard",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/motocard_4015_001_2.png",
+   "color": "#ffffff",
+   "cashbackDesc": "1%"
+  },
+  {
+   "id": 4023,
+   "urlName": "asics-outlet",
+   "url": "https://metric.picodi.com/pt/cr/s/4023/v1",
+   "name": "Asics Outlet",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/asics-outlet_4023_001_2.png",
+   "color": "#ffffff",
+   "cashbackDesc": "até 0,8%"
+  },
+  {
+   "id": 4027,
+   "urlName": "aeg",
+   "url": "https://metric.picodi.com/pt/cr/s/4027/v2",
+   "name": "AEG",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/aeg_4027_001_2.png",
+   "color": "#ffffff",
+   "cashbackDesc": "2%"
+  },
+  {
+   "id": 4040,
+   "urlName": "pixartprinting",
+   "url": "https://metric.picodi.com/pt/cr/s/4040/v1",
+   "name": "Pixartprinting",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/pixartprinting_4040_001_2.png",
+   "color": "#ffffff",
+   "cashbackDesc": "até 2%"
+  },
+  {
+   "id": 4047,
+   "urlName": "freshlycosmetics",
+   "url": "https://metric.picodi.com/pt/cr/s/4047/v5",
+   "name": "Freshly Cosmetics",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/freshlycosmetics_4047_001_3.png",
+   "color": "#ffffff",
+   "cashbackDesc": "até 2,5%"
+  },
+  {
+   "id": 3532,
+   "urlName": "vueling",
+   "url": "https://metric.picodi.com/pt/cr/s/3532/v1",
+   "name": "Vueling",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/vueling_3532_001.png",
+   "cashbackDesc": "até 1,65 EUR"
+  },
+  {
+   "id": 3557,
+   "urlName": "pneucity",
+   "url": "https://metric.picodi.com/pt/cr/s/3557/v1",
+   "name": "Pneucity",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/pneucity_3557_001_2.png",
+   "cashbackDesc": "0,5%"
+  },
+  {
+   "id": 3709,
+   "urlName": "quiksilver",
+   "url": "https://metric.picodi.com/pt/cr/s/3709/v2",
+   "name": "Quiksilver",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/quiksilver_3709_001_2.png",
+   "cashbackDesc": "1,8%"
+  },
+  {
+   "id": 3737,
+   "urlName": "timberland",
+   "url": "https://metric.picodi.com/pt/cr/s/3737/v2",
+   "name": "Timberland",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/timberland_3737_001_3.png",
+   "color": "#ffffff",
+   "cashbackDesc": "até 1,3%"
+  },
+  {
+   "id": 3894,
+   "urlName": "tiqets",
+   "url": "https://metric.picodi.com/pt/cr/s/3894/v11",
+   "name": "Tiqets",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/tiqets_3894_001_2.png",
+   "cashbackDesc": "até 1,3%"
+  },
+  {
+   "id": 3983,
+   "urlName": "domestika",
+   "url": "https://metric.picodi.com/pt/cr/s/3983/v1",
+   "name": "Domestika",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/domestika_3983_001_3.png",
+   "color": "#ffffff",
+   "cashbackDesc": "até 12,5%"
+  },
+  {
+   "id": 3989,
+   "urlName": "light-in-the-box",
+   "url": "https://metric.picodi.com/pt/cr/s/3989/v17",
+   "name": "LightInTheBox",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/light-in-the-box_3989_001_2.png",
+   "cashbackDesc": "até 7,5%"
+  },
+  {
+   "id": 4056,
+   "urlName": "disneyland-paris",
+   "url": "https://metric.picodi.com/pt/cr/s/4056/v1",
+   "name": "Disneyland Paris",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/disneyland-paris_4056_001_2.png",
+   "color": "#ffffff",
+   "cashbackDesc": "até 7,50 EUR"
+  },
+  {
+   "id": 4064,
+   "urlName": "qatar",
+   "url": "https://metric.picodi.com/pt/cr/s/4064/v18",
+   "name": "Qatar Airways",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/qatar_4064_001_2.png",
+   "color": "#ffffff",
+   "cashbackDesc": "0,5%"
+  },
+  {
+   "id": 3741,
+   "urlName": "conforama",
+   "url": "https://metric.picodi.com/pt/cr/s/3741/v27",
+   "name": "Conforama",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/conforama_3741_001.png",
+   "cashbackDesc": "até 4,3%"
+  },
+  {
+   "id": 4046,
+   "urlName": "bulk",
+   "url": "https://metric.picodi.com/pt/cr/s/4046/v1",
+   "name": "Bulk",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/bulk_4046_001_2.png",
+   "color": "#ffffff",
+   "cashbackDesc": "até 4,2%"
+  },
+  {
+   "id": 4068,
+   "urlName": "atida",
+   "url": "https://metric.picodi.com/pt/cr/s/4068/v1",
+   "name": "Atida",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/atida_4068_001_1.png",
+   "cashbackDesc": "até 5%"
+  },
+  {
+   "id": 4014,
+   "urlName": "alibaba",
+   "url": "https://metric.picodi.com/pt/cr/s/4014/v5",
+   "name": "Alibaba",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/alibaba_4014_001_2.png",
+   "cashbackDesc": "1,5%"
+  },
+  {
+   "id": 4026,
+   "urlName": "aeg-pecas",
+   "url": "https://metric.picodi.com/pt/cr/s/4026/v2",
+   "name": "AEG Peças",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/aeg-pecas_4026_001_2.png",
+   "color": "#ffffff",
+   "cashbackDesc": "até 2,5%"
+  },
+  {
+   "id": 4045,
+   "urlName": "autopecasonline24",
+   "url": "https://metric.picodi.com/pt/cr/s/4045/v10",
+   "name": "autopecasonline24",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/autopecasonline24_4045_001_3.png",
+   "color": "#ffffff",
+   "cashbackDesc": "até 2,5%"
+  },
+  {
+   "id": 4052,
+   "urlName": "delonghi",
+   "url": "https://metric.picodi.com/pt/cr/s/4052/v2",
+   "name": "Delonghi",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/delonghi_4052_001_2.png",
+   "color": "#ffffff",
+   "cashbackDesc": "1,5%"
+  },
+  {
+   "id": 3451,
+   "urlName": "lego",
+   "url": "https://metric.picodi.com/pt/cr/s/3451/v6",
+   "name": "Lego",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/lego_3451_001_2.png",
+   "cashbackDesc": "até 1,8%"
+  },
+  {
+   "id": 3530,
+   "urlName": "iberia",
+   "url": "https://metric.picodi.com/pt/cr/s/3530/v1",
+   "name": "Iberia",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/iberia_3530_001_2.png",
+   "color": "#ffffff",
+   "cashbackDesc": "0,3%"
+  },
+  {
+   "id": 3575,
+   "urlName": "loccitane",
+   "url": "https://metric.picodi.com/pt/cr/s/3575/v7",
+   "name": "L'Occitane",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/loccitane_3575_001.png",
+   "cashbackDesc": "até 2%"
+  },
+  {
+   "id": 3671,
+   "urlName": "geox",
+   "url": "https://metric.picodi.com/pt/cr/s/3671/v2",
+   "name": "Geox",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/geox_3671_001.png",
+   "cashbackDesc": "1%"
+  },
+  {
+   "id": 3907,
+   "urlName": "foreo",
+   "url": "https://metric.picodi.com/pt/cr/s/3907/v4",
+   "name": "Foreo",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/foreo_3907_001_2.png",
+   "cashbackDesc": "1,9%"
+  },
+  {
+   "id": 3934,
+   "urlName": "iherb",
+   "url": "https://metric.picodi.com/pt/cr/s/3934/v1",
+   "name": "iHerb",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/iherb_3934_001_6.png",
+   "color": "#ffffff",
+   "cashbackDesc": "0,3%"
+  },
+  {
+   "id": 3988,
+   "urlName": "colvin",
+   "url": "https://metric.picodi.com/pt/cr/s/3988/v1",
+   "name": "Colvin",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/colvin_3988_001_3.png",
+   "color": "#ffffff",
+   "cashbackDesc": "até 3,8%"
+  },
+  {
+   "id": 4018,
+   "urlName": "casetify",
+   "url": "https://metric.picodi.com/pt/cr/s/4018/v11",
+   "name": "Casetify",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/casetify_4018_001_1.png",
+   "cashbackDesc": "1,8%"
+  },
+  {
+   "id": 4024,
+   "urlName": "codashop",
+   "url": "https://metric.picodi.com/pt/cr/s/4024/v1",
+   "name": "Codashop",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/codashop_4024_001_2.png",
+   "color": "#ffffff",
+   "cashbackDesc": "até 1,5%"
+  },
+  {
+   "id": 4025,
+   "urlName": "electrolux",
+   "url": "https://metric.picodi.com/pt/cr/s/4025/v2",
+   "name": "Electrolux",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/electrolux_4025_001_2.png",
+   "color": "#ffffff",
+   "cashbackDesc": "até 2,5%"
+  },
+  {
+   "id": 4044,
+   "urlName": "esd",
+   "url": "https://metric.picodi.com/pt/cr/s/4044/v1",
+   "name": "ESD",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/esd_4044_001_2.png",
+   "color": "#ffffff",
+   "cashbackDesc": "até 1,5%"
+  },
+  {
+   "id": 4051,
+   "urlName": "dyson",
+   "url": "https://metric.picodi.com/pt/cr/s/4051/v4",
+   "name": "Dyson",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/dyson_4051_001_2.png",
+   "color": "#ffffff",
+   "cashbackDesc": "até 4%"
+  },
+  {
+   "id": 4067,
+   "urlName": "douglas",
+   "url": "https://metric.picodi.com/pt/cr/s/4067/v2",
+   "name": "Douglas",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/douglas_4067_001_2.png",
+   "color": "#ffffff",
+   "cashbackDesc": "1,8%"
+  },
+  {
+   "id": 4009,
+   "urlName": "pikolin",
+   "url": "https://metric.picodi.com/pt/cr/s/4009/v17",
+   "name": "Pikolin",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/pikolin_4009_001_1.png",
+   "cashbackDesc": "até 4,4%"
+  },
+  {
+   "id": 4069,
+   "urlName": "bricodepot",
+   "url": "https://metric.picodi.com/pt/cr/s/4069/v1",
+   "name": "Brico Depot",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/bricodepot_4069_001_1.png",
+   "cashbackDesc": "até 4,3%"
+  },
+  {
+   "id": 4070,
+   "urlName": "skyshowtime",
+   "url": "https://metric.picodi.com/pt/cr/s/4070/v1",
+   "name": "SkyShowtime",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/skyshowtime_4070_001_2.png",
+   "color": "#ffffff",
+   "cashbackDesc": "até 3 EUR"
+  },
+  {
+   "id": 3456,
+   "urlName": "skin",
+   "url": "https://metric.picodi.com/pt/cr/s/3456/v15",
+   "name": "Skin",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/skin_3456_001_3.png",
+   "cashbackDesc": "0,5%"
+  },
+  {
+   "id": 4016,
+   "urlName": "natures-finest",
+   "url": "https://metric.picodi.com/pt/cr/s/4016/v2",
+   "name": "Nature´s Finest",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/natures-finest_4016_001_1.png",
+   "cashbackDesc": "até 10%"
+  },
+  {
+   "id": 4029,
+   "urlName": "startselect",
+   "url": "https://metric.picodi.com/pt/cr/s/4029/v1",
+   "name": "Startselect",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/startselect_4029_001_1.png",
+   "cashbackDesc": "até 1,8%"
+  },
+  {
+   "id": 4043,
+   "urlName": "sabina",
+   "url": "https://metric.picodi.com/pt/cr/s/4043/v1",
+   "name": "Sabina",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/sabina_4043_001_3.png",
+   "color": "#ffffff",
+   "cashbackDesc": "0,9%"
+  },
+  {
+   "id": 3536,
+   "urlName": "rumbo",
+   "url": "https://metric.picodi.com/pt/cr/s/3536/v3",
+   "name": "Rumbo",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/rumbo_3536_001_2.png",
+   "cashbackDesc": "até 0,5%"
+  },
+  {
+   "id": 3832,
+   "urlName": "rail-europe",
+   "url": "https://metric.picodi.com/pt/cr/s/3832/v1",
+   "name": "Rail Europe",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/rail-europe_3832_001_2.png",
+   "cashbackDesc": "até 0,5%"
+  },
+  {
+   "id": 3971,
+   "urlName": "nordvpn",
+   "url": "https://metric.picodi.com/pt/cr/s/3971/v1",
+   "name": "NordVPN",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/nordvpn_3971_001_2.png",
+   "cashbackDesc": "10%"
+  },
+  {
+   "id": 3980,
+   "urlName": "trainline",
+   "url": "https://metric.picodi.com/pt/cr/s/3980/v1",
+   "name": "Trainline",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/trainline_3980_001_2.png",
+   "color": "#ffffff",
+   "cashbackDesc": "até 5%"
+  },
+  {
+   "id": 3999,
+   "urlName": "rentcars",
+   "url": "https://metric.picodi.com/pt/cr/s/3999/v1",
+   "name": "Rentcars",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/rentcars_3999_001_2.png",
+   "cashbackDesc": "2,1%"
+  },
+  {
+   "id": 4002,
+   "urlName": "novakid",
+   "url": "https://metric.picodi.com/pt/cr/s/4002/v4",
+   "name": "Novakid",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/novakid_4002_001_3.png",
+   "cashbackDesc": "22,50 USD"
+  },
+  {
+   "id": 4031,
+   "urlName": "moviflor",
+   "url": "https://metric.picodi.com/pt/cr/s/4031/v1",
+   "name": "Moviflor",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/moviflor_4031_001_2.png",
+   "color": "#ffffff",
+   "cashbackDesc": "0,5%"
+  },
+  {
+   "id": 4037,
+   "urlName": "puma",
+   "url": "https://metric.picodi.com/pt/cr/s/4037/v2",
+   "name": "Puma",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/puma_4037_001_3.png",
+   "cashbackDesc": "até 2,5%"
+  },
+  {
+   "id": 4041,
+   "urlName": "yoursurprise",
+   "url": "https://metric.picodi.com/pt/cr/s/4041/v1",
+   "name": "Your Surprise",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/yoursurprise_4041_001_2.png",
+   "color": "#ffffff",
+   "cashbackDesc": "até 3%"
+  },
+  {
+   "id": 4050,
+   "urlName": "lycamobile",
+   "url": "https://metric.picodi.com/pt/cr/s/4050/v11",
+   "name": "Lycamobile",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/lycamobile_4050_001_2.png",
+   "color": "#ffffff",
+   "cashbackDesc": "1,25 EUR"
+  },
+  {
+   "id": 4053,
+   "urlName": "oneplus",
+   "url": "https://metric.picodi.com/pt/cr/s/4053/v5",
+   "name": "OnePlus",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/oneplus_4053_001_2.png",
+   "color": "#ffffff",
+   "cashbackDesc": "até 1,1%"
+  },
+  {
+   "id": 4054,
+   "urlName": "rowenta",
+   "url": "https://metric.picodi.com/pt/cr/s/4054/v1",
+   "name": "Rowenta",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/rowenta_4054_001_2.png",
+   "color": "#ffffff",
+   "cashbackDesc": "1,5%"
+  },
+  {
+   "id": 4055,
+   "urlName": "moulinex",
+   "url": "https://metric.picodi.com/pt/cr/s/4055/v1",
+   "name": "Moulinex",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/moulinex_4055_001_2.png",
+   "color": "#ffffff",
+   "cashbackDesc": "1,5%"
+  },
+  {
+   "id": 4058,
+   "urlName": "iberostar",
+   "url": "https://metric.picodi.com/pt/cr/s/4058/v2",
+   "name": "Iberostar",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/iberostar_4058_001_2.png",
+   "color": "#ffffff",
+   "cashbackDesc": "até 1,9%"
+  },
+  {
+   "id": 4060,
+   "urlName": "transavia",
+   "url": "https://metric.picodi.com/pt/cr/s/4060/v2",
+   "name": "Transavia",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/transavia_4060_001_2.png",
+   "color": "#ffffff",
+   "cashbackDesc": "0,63 EUR"
+  },
+  {
+   "id": 4066,
+   "urlName": "pecasauto24",
+   "url": "https://metric.picodi.com/pt/cr/s/4066/v8",
+   "name": "pecasauto24",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/pecasauto24_4066_001_1.png",
+   "cashbackDesc": "até 2%"
+  },
+  {
+   "id": 4126,
+   "urlName": "joom",
+   "url": "https://metric.picodi.com/pt/cr/s/4126/v1",
+   "name": "Joom",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/joom_4126_001_2.png",
+   "cashbackDesc": "até 4,4%"
+  },
+  {
+   "id": 4131,
+   "urlName": "discovercars",
+   "url": "https://metric.picodi.com/pt/cr/s/4131/v2",
+   "name": "DiscoverCars",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/discovercars_4131_001_2.png",
+   "cashbackDesc": "até 10%"
+  },
+  {
+   "id": 4778,
+   "urlName": "senetic",
+   "url": "https://metric.picodi.com/pt/cr/s/4778/v1",
+   "name": "Senetic",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/senetic_4778_001_2.png",
+   "cashbackDesc": "até 4,2%"
+  },
+  {
+   "id": 4302,
+   "urlName": "michael-kors",
+   "url": "https://metric.picodi.com/pt/cr/s/4302/v10",
+   "name": "Michael Kors",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/michael-kors_4302_001_2.png",
+   "cashbackDesc": "0,8%"
+  },
+  {
+   "id": 4787,
+   "urlName": "fever",
+   "url": "https://metric.picodi.com/pt/cr/s/4787/v8",
+   "name": "Fever",
+   "logo": "https://cdn.picodi.com/pt/shop/thumb_150/fever_4787_001_2.png",
+   "cashbackDesc": "1,5%"
+  }
+ ],
+ "quickOffers": []
+}
